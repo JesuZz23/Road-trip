@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viaje">
+<meta name="theme-color" content="#f4f1ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Viaje</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100dvh; background: #f4f1ec; color: #1f2328; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+         padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 18px; }
+  h1 { font-size: 30px; margin: 0; }
+  p { color: #6b6f76; margin: 4px 0 24px; font-size: 15px; }
+  a { display: flex; align-items: center; gap: 14px; padding: 18px; margin-bottom: 12px; background: #fff; border: 1px solid #e3ded6; border-radius: 16px;
+      color: inherit; text-decoration: none; transition: transform .15s ease-out; }
+  a:active { transform: scale(.98); }
+  .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex: none; }
+  b { display: block; font-size: 17px; }
+  span.s { color: #6b6f76; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Viaje</h1>
+  <p>Manizales · 12 – 16 de diciembre</p>
+  <a href="itinerario.html"><span class="ic" style="background:#3f7d4e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+    <span><b>Itinerario</b><span class="s">Plan por día y presupuesto</span></span></a>
+  <a href="mapa.html"><span class="ic" style="background:#1e3a5f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+    <span><b>Mapa</b><span class="s">Lugares y rutas (necesita señal)</span></span></a>
+  <a href="codigos.html"><span class="ic" style="background:#8c2f39"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    <span><b>Acertijos de ella</b><span class="s">El código de cada parada</span></span></a>
+</main>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

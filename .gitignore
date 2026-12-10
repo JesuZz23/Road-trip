@@ -1,0 +1,11 @@
+# Dependencias y lo que se genera con node app/build.mjs
+herramientas/node_modules/
+app/dist/
+# Llaves privadas del servidor de la casa: nunca al repositorio
+herramientas/certs/*.key
+herramientas/certs/*.srl
+# Contenido secreto del viaje: se queda solo en este computador (el repo es público)
+app/paradas.json
+NOTAS.md
+mapa.html
+itinerario.html
