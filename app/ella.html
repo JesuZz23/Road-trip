@@ -2158,11 +2158,15 @@ function sonido() {
     const n = audio.sampleRate * 2 | 0; ruido = audio.createBuffer(1, n, audio.sampleRate);
     const d = ruido.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
   }
-  if (audio.state !== "running" && !document.hidden) audio.resume().catch(() => {});
+  if (audio.state !== "running" && !document.hidden) {
+    audio.resume().catch(() => {});
+    // Truco de iOS: tocar un sonido vacío dentro del mismo toque termina de "desbloquear" el audio.
+    const v = audio.createBufferSource(); v.buffer = audio.createBuffer(1, 1, 22050); v.connect(audio.destination); v.start(0);
+  }
   return audio;
 }
-// iOS solo deja sonar audio si se enciende dentro de un toque: se enciende con el primero.
-addEventListener("pointerdown", () => { if (!audio || audio.state !== "running") sonido(); }, { passive: true });
+// iOS solo deja encender el audio cuando el dedo SE LEVANTA (touchend / click), no cuando apenas toca (pointerdown).
+for (const ev of ["touchend", "click", "keydown"]) addEventListener(ev, () => { if (!audio || audio.state !== "running") sonido(); }, { passive: true, capture: true });
 document.addEventListener("visibilitychange", () => { if (!audio) return; if (document.hidden) audio.suspend(); else if (SON.on) audio.resume().catch(() => {}); });
 // Ícono de parlante en pixel art (13 × 10 cuadritos): cuerpo, cono y dos ondas; apagado lleva una X roja.
 function icoSon(on) {
@@ -2473,7 +2477,8 @@ SON.mover = (modo, t) => {
 
 // --- Botones y candados ------------------------------------------------------------
 SON.ui = tipo => {
-  if (!listo()) { sonido(); if (!listo()) return; }
+  if (!SON.on) return;
+  if (!listo()) { const ac = sonido(); if (ac && ac.state !== "running") ac.resume().then(() => listo() && SON.ui(tipo)).catch(() => {}); return; }   // espera a que encienda
   const t = audio.currentTime + .01, B = SON.bus.ui;
   { const f = SON.bus.fondo.gain; f.cancelScheduledValues(t); f.setTargetAtTime(FONDO * .3, t, .03); f.setTargetAtTime(FONDO, t + (tipo === "letra" || tipo === "borra" ? .15 : .5), .25); }   // agachón
   switch (tipo) {
@@ -3077,11 +3082,11 @@ function splash() {
   const salir = () => {
     if (tSal) return; quieto_(); tSal = performance.now(); if (performance.now() - t0 < 3400) t0 = performance.now() - 3400 - 1200;   // si toca antes, todo aparece ya
     aviso_.classList.remove("on");
-    sonido(); arranque();
+    const ac = sonido(); if (ac) (ac.state === "running" ? Promise.resolve() : ac.resume()).then(arranque).catch(() => {});   // la melodía espera a que el audio esté encendido
     setTimeout(() => caja.classList.add("fuera"), 500);
     setTimeout(() => { fin = true; cancelAnimationFrame(id); caja.remove(); resolver(); }, 1600);
   };
-  caja.addEventListener("pointerdown", salir);
+  caja.addEventListener("click", salir);   // click (dedo que se levanta): es el único toque con el que iOS deja sonar
   return prom;
 }
 // Toque de entrada: "amanecer en la carretera", una melodía corta (~3 s) mientras el splash se desvanece y la moto acelera.
