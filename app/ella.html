@@ -74,6 +74,8 @@
   .abajo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 30px 18px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px;
            pointer-events: none; }
   .abajo > * { pointer-events: auto; }
+  .abajo > .sube { animation: subeAbajo .55s cubic-bezier(.2,.8,.2,1.2) both; }
+  @keyframes subeAbajo { from { transform: translateY(120%); opacity: 0; } to { transform: none; opacity: 1; } }
   .bloque { display: block; width: 100%; padding: 16px; border-radius: 8px; font: 700 17px/1.1 var(--sans); color: #fff; background: #4d8b31;
             box-shadow: inset 0 -5px 0 rgba(0,0,0,.28), inset 0 3px 0 rgba(255,255,255,.22), 0 3px 0 rgba(0,0,0,.5); transition: transform .12s ease-out; }
   .bloque:active { transform: translateY(2px); }
@@ -1857,6 +1859,8 @@ function revelar() {
 
 function pintaAbajo() {
   const d = est.dia, ab = $("#abajo"), act = activaDelDia(d);
+  // Día recién terminado: nada abajo hasta que ella cierre la celebración de la pieza (ahí aparece el botón, subiendo).
+  if (diaCompleto(d) && !est.fin && (fiestaAbierta || !est.piezas[d])) { ab.innerHTML = ""; return; }
   if (diaCompleto(d)) {
     const ultimo = d === DATOS.dias.length - 1, libre = ultimo || diaDisponible(d + 1);
     ab.innerHTML = ultimo ? `<button class="bloque oro" id="btnPremio">Ir por la recompensa 🎁</button>`
@@ -2705,7 +2709,8 @@ function fiesta(d) {
   if (!sinMovimiento()) fuegos();
   setTimeout(fanfarria, 900);
   $("#fiestaOk").onclick = () => {
-    $("#fiesta").classList.remove("on"); fiestaAbierta = false; pintaAbajo();
+    $("#fiesta").classList.remove("on"); fiestaAbierta = false;
+    setTimeout(() => { pintaAbajo(); $("#abajo").firstElementChild?.classList.add("sube"); }, 700);   // cuando ya se fue la celebración
     setTimeout(() => { cancelAnimationFrame(fuegosId); cancelAnimationFrame(piezaId); const c = $("#fuegos"); c.getContext("2d").clearRect(0, 0, c.width, c.height); }, 500);
   };
 }
