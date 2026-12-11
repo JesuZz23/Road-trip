@@ -3313,7 +3313,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
+const CANCION_DE = { termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -3337,6 +3337,9 @@ const CANCIONES = {
   // Atardecer en los termales: lenta y cálida en re mayor con séptimas; piano eléctrico suave, colchón, melodía de seno y gotitas de agua.
   termales: { bpm: 64, swing: 0, mel: "F#5 - - - E5 - D5 -|A4 - - - - - . .|B4 - D5 - E5 - F#5 -|E5 - - - - - . .|A5 - - - F#5 - E5 -|D5 - - - B4 - A4 -|G4 - B4 - D5 - E5 -|D5 - - - - - . .",
     acordes: ["D3 F#3 A3 C#4", "B2 D3 F#3 A3", "G2 B2 D3 F#3", "A2 C#3 E3 G3", "D3 F#3 A3 C#4", "B2 D3 F#3 A3", "G2 B2 D3 F#3", "A2 D3 E3 G3"], estilo: "spa" },
+  // Cena romántica: balada de jazz lenta en fa mayor con saxofón tenor, piano eléctrico, contrabajo y escobillas.
+  romance: { bpm: 60, swing: .5, mel: "C5 - - A4 C5 - D5 -|E5 - - - D5 C5 - .|Bb4 - - G4 Bb4 - C5 -|D5 - - - - - . .|F5 - - E5 D5 - C5 -|A4 - - - G4 A4 - .|Bb4 - D5 - C5 - Bb4 -|A4 - - - - - . .",
+    acordes: ["F3 A3 C4 E4", "D3 F3 A3 C4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "sax" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
 };
@@ -3355,6 +3358,10 @@ function tocaPaso(c, bus, paso, t, dur8) {
     else if (c.estilo === "japon") {   // koto: la cuerda arranca un pelo alta y cae a su nota; un cuadrado suave la canta encima (lo "arcade")
       tono(bus, f * 1.03, t, 1.1, { tipo: "triangle", a: f, glide: .04, vol: .13, at: .002 }); tono(bus, f * 2, t, .25, { tipo: "sine", vol: .035, at: .002 });
       tono(bus, f, t, d * .9, { tipo: "square", vol: .022, filtro: 1900, sost: true, rel: .06, vib: 5.5, vibP: .005 }); }
+    else if (c.estilo === "sax") {   // saxofón: diente de sierra suave por un filtro que se abre, vibrato que llega tarde y aire al soplar
+      tono(bus, f * .985, t, d + .2, { tipo: "sawtooth", a: f, glide: .07, vol: .085, at: .06, filtro: 1500, q: 1.2, vib: 4.8, vibP: .007, sost: true, rel: .2 });
+      tono(bus, f, t, d + .15, { tipo: "triangle", vol: .07, at: .05, sost: true, rel: .2 });
+      soplo(bus, t, .12, { tipo: "bandpass", f: f * 3, q: 1.5, vol: .02, at: .03 }); }
     else if (c.estilo === "spa") tono(bus, f, t, d + .6, { tipo: "sine", vol: .09, at: .06, vib: 4, vibP: .004, sost: true, rel: .5 });
     else if (c.estilo === "frio") {   // quena suave: soplo con aire y vibrato lento
       tono(bus, f, t, d + .25, { tipo: "sine", vol: .12, at: .09, vib: 4.2, vibP: .006, sost: true, rel: .25 });
@@ -3389,6 +3396,11 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 3 || i === 7) soplo(bus, t, .03, { f: 2000, q: 4, vol: .06 });                                                    // borde del taiko "ka"
     if (i === 6) { soplo(bus, t, .025, { f: 2600, q: 12, vol: .07 }); soplo(bus, t + tc / 2, .025, { f: 2600, q: 12, vol: .05 }); } // hyoshigi (palitos)
     if (i === 0 && compas % 4 === 3) tono(bus, 2093, t, 1.2, { tipo: "sine", vol: .02, at: .002 });                             // campanita
+  } else if (c.estilo === "sax") {
+    if (i === 2 || i === 6) ac.forEach((m, k) => { tono(bus, hz(m + 12), t + k * .012, tc * 1.6, { tipo: "sine", vol: .03, at: .005 }); tono(bus, hz(m + 12) * 1.003, t + k * .012, tc * 1.2, { tipo: "triangle", vol: .012, at: .005 }); });   // piano eléctrico
+    if (i % 2 === 0) { const cam = [ac[0], ac[1], ac[2], ac[0] + (i === 6 ? -1 : 2)]; tono(bus, hz(cam[i / 2] - 12), t, tc * 1.8, { tipo: "triangle", vol: .2, at: .01 }); }   // contrabajo caminando
+    if (i === 2 || i === 6) soplo(bus, t, .22, { f: 3200, q: .5, vol: .02 });                                    // escobilla
+    soplo(bus, t, .05, { tipo: "highpass", f: 8000, vol: i % 2 ? .008 : .014 });                                  // platillo suave
   } else if (c.estilo === "spa") {
     if (i === 0) ac.forEach(m => tono(bus, hz(m), t, tc * 8.4, { tipo: "sine", vol: .03, at: .9, sost: true, rel: 1.2 }));                                   // colchón
     if (i === 0 || i === 5) ac.forEach((m, k) => { tono(bus, hz(m + 12), t + k * .02, 1.4, { tipo: "sine", vol: .028, at: .005 }); tono(bus, hz(m + 12) * 1.004, t + k * .02, 1, { tipo: "triangle", vol: .01, at: .005 }); });   // piano eléctrico
