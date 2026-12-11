@@ -94,8 +94,7 @@
                 opacity: 0; pointer-events: none; transition: opacity .5s ease; }
   #titulo-dia.on { opacity: 1; pointer-events: auto; }
   #titulo-dia h1 { font: 800 52px/1 var(--mono); margin: 0; letter-spacing: .04em; text-shadow: 4px 4px 0 rgba(0,0,0,.5); }
-  #titulo-dia p { margin: 14px 0 0; font: 700 16px/1.3 var(--mono); opacity: .85; }
-  #tdH .pxTitulo { margin: 0 auto; }
+  #titulo-dia p { margin: 14px 0 0; font-size: 16px; opacity: .85; }
 
   /* ---------- Recompensa ---------- */
   #premio { background: #1d1a17; display: none; }
@@ -369,7 +368,7 @@
 </section>
 
 <div id="splash"><canvas id="splashC"></canvas><div class="toca" id="splashT"><span id="moneda"></span><span class="txt">INSERT COIN</span></div></div>
-<div id="titulo-dia"><div><div id="tdH" role="heading" aria-level="1"></div><p id="tdP"></p></div></div>
+<div id="titulo-dia"><div><h1 id="tdH"></h1><p id="tdP"></p></div></div>
 <div class="velo" id="velo"></div>
 <div id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fiestaT"><canvas id="fuegos"></canvas><div class="fiesta-c" id="fiestaC"></div></div>
 <section class="hoja" id="hoja" role="dialog" aria-modal="true"><div class="asa"></div><div id="hojaCuerpo"></div></section>
@@ -990,6 +989,58 @@ const S = {
     ["#f2a33c", "#3b7fd0", "#ef6f8f", "#f4d35e", "#9b5fd0"].forEach((c, i) => { P(6 + i * 7, 14 + (i % 3) * 3, c); P(7 + i * 7, 14 + (i % 3) * 3, c); });
     R(0, 26, 40, 4, "#8a7f70"); R(16, 20, 8, 6, "#6b5442");
   }),
+  // Pabellón Zeri: techo grande de guadua con linterna arriba, columnas de guadua y piso de piedra.
+  pabellon: () => hazSprite("pabellon", 60, 42, ({ R, P, L }) => {
+    R(3, 40, 56, 2, "rgba(46,26,84,.2)"); R(0, 35, 60, 5, "#8a7f70"); R(0, 35, 60, 1, "#a39a8a"); R(0, 39, 60, 1, "#6f665a");
+    R(3, 19, 54, 16, "#3a2e22"); R(3, 31, 54, 4, "#4a3c2c");
+    for (const x of [3, 10, 17, 24, 34, 41, 48, 55]) { R(x, 19, 2, 16, "#c9b46a"); R(x + 1, 19, 1, 16, "#a8923f"); for (let y = 22; y < 35; y += 5) R(x, y, 2, 1, "#8a7a34"); }
+    for (let y = 0; y < 16; y++) { const m = 12 + Math.round(y * 1.2); R(30 - m, 4 + y, 2 * m, 1, (y >> 1) & 1 ? "#9a6a3e" : "#8a5a32"); P(30 - m, 4 + y, "#6e4a2a"); P(29 + m, 4 + y, "#6e4a2a"); }
+    for (let k = -4; k <= 4; k++) L(30, 5, 30 + k * 7, 19, "#7a5236");
+    R(9, 19, 42, 1, "#5e3c20"); R(11, 4, 38, 1, "#b5844f");
+    R(24, 1, 12, 3, "#6b4a2b"); R(22, 0, 16, 1, "#8a5a32"); for (const x of [25, 29, 33]) R(x, 2, 2, 1, "#3a2e22");
+  }),
+  // Árbol grande con volumen: copa en racimos con cuatro tonos (luz arriba a la izquierda), borde oscuro, raíces y sombra.
+  arbolGrande: v => hazSprite("arbolGr" + v % 3, 30, 34, ({ R, O, P }) => {
+    const T = [["#1c3f22", "#2a5a2c", "#3a7a36", "#5aa04a", "#8cc860"], ["#1f3a2a", "#2c5a3e", "#3c7a50", "#5c9e64", "#8ec88a"], ["#3a2a1a", "#6a3a1a", "#a8552f", "#d9893a", "#f2c060"]][v % 3];
+    O(15, 32, 11, 2, "rgba(46,26,84,.25)");
+    R(13, 20, 5, 12, "#5e3c20"); R(13, 20, 2, 12, "#7a5236"); R(11, 30, 3, 2, "#5e3c20"); R(17, 30, 3, 2, "#5e3c20"); R(16, 23, 1, 3, "#3e2814");
+    const racimos = [[15, 13, 11, 9], [8, 16, 6, 5], [22, 16, 6, 5], [11, 8, 6, 5], [19, 8, 6, 5], [15, 4, 5, 4]];
+    for (const [x, y, rx, ry] of racimos) O(x, y + 1, rx + 1, ry + 1, T[0]);
+    for (const [x, y, rx, ry] of racimos) O(x, y, rx, ry, T[1]);
+    for (const [x, y, rx, ry] of racimos) O(x - 1, y - 1, rx - 2, ry - 2, T[2]);
+    for (const [x, y, rx, ry] of racimos) O(x - 2, y - 2, Math.max(1, rx - 4), Math.max(1, ry - 3), T[3]);
+    for (const [x, y] of racimos) { P(x - 3, y - 3, T[4]); P(x - 2, y - 4, T[4]); }
+    if (v % 3 === 1) for (const [x, y] of [[9, 12], [20, 10], [15, 17], [24, 15], [12, 5]]) { P(x, y, "#f4f1ea"); P(x + 1, y, "#ffc0d6"); }
+  }),
+  // Decoración del suelo: roca con musgo, tocón, tronco caído, hongos, piedritas y matas con flores.
+  roca: v => hazSprite("roca" + v % 2, 11, 8, ({ R, O }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); O(5, 4, 5, 3, "#5f5f5e"); O(5, 3, 4, 2, "#7a7a78"); O(4, 2, 2, 1, "#9a9a96");
+    if (v % 2) { O(4, 2, 3, 1, "#5a8a4a"); R(7, 3, 2, 1, "#4a7a3a"); } }),
+  tocon: () => hazSprite("tocon", 10, 8, ({ R, O, P }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); R(2, 3, 6, 4, "#6b4a2b"); R(2, 3, 2, 4, "#8a5a32"); O(5, 2, 3, 1, "#c8935a"); P(5, 2, "#8a5a32"); R(1, 6, 1, 1, "#6b4a2b"); R(8, 6, 1, 1, "#6b4a2b"); P(7, 4, "#5a8a4a"); }),
+  tronco: () => hazSprite("tronco", 18, 7, ({ R, O, P }) => { O(9, 6, 9, 1, "rgba(46,26,84,.2)"); R(2, 1, 14, 5, "#6b4a2b"); R(2, 1, 14, 1, "#8a5a32"); R(2, 5, 14, 1, "#4a3220");
+    O(16, 3, 2, 2, "#c8935a"); P(16, 3, "#8a5a32"); R(5, 1, 4, 1, "#5a8a4a"); P(11, 2, "#5a8a4a"); P(8, 0, "#3f7a35"); }),
+  hongos: () => hazSprite("hongos", 8, 6, ({ R, P }) => { R(1, 3, 1, 3, "#f1ece4"); R(0, 1, 3, 2, "#d8344a"); P(1, 1, "#ffffff"); R(5, 4, 1, 2, "#f1ece4"); R(4, 3, 3, 1, "#d8344a"); P(4, 3, "#ffffff"); P(3, 5, "#f1ece4"); }),
+  piedritas: () => hazSprite("piedritas", 7, 3, ({ P, R }) => { R(0, 1, 2, 2, "#8a8a86"); P(0, 1, "#a8a8a4"); R(4, 0, 2, 2, "#7a7a78"); P(4, 0, "#9a9a96"); P(3, 2, "#8a8a86"); }),
+  mataFlor: v => hazSprite("mataFlor" + v % 4, 12, 9, ({ O, P }) => { const c = ["#9b7fd0", "#ef6f8f", "#f4d35e", "#ffffff"][v % 4];
+    O(6, 8, 5, 1, "rgba(46,26,84,.18)"); O(6, 5, 5, 3, "#2d6a28"); O(5, 4, 4, 2, "#3f8a35"); O(4, 3, 2, 1, "#5aa847");
+    for (const [x, y] of [[2, 3], [5, 1], [8, 2], [10, 4], [4, 5], [7, 5], [3, 6]]) { P(x, y, c); P(x, y - 1, c === "#ffffff" ? "#f4d35e" : "#ffffff"); } }),
+  // Bebedero de colibríes: poste de madera con el frasco rojo y florecitas amarillas para tomar.
+  bebedero: () => hazSprite("bebedero", 5, 14, ({ R, P }) => { R(2, 5, 1, 9, "#6b4a2b"); R(1, 13, 3, 1, "#5e3c20"); P(2, 0, "#3a2a1a"); R(1, 1, 3, 3, "#d8344a"); P(1, 1, "#ff7a8a"); R(0, 4, 5, 1, "#b02a3c"); P(0, 4, "#f4d35e"); P(4, 4, "#f4d35e"); P(2, 4, "#f4d35e"); }),
+  // Bonsái en su matera, con el tronco torcido y el follaje en almohadillas.
+  bonsai: v => hazSprite("bonsai" + v % 2, 12, 11, ({ R, O, L }) => {
+    R(2, 8, 8, 3, "#8a3a2a"); R(2, 8, 8, 1, "#b0563c"); R(3, 10, 6, 1, "#6a2a1e");
+    if (v % 2) { L(6, 8, 4, 5, "#5e4a3a"); L(4, 5, 7, 3, "#5e4a3a"); O(3, 4, 2, 1, "#2f6a3a"); O(8, 2, 3, 1, "#3f7a35"); O(6, 5, 2, 1, "#3f7a35"); }
+    else { L(5, 8, 7, 5, "#5e4a3a"); L(7, 5, 5, 2, "#5e4a3a"); O(5, 2, 3, 1, "#3f7a35"); O(9, 4, 2, 1, "#2f6a3a"); O(3, 5, 2, 1, "#2f6a3a"); }
+  }),
+  // Árbol del bosque de niebla: tronco con musgo, barbas de viejo colgando y orquídeas pegadas.
+  arbolOrq: v => hazSprite("arbolOrq" + v % 3, 22, 30, ({ R, O, P }) => {
+    R(5, 28, 13, 2, "rgba(46,26,84,.22)"); R(9, 13, 4, 16, "#5e4a3a"); R(9, 13, 1, 16, "#7a6450"); R(12, 16, 1, 4, "#6a8a3a"); R(9, 22, 1, 3, "#6a8a3a");
+    R(7, 27, 2, 2, "#5e4a3a"); R(13, 27, 2, 2, "#5e4a3a");
+    O(11, 8, 10, 7, "#24502a"); O(11, 7, 9, 6, "#2f6a30"); O(8, 5, 4, 3, "#3f8236"); O(15, 7, 3, 2, "#3f8236"); P(7, 3, "#5aa847"); P(14, 5, "#5aa847");
+    for (const [x, l] of [[3, 5], [6, 3], [16, 4], [19, 3], [12, 2]]) R(x, 12 + (x % 2), 1, l, "#b8c49a");
+    const C = [["#b45fc2", "#e7a6f0"], ["#ef6f8f", "#ffc0d6"], ["#f4f1ea", "#e3c8f0"]][v % 3];
+    for (const [x, y] of [[8, 17], [13, 20], [8, 24], [13, 14]]) { P(x, y, C[0]); P(x - 1, y, C[1]); P(x + 1, y, C[1]); P(x, y - 1, C[1]); P(x, y + 1, "#f2d14e"); }
+    P(12, 25, "#d8344a"); P(11, 25, "#3f7a35"); P(13, 25, "#3f7a35");
+  }),
   miradorMadera: () => hazSprite("miradorMad", 22, 42, ({ R, L }) => {
     R(1, 0, 20, 3, "#5e3c20"); R(2, 3, 18, 6, "#8a5a32"); R(2, 3, 18, 1, "#a5703f"); for (let x = 3; x < 20; x += 4) R(x, 4, 1, 4, "#5e3c20");
     for (const x of [4, 17]) R(x, 9, 2, 33, "#6b4a2b"); for (let y = 12; y < 40; y += 9) { L(5, y, 17, y + 8, "#8a5a32"); L(17, y, 5, y + 8, "#8a5a32"); }
@@ -1041,6 +1092,15 @@ function colorSuelo(t, x, y, h) {
       if (hash(x, y >> 1, 3) < .05) return dk(PAL[t][2], .85);
       return pick(PAL[t]);
     }
+    case "prado": case "pradoOscuro": {   // pasto en manchas suaves con matas de briznas y alguna florecita (la versión oscura es el piso del bosque)
+      const v = ruidoPx(x, y, 7, 61) * .7 + ruidoPx(x, y, 2.6, 62) * .3;
+      const mx_ = x % 6, my_ = y % 5, mata = hash(Math.floor(x / 6), Math.floor(y / 5), 63) < .16;
+      const os = t === "pradoOscuro";
+      if (mata && ((my_ === 1 && (mx_ === 1 || mx_ === 3)) || (my_ === 2 && mx_ === 2))) return os ? (v < .5 ? 0x1c4628 : 0x245630) : (v < .5 ? 0x2a6a30 : 0x347a34);
+      if (mata && my_ === 0 && mx_ === 2) return os ? 0x6aa84a : 0xb4e06a;
+      if (h > .996) return os ? 0x8fd06a : [0xffffff, 0xf4d35e, 0xef6f8f, 0xb58df0][Math.floor(hash(x, y, 64) * 4)];
+      if (os) return v < .36 ? 0x285632 : v < .52 ? 0x2e6436 : v < .68 ? 0x36703a : 0x3e7c3e;
+      return v < .36 ? 0x438c3e : v < .52 ? 0x4e9a42 : v < .68 ? 0x5aa646 : 0x68b24c; }
     case "anden": return (lx % 8 === 0 || ly % 8 === 0) ? 0x9d978e : (h < .5 ? 0xb9b4ac : 0xc2bdb5);
     case "adoquin": { const f = y >> 2, off = (f & 1) * 4; if ((y & 3) === 3 || ((x + off) & 7) === 7) return 0x6f574d; return hash((x + off) >> 3, f, 5) < .5 ? 0xa0786a : 0x8f6a5d; }
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
@@ -1322,17 +1382,77 @@ const ESCENAS = {
       A.act({ tipo: "trafico", x: 0, ...(({ y, h }) => ({ y, h }))(A.rect(0, -40, 1, 300)), w: 3, n: 5 });
       A.act({ tipo: "trafico", x: 182, ...(({ y, h }) => ({ y, h }))(A.rect(0, -40, 1, 300)), w: 3, n: 5 });
     } },
-  orquideas: { base: "pasto", camino: "tierra", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .1]],
+  // Recinto del Pensamiento (bosque de niebla): Pabellón Zeri, mariposario, mirador de colibríes junto al candado, huerto de aromas,
+  // sendero de madera, bosque de orquídeas, la Senda de Oriente (jardín japonés con bonsáis) y la telesilla subiendo por el guadual.
+  orquideas: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .04], [r => S.roca(r() * 2 | 0), .025], [() => S.piedritas(), .03], [() => S.hongos(), .015], [() => S.helecho(), .03]],
     poner(A) {
-      A.spr(S.mariposario(), 120, 52); A.spr(S.invernadero(), 68, 60);
-      A.spr(S.guadua(), 6, 10); A.spr(S.guadua(), 14, 70); A.spr(S.guadua(), 4, 128); A.spr(S.guadua(), 12, 190);
-      for (const [c0, r0] of [[5, 7], [8, 7], [5, 11], [8, 11]]) { A.suelo(c0, r0, c0 + 1, r0 + 1, "tierra");
-        for (let k = 0; k < 6; k++) A.spr(S.orquidea(k + c0), c0 * 16 + 2 + (k % 3) * 10, r0 * 16 + 4 + Math.floor(k / 3) * 13); }
-      A.spr(S.banca(), 110, 106); A.gato(A.spr(S.arbol(1), 172, 104)); A.spr(S.arbol(0), 172, 200); A.spr(S.farol(), 102, 160);
-      A.act({ tipo: "mariposas", x: A.X(124), y: A.Y(168), r: 44, n: 7, o: 0, cols: ["#f2a33c", "#3b7fd0", "#f4d35e", "#ef6f8f"] });
-      A.act({ tipo: "mariposas", x: A.X(140), y: A.Y(60), r: 14, n: 3, o: 3, cols: ["#f2a33c", "#9b5fd0"] });
-      A.act({ tipo: "pajaros", y: A.Y(30), n: 3, v: 8, off: 0 });
-      A.act({ tipo: "colibri", x: A.X(100), y: A.Y(150), r: 30, n: 2 }); A.gente(64, 112, 120, 2);
+      // Suelos: sendero de madera desde el candado hacia los jardines y otro que sube al pabellón; bosque más oscuro abajo a la izquierda y en el guadual.
+      A.suelo(4, 9, 11, 9, "madera"); A.suelo(7, 4, 7, 8, "madera");
+      A.suelo(4, 10, 6, 15, "pradoOscuro"); A.suelo(0, 0, 1, 15, "pradoOscuro");
+      A.dibuja((g, M) => {
+        // Huerto de aromas: tres camas de madera con hileras de lavanda, menta, romero y caléndula.
+        const HIER = [["#3f7a35", "#9b7fd0", "#b8a0e8"], ["#4f9a45", "#6fbf5a", "#8fd06a"], ["#3f6a4a", "#5a8a6a", "#7aa88a"], ["#4f8a3a", "#f2a33c", "#f4d35e"]];
+        [[130, 100], [130, 118], [158, 109]].forEach(([x0, y], b) => { const Y = M(y), w = b === 2 ? 30 : 24;
+          g.fillStyle = "#5e3c20"; g.fillRect(x0 - 1, Y - 1, w + 2, 12); g.fillStyle = "#6b4a2b"; g.fillRect(x0 - 1, Y - 1, w + 2, 1);
+          g.fillStyle = "#4a3222"; g.fillRect(x0, Y, w, 10);
+          for (let f = 0; f < 3; f++) { const [c0, c1, c2] = HIER[(b + f) % 4]; for (let x = x0 + 1; x < x0 + w - 1; x += 2) { g.fillStyle = c0; g.fillRect(x, Y + 2 + f * 3, 2, 2); g.fillStyle = (x + f) % 4 ? c1 : c2; g.fillRect(x, Y + 1 + f * 3, 1, 1); } }
+          g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(x0, Y + 11, w + 1, 1); });
+        // Letrero del huerto.
+        g.fillStyle = "#6b4a2b"; g.fillRect(124, M(98), 1, 8); g.fillStyle = "#c8935a"; g.fillRect(120, M(94), 9, 5); g.fillStyle = "#5e3c20"; g.fillRect(121, M(96), 7, 1);
+        // Senda de Oriente: grava rastrillada con piedras, círculos alrededor de ellas y borde de madera.
+        const gx0 = 120, gx1 = 188, gy0 = M(170), gy1 = M(246);
+        g.fillStyle = "#6e4a2a"; g.fillRect(gx0 - 2, gy0 - 2, gx1 - gx0 + 4, gy1 - gy0 + 4);
+        const piedras = [[140, M(190), 6, 4], [170, M(214), 8, 5], [146, M(232), 4, 3]];
+        for (let Y = gy0; Y < gy1; Y++) for (let X = gx0; X < gx1; X++) { let r = 99, c = null;
+          for (const [px, py, rx, ry] of piedras) r = Math.min(r, Math.hypot((X - px) / (rx + 2), (Y - py) / (ry + 2)) * (rx + 2));
+          if (r < 13) c = Math.floor(r) % 3 === 0 ? "#b9b2a4" : "#d9d3c6"; else c = Y % 3 === 0 ? "#bdb6a8" : "#dcd6ca";
+          g.fillStyle = c; g.fillRect(X, Y, 1, 1); }
+        for (const [px, py, rx, ry] of piedras) for (let dy = -ry; dy <= ry; dy++) { const m = Math.round(rx * Math.sqrt(1 - (dy / (ry + .5)) ** 2));
+          g.fillStyle = dy < -ry / 2 ? "#5a8a4a" : dy < 1 ? "#7a7a78" : "#5f5f5e"; g.fillRect(px - m, py + dy, 2 * m + 1, 1); }
+        // Cerca de guadua arriba del jardín japonés.
+        for (let X = gx0 - 2; X < gx1 + 2; X += 3) { g.fillStyle = "#a8923f"; g.fillRect(X, gy0 - 7, 2, 6); g.fillStyle = "#c9b46a"; g.fillRect(X, gy0 - 7, 1, 6); }
+        g.fillStyle = "#7a6a2a"; g.fillRect(gx0 - 2, gy0 - 5, gx1 - gx0 + 4, 1);
+      });
+      // Arriba: el Pabellón Zeri con guaduales al lado y el mariposario a la izquierda, con su nube de mariposas.
+      A.spr(S.pabellon(), 126, 52); A.spr(S.mariposario(), 70, 58);
+      for (const [x, y] of [[180, 50], [186, 70], [180, 92], [112, 48]]) A.spr(S.guadua(), x, y);
+      A.act({ tipo: "mariposas", x: A.X(90), y: A.Y(62), r: 26, n: 9, o: 0, cols: ["#f2a33c", "#3b7fd0", "#f4d35e", "#ef6f8f", "#9b5fd0", "#ffffff"] });
+      A.act({ tipo: "mariposas", x: A.X(150), y: A.Y(112), r: 22, n: 4, o: 3, cols: ["#f4d35e", "#ffffff", "#f2a33c"] });
+      A.act({ tipo: "fotos", pts: A.pts([[82, 98], [100, 100]]).map(([x, y], i) => [x, y, i ? -1 : 1]) });
+      A.act({ tipo: "mirones", pts: A.pts([[142, 90], [146, 90], [160, 89]]) });
+      // Mirador de colibríes junto al candado: bebederos rojos en postes, colibríes zumbando y una banca.
+      for (const [x, y] of [[70, 118], [86, 112], [102, 120], [78, 134]]) A.spr(S.bebedero(), x, y);
+      A.act({ tipo: "colibri", x: A.X(86), y: A.Y(110), r: 20, n: 4 });
+      A.act({ tipo: "colibri", x: A.X(150), y: A.Y(100), r: 16, n: 2 });
+      A.spr(S.banca(), 92, 136); A.act({ tipo: "mirones", pts: A.pts([[96, 138], [100, 138]]) });
+      A.spr(S.flores(1), 108, 104); A.spr(S.flores(3), 66, 104); A.spr(S.flores(6), 112, 130);
+      // Paseantes por el sendero de madera.
+      A.gente(70, 156, 116, 3);
+      // Bosque de orquídeas abajo a la izquierda, con helechos y luz que se cuela.
+      A.spr(S.arbolOrq(0), 66, 168); A.spr(S.arbolOrq(1), 86, 196); A.spr(S.arbolOrq(2), 64, 222); A.spr(S.arbolOrq(1), 90, 234);
+      A.spr(S.arbolGrande(0), 78, 160); A.spr(S.tronco(), 84, 224); A.spr(S.tocon(), 98, 184); A.spr(S.hongos(), 70, 200); A.spr(S.hongos(), 104, 244);
+      A.spr(S.roca(1), 66, 236); A.spr(S.roca(1), 100, 206);
+      // Árboles grandes en las orillas de arriba y matas con flores bordeando los senderos.
+      A.spr(S.arbolGrande(1), 162, 18); A.spr(S.arbolGrande(0), 74, 16); A.spr(S.arbolGrande(1), 104, 22);
+      for (const [x, y, v] of [[66, 142, 0], [116, 142, 1], [130, 142, 3], [150, 142, 0], [170, 142, 2], [100, 94, 1], [126, 74, 2]]) A.spr(S.mataFlor(v), x, y);
+      A.spr(S.roca(0), 118, 122); A.spr(S.piedritas(), 112, 112); A.spr(S.tocon(), 182, 136);
+      for (const [x, y] of [[96, 172], [74, 206], [100, 214], [70, 246], [104, 192], [66, 186], [98, 252]]) A.spr(S.helecho(), x, y);
+      for (const [x, y, v] of [[80, 176, 2], [104, 228, 0], [76, 232, 3], [92, 248, 1]]) A.spr(S.flores(v), x, y);
+      A.act({ tipo: "mariposas", x: A.X(84), y: A.Y(210), r: 16, n: 3, o: 5, cols: ["#3b7fd0", "#9b5fd0"] });
+      A.act({ tipo: "colibri", x: A.X(80), y: A.Y(192), r: 12, n: 1 });
+      // Senda de Oriente: bonsáis sobre la grava, linterna de piedra y alguien contemplando.
+      A.spr(S.bonsai(0), 126, 184); A.spr(S.bonsai(1), 176, 190); A.spr(S.bonsai(0), 160, 238); A.spr(S.bonsai(1), 128, 222);
+      A.spr(S.linterna(), 156, 192); A.spr(S.sakura(), 166, 158);
+      A.act({ tipo: "mirones", pts: A.pts([[150, 208], [124, 244]]) });
+      A.act({ tipo: "petalos", ...A.rect(150, 160, 40, 90), n: 5 });
+      // La telesilla sube por el guadual de la izquierda: dos cables, torres y sillas con parejas.
+      for (const [x, y] of [[1, 30], [3, 90], [0, 150], [2, 206], [1, 252]]) A.spr(S.guadua(), x, y);
+      for (const y of [40, 130, 220]) A.spr(S.torreta(), 12, y);
+      const l1 = A.linea(13, -20, 13, 280, "#2a2a2a", 0), l2 = A.linea(19, -20, 19, 280, "#2a2a2a", 0);
+      A.act({ tipo: "telesilla", l1, l2, n: 6, vel: .035, y0: A.Y(-40), y1: A.Y(300) });
+      // Neblina del bosque que pasa despacio y pajaritos arriba.
+      A.act({ tipo: "nubes", ...A.rect(0, 60, 192, 190), n: 3, v: 1.4, off: 20, tam: 1.1, col: "#ffffff", al: .16 });
+      A.act({ tipo: "pajaros", y: A.Y(24), n: 3, v: 8, off: 0 });
     } },
   bosque: { base: "dosel", camino: "tierra", luz: "dia", relleno: [],
     poner(A) {
@@ -1843,6 +1963,19 @@ Object.assign(ACT, {
     F.pxA(x - 4 * d - 1, y + 1, 3, 1, "#cfe6ff", .6); F.px(x - 2, y - 1, 4, 2, i % 2 ? "#f1ece4" : "#8a6a4a"); F.px(x + d * 2 - (d < 0 ? 1 : 0), y - 3, 2, 2, i % 2 ? "#f1ece4" : "#2f6f4a"); F.px(x + d * 3 + (d > 0 ? 1 : -1) - (d < 0 ? 1 : 0), y - 2, 1, 1, "#f2a33c"); } },
   banistas(a, t, F) { a.pts.forEach(([x, y], i) => { const b = Math.round(Math.sin(t * 1.3 + i * 2)); F.pxA(x - 2, y + 2, 6, 1, "#a6eee7", .7); F.px(x, y - 2 + b, 3, 2, i % 2 ? "#2a1d16" : "#4a2a1a"); F.px(x, y + b, 3, 2, i % 2 ? "#9a6a44" : "#f0c49a"); }); },
   tren(a, t, F) { const L = ANCHO + 160, x = ((t * 34 + a.off) % L) - 80; F.spr(S.tren(), x, a.y, false); },
+  // Telesilla: sillas que suben por un cable y bajan por el otro; las que suben llevan parejas.
+  telesilla(a, t, F) { const ROPA = ["#3b6fb0", "#c8463c", "#d9a520", "#4d8b31", "#8a5a9e", "#ef7fa6", "#2f6f6a"], PELO = ["#2a1d16", "#4a2a1a", "#7a5a3a", "#1e1510"];
+    for (const [l, sube] of [[a.l1, 1], [a.l2, 0]]) for (let i = 0; i < a.n; i++) { const u = ((t * a.vel * (sube ? -1 : 1) + i / a.n) % 1 + 1) % 1, x = Math.round(l.x0 + (l.x1 - l.x0) * u), y = Math.round(l.y0 + (l.y1 - l.y0) * u);
+      F.pxA(x + 4, y + 16, 7, 2, "#000000", .14);
+      F.px(x, y, 1, 4, "#2a2a2a"); F.px(x - 3, y + 3, 7, 1, "#2a2a2a");
+      const lleva = sube || i % 3 === 0;
+      if (lleva) { const r = (i * 3 + (sube ? 0 : 5)) % 7; F.px(x - 3, y + 4, 2, 2, PELO[i % 4]); F.px(x - 3, y + 6, 2, 2, ROPA[r]); F.px(x + 1, y + 4, 2, 2, PELO[(i + 1) % 4]); F.px(x + 1, y + 6, 2, 2, ROPA[(r + 3) % 7]); }
+      F.px(x - 4, y + 8, 9, 1, "#c8463c"); F.px(x - 4, y + 9, 1, 1, "#8a2a24"); F.px(x + 4, y + 9, 1, 1, "#8a2a24"); } },
+  // Gente tomando fotos: cámara frente a la cara y, de vez en cuando, el flash.
+  fotos(a, t, F) { a.pts.forEach(([x, y, dir], i) => { const q = j => Math.floor(hash(x | 0, y | 0, 90 + j) * 1000);
+    persona(F, x, y, { pelo: ["#2a1d16", "#4a2a1a", "#7a5a3a", "#1e1510"][q(1) % 4], piel: ["#c99a6e", "#f0c49a", "#9a6a44", "#e0b48a"][q(2) % 4], ropa: ["#e07a2a", "#2f6f6a", "#ef7fa6", "#3b6fb0", "#f1ece4"][q(3) % 5], mujer: i % 2 === 0 });
+    const cx = x + (dir || 1) * 2; F.px(cx - 1, y - 8, 3, 2, "#2a2a2a"); F.px(cx, y - 8, 1, 1, "#8fb4d0");
+    const f = (t * .35 + i * .41) % 1; if (f < .05) { F.luz(cx - 2, y - 10, 5, 5, "#ffffff", .5); F.luz(cx, y - 9, 1, 3, "#ffffff", 1); F.luz(cx - 1, y - 8, 3, 1, "#ffffff", 1); } }); },
   trafico(a, t, F) { for (let i = 0; i < a.n; i++) { const x = a.x + (i * 5) % a.w, sube = i % 2, y = a.y + (((t * (6 + i % 3 * 3)) * (sube ? -1 : 1) + i * 61) % a.h + a.h) % a.h; F.luz(x, y, 1, 1, sube ? "#ff6a5a" : "#ffe9a8", .9); } },
 });
 
@@ -2488,7 +2621,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar" };
+const CANCION_DE = { mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -2502,6 +2635,9 @@ const CANCIONES = {
   // Escala "in" (miyako-bushi) sobre mi: E F A B C. Koto que puntea + shamisen + taiko + bloques de madera.
   oriental: { bpm: 84, swing: 0, mel: "E5 - F5 A5 B5 - A5 -|C6 - B5 A5 F5 - E5 -|A5 - B5 C6 E6 - C6 B5|A5 - - - . . F5 E5|E6 - C6 B5 A5 - B5 C6|B5 - A5 F5 E5 - - -|F5 - A5 B5 C6 B5 A5 F5|E5 - - - - - . .",
     acordes: ["E3 B3 E4", "F3 C4 F4", "A2 E3 A3", "E3 B3 E4", "A2 E3 A3", "E3 B3 E4", "F3 C4 F4", "E3 B3 E4"], estilo: "japon" },
+  // Día 2, el Eje Cafetero: flauta de caña, tiple rasgueado a lo bambuco (3 + 3 + 2), bajo y guacharaca. Sol mayor.
+  cafetero: { bpm: 96, swing: 0, mel: "D5 - G5 - B5 A5 G5 -|E5 - G5 - A5 - - .|D5 - G5 - B5 C6 D6 -|B5 - A5 - G5 - - .|E6 - D6 B5 C6 - A5 -|B5 - G5 E5 D5 - - .|E5 G5 A5 B5 D6 - B5 A5|G5 - - - - - . .",
+    acordes: ["G3 B3 D4", "C3 E3 G3", "G3 B3 D4", "D3 F#3 A3", "C3 E3 G3", "G3 B3 D4", "D3 F#3 A3", "G3 B3 D4"], estilo: "andino" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
 };
@@ -2520,6 +2656,10 @@ function tocaPaso(c, bus, paso, t, dur8) {
     else if (c.estilo === "japon") {   // koto: la cuerda arranca un pelo alta y cae a su nota; un cuadrado suave la canta encima (lo "arcade")
       tono(bus, f * 1.03, t, 1.1, { tipo: "triangle", a: f, glide: .04, vol: .13, at: .002 }); tono(bus, f * 2, t, .25, { tipo: "sine", vol: .035, at: .002 });
       tono(bus, f, t, d * .9, { tipo: "square", vol: .022, filtro: 1900, sost: true, rel: .06, vib: 5.5, vibP: .005 }); }
+    else if (c.estilo === "andino") {   // flauta de caña: seno con soplo al empezar y vibrato que llega tarde
+      tono(bus, f, t, d * .95 + .08, { tipo: "sine", vol: .17, at: .035, vib: 5, vibP: .008, sost: true, rel: .08 });
+      tono(bus, f * 2, t, d * .9, { tipo: "sine", vol: .02, at: .04, sost: true, rel: .06 });
+      soplo(bus, t, .06, { tipo: "bandpass", f: f * 2, q: 3, vol: .025 }); }
     else tono(bus, f, t, d + .5, { tipo: "sine", vol: .09, at: .01, vib: 5.5, vibP: .01 }); }
   // acompañamiento
   if (c.estilo === "arcade") {
@@ -2545,6 +2685,14 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 3 || i === 7) soplo(bus, t, .03, { f: 2000, q: 4, vol: .06 });                                                    // borde del taiko "ka"
     if (i === 6) { soplo(bus, t, .025, { f: 2600, q: 12, vol: .07 }); soplo(bus, t + tc / 2, .025, { f: 2600, q: 12, vol: .05 }); } // hyoshigi (palitos)
     if (i === 0 && compas % 4 === 3) tono(bus, 2093, t, 1.2, { tipo: "sine", vol: .02, at: .002 });                             // campanita
+  } else if (c.estilo === "andino") {
+    // tiple: acorde rasgueado (cuerdas una tras otra) en 1, 4 y 7 — el golpe del bambuco
+    if (i === 0 || i === 3 || i === 6) { const baja = i === 3; ac.concat(ac[0] + 12).forEach((m, k) => { const j = baja ? ac.length - k : k;
+      tono(bus, hz(m + 12), t + j * .013, .45, { tipo: "triangle", vol: i === 0 ? .07 : .055, at: .002 }); tono(bus, hz(m + 24), t + j * .013, .2, { tipo: "sine", vol: .008, at: .002 }); }); }
+    if (i === 0) tono(bus, hz(raiz - 12), t, tc * 2.6, { tipo: "triangle", vol: .22, at: .01 });          // bajo
+    if (i === 4) tono(bus, hz(ac[2] - 24), t, tc * 2, { tipo: "triangle", vol: .16, at: .01 });
+    soplo(bus, t, i % 2 ? .03 : .05, { tipo: "highpass", f: 5200, vol: i % 3 === 0 ? .05 : .026 });      // guacharaca
+    if (i === 7 && compas % 2) tono(bus, 1568, t, .5, { tipo: "sine", vol: .012, at: .002 });            // pajarito-campanita
   } else { // bar: piano eléctrico a contratiempo + contrabajo caminando + escobillas
     if (i === 2 || i === 6) ac.forEach(m => { tono(bus, hz(m + 12), t, tc * 1.4, { tipo: "sine", vol: .03, at: .005 }); tono(bus, hz(m + 12) * 1.003, t, tc * 1.4, { tipo: "triangle", vol: .012, at: .005 }); });
     if (i % 2 === 0) { const cam = [raiz, ac[1], ac[2], raiz + 1 + (i === 6 ? 0 : 1)]; tono(bus, hz(cam[i / 2] - 12), t, tc * 1.8, { tipo: "triangle", vol: .15, at: .01 }); }
@@ -3015,14 +3163,23 @@ function animaRuta(cv, d) {
 
 async function entraAlDia() {
   const d = est.dia, td = $("#titulo-dia");
-  $("#tdH").innerHTML = textoPx(DATOS.dias[d].nombre, "#fff6d6", "#00000088", 14); $("#tdH").setAttribute("aria-label", DATOS.dias[d].nombre);
+  $("#tdH").textContent = DATOS.dias[d].nombre;
   $("#tdP").textContent = `${porDia[d].length} ${porDia[d].length === 1 ? "candado" : "candados"} por abrir`;
   td.style.background = ["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][d];
   td.classList.add("on");
   await espera(80);
   pintaDia();
+  // Día recién empezado: llegan en moto desde el borde del mapa hasta el primer candado, que aparece cuando llegan.
+  const llega = d > 0 && !sinMovimiento() && porDia[d].every(i => !est.abiertas[i] && !completa(i));
+  if (llega) { pareja.s = pareja.obj = 0; pareja.modo = "moto"; $("#nodos").innerHTML = ""; mundoEl.scrollTop = centraEn(enLinea(plano.pl, 0).y - 20); }
   await espera(sinMovimiento() ? 600 : 1500);
   td.classList.remove("on");
+  if (!llega) return;
+  await espera(450);
+  pareja.obj = objetivoPareja(); camara = true;
+  while (pareja.s !== pareja.obj && est.dia === d) await espera(100);
+  await espera(250);
+  if (est.dia === d) pintaNodos(true);
 }
 
 // Iconito pixel desde filas de texto: cada letra es un color de la paleta, "." es vacío.

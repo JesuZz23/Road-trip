@@ -19,6 +19,7 @@ await ctx.addInitScript(([d, r]) => {
 const pag = await ctx.newPage();
 const errores = []; pag.on("pageerror", e => errores.push(e.message));
 await pag.goto(`http://127.0.0.1:${PUERTO}/`);
+await pag.waitForTimeout(1200); if (await pag.$("#splash")) { await pag.click("#splash"); await pag.waitForTimeout(1800); }   // toca INSERT COIN
 let t0 = 0;
 for (const [k, t] of tiempos.split(",").map(Number).entries()) {
   await pag.waitForTimeout(t - t0); t0 = t;
