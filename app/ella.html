@@ -1023,6 +1023,37 @@ const S = {
   mataFlor: v => hazSprite("mataFlor" + v % 4, 12, 9, ({ O, P }) => { const c = ["#9b7fd0", "#ef6f8f", "#f4d35e", "#ffffff"][v % 4];
     O(6, 8, 5, 1, "rgba(46,26,84,.18)"); O(6, 5, 5, 3, "#2d6a28"); O(5, 4, 4, 2, "#3f8a35"); O(4, 3, 2, 1, "#5aa847");
     for (const [x, y] of [[2, 3], [5, 1], [8, 2], [10, 4], [4, 5], [7, 5], [3, 6]]) { P(x, y, c); P(x, y - 1, c === "#ffffff" ? "#f4d35e" : "#ffffff"); } }),
+  // Bromelia: roseta de hojas en punta con el centro rojo-naranja.
+  bromelia: v => hazSprite("bromelia" + v % 2, 9, 7, ({ L, P, O }) => { const c = v % 2 ? ["#e0573a", "#f2a33c"] : ["#d8344a", "#ff7a8a"];
+    O(4, 6, 4, 1, "rgba(46,26,84,.18)"); L(4, 6, 0, 2, "#3f7a35"); L(4, 6, 8, 2, "#3f7a35"); L(4, 6, 2, 1, "#5aa847"); L(4, 6, 6, 1, "#5aa847"); L(4, 6, 4, 0, "#2d6a28");
+    P(4, 3, c[0]); P(3, 2, c[1]); P(5, 2, c[1]); P(4, 1, c[0]); P(4, 4, c[0]); }),
+  // Muro de escalar: pared con agarres de colores y su caseta.
+  muroEscalar: () => hazSprite("muroEscalar", 22, 32, ({ R, P }) => { R(2, 31, 20, 1, "rgba(46,26,84,.25)"); R(1, 0, 20, 30, "#8a8076"); R(1, 0, 20, 1, "#a8a094"); R(19, 0, 2, 30, "#6f665c"); R(0, 28, 22, 3, "#6b4a2b");
+    const C = ["#d8344a", "#f4d35e", "#3b7fd0", "#4d8b31", "#f2a33c", "#9b5fd0"]; for (let k = 0; k < 26; k++) P(2 + (k * 7) % 17, 1 + (k * 11) % 26, C[k % 6]);
+    for (const x of [7, 14]) R(x, 0, 1, 28, "#7a7068"); }),
+  // Gobernación de Caldas: fachada republicana blanca con columnas, frontón y escalinata.
+  gobernacion: () => hazSprite("gobernacion", 54, 36, ({ R, E, P }) => { R(2, 34, 52, 2, "rgba(46,26,84,.25)");
+    R(0, 8, 54, 24, "#ece6da"); R(0, 8, 54, 2, "#d6cfc0"); R(0, 30, 54, 2, "#c9c1b0");
+    for (let k = 0; k < 7; k++) { const x = 3 + k * 7.5 | 0; R(x, 12, 3, 18, "#f8f4ec"); R(x + 2, 12, 1, 18, "#cfc7b6"); }
+    for (let k = 0; k < 6; k++) { const x = 7 + k * 7.5 | 0; E(x, 14, 3, 5, "#ffd98a"); E(x, 22, 3, 5, "#ffd98a"); R(x, 13, 3, 1, "#8a8478"); }
+    for (let y = 0; y < 8; y++) R(20 - y * 1.6 | 0, y, 14 + y * 3.2 | 0, 1, y < 2 ? "#cfc7b6" : "#e4ddd0"); R(25, 3, 4, 3, "#c9a24a");
+    R(22, 26, 10, 6, "#6b4a2b"); R(18, 32, 18, 2, "#b5ad9c"); P(27, 0, "#c8463c"); R(27, 0, 1, 1, "#f4d35e"); }),
+  // Bus intermunicipal visto de lado (blanco con franja de color).
+  bus: v => hazSprite("bus" + v % 3, 28, 11, ({ R, E, P }) => { const c = ["#2f7a4a", "#c8463c", "#3b6fb0"][v % 3]; R(1, 10, 26, 1, "rgba(46,26,84,.25)");
+    R(0, 1, 28, 7, "#f1ece4"); R(0, 0, 28, 1, "#d6cfc0"); R(0, 5, 28, 1, c); R(0, 6, 28, 1, c); for (let x = 3; x < 25; x += 4) E(x, 2, 3, 2, "#bfe0f2"); E(25, 2, 2, 3, "#bfe0f2");
+    R(4, 8, 4, 2, "#222222"); R(20, 8, 4, 2, "#222222"); P(5, 8, "#8a8a8a"); P(21, 8, "#8a8a8a"); }),
+  // Estación grande del cable: techo curvo, vidrios, tablero y una cabina entrando.
+  estacionGrande: () => hazSprite("estacionG", 58, 34, ({ R, E, P, O }) => { R(3, 32, 54, 2, "rgba(46,26,84,.25)");
+    for (let x = 0; x < 58; x++) { const a = Math.round(6 * Math.sqrt(Math.max(0, 1 - ((x - 28.5) / 29.5) ** 2))); R(x, 8 - a, 1, a + 2, "#5d6272"); P(x, 8 - a, "#8a90a0"); }
+    R(2, 10, 54, 20, "#d8d3ca"); R(2, 10, 54, 1, "#bdb7ac"); E(5, 13, 48, 9, "#bfe0f2"); for (let x = 5; x < 53; x += 8) R(x, 13, 1, 9, "#8a90a0");
+    R(22, 23, 14, 7, "#5d6272"); E(24, 24, 10, 5, "#ffe9a8"); R(1, 29, 56, 2, "#8a8580");
+    R(40, 15, 10, 7, "#c8463c"); R(41, 16, 8, 4, "#d9e4ec"); R(44, 13, 1, 2, "#2a2a2a"); R(2, 24, 16, 1, "#3b6fb0"); }),
+  // Vendedor de globos: persona con el ramo de globos de colores encima.
+  globos: () => hazSprite("globos", 13, 26, ({ R, O, P, L }) => { const C = ["#d8344a", "#f4d35e", "#3b7fd0", "#4d8b31", "#ef7fa6", "#9b5fd0"];
+    [[3, 3], [7, 2], [10, 4], [5, 6], [9, 7], [2, 8]].forEach(([x, y], k) => { O(x, y, 2, 2, C[k]); P(x - 1, y - 1, "#ffffff"); L(x, y + 2, 6, 14, "#d9d3c6"); });
+    R(5, 15, 3, 2, "#2a1d16"); R(5, 17, 3, 2, "#c99a6e"); R(4, 19, 5, 4, "#2f6f6a"); R(5, 23, 1, 3, "#2b2b33"); R(7, 23, 1, 3, "#2b2b33"); R(3, 25, 7, 1, "rgba(46,26,84,.2)"); }),
+  // Máquina de café de la barra (con luz cálida).
+  cafetera: () => hazSprite("cafetera", 10, 9, ({ R, E, P }) => { R(0, 1, 10, 7, "#b5b0a8"); R(0, 1, 10, 1, "#d8d3ca"); R(1, 8, 8, 1, "#5e5e5e"); E(2, 3, 2, 1, "#ff9a52"); R(6, 5, 1, 2, "#3a3a3a"); P(3, 6, "#6b4a2b"); P(7, 7, "#f1ece4"); R(4, 0, 2, 1, "#8a8a8a"); }),
   // Bebedero de colibríes: poste de madera con el frasco rojo y florecitas amarillas para tomar.
   bebedero: () => hazSprite("bebedero", 5, 14, ({ R, P }) => { R(2, 5, 1, 9, "#6b4a2b"); R(1, 13, 3, 1, "#5e3c20"); P(2, 0, "#3a2a1a"); R(1, 1, 3, 3, "#d8344a"); P(1, 1, "#ff7a8a"); R(0, 4, 5, 1, "#b02a3c"); P(0, 4, "#f4d35e"); P(4, 4, "#f4d35e"); P(2, 4, "#f4d35e"); }),
   // Bonsái en su matera, con el tronco torcido y el follaje en almohadillas.
@@ -1101,6 +1132,20 @@ function colorSuelo(t, x, y, h) {
       if (h > .996) return os ? 0x8fd06a : [0xffffff, 0xf4d35e, 0xef6f8f, 0xb58df0][Math.floor(hash(x, y, 64) * 4)];
       if (os) return v < .36 ? 0x285632 : v < .52 ? 0x2e6436 : v < .68 ? 0x36703a : 0x3e7c3e;
       return v < .36 ? 0x438c3e : v < .52 ? 0x4e9a42 : v < .68 ? 0x5aa646 : 0x68b24c; }
+    case "barrio": {   // ciudad desde arriba: manzanas con hileras de casas de techo a dos aguas, calles con andén y patios verdes
+      const BW = 40, BH = 36, bx = x % BW, by = y % BH, ix = Math.floor(x / BW), iy = Math.floor(y / BH);
+      if (bx < 5 || by < 5) { if (bx === 0 || bx === 4 || by === 0 || by === 4) return (x + y) % 6 ? 0xb9b4ac : 0x9d978e; return hash(x, y, 92) < .5 ? 0x4a4a52 : 0x52525a; }
+      const u = bx - 5, v = by - 5, fila = v < 15 ? 0 : 1, hv = v % 15, hc = Math.floor(u / 7), hu = u % 7;
+      if (hash(ix * 7 + hc, iy * 2 + fila, 91) < .17) return colorSuelo("prado", x, y, hash(x, y, 17));
+      const RO = [0xa5503b, 0xae5640, 0x9a5a44, 0xb4603f, 0xa04a38, 0xa5503b, 0x9a5a44, 0xb4603f, 0x8f949a, 0xcfcac0];
+      let c = RO[Math.floor(hash(ix * 7 + hc, iy * 2 + fila, 93) * RO.length)];
+      if (hu === 6) return 0x3a2e28;
+      if (hv === 0 || hv === 14) return dk(c, .62);
+      if (hv === 7) return lt(c, 1.22);
+      c = hv < 7 ? lt(c, 1.08) : dk(c, .86);
+      if (hv % 2 === 0) c = dk(c, .93);
+      if (hash(ix * 7 + hc, iy * 2 + fila, 94) < .2 && hu >= 2 && hu <= 3 && hv >= 3 && hv <= 4) return 0x6a6a72;   // chimenea / tanque
+      return c; }
     case "anden": return (lx % 8 === 0 || ly % 8 === 0) ? 0x9d978e : (h < .5 ? 0xb9b4ac : 0xc2bdb5);
     case "adoquin": { const f = y >> 2, off = (f & 1) * 4; if ((y & 3) === 3 || ((x + off) & 7) === 7) return 0x6f574d; return hash((x + off) >> 3, f, 5) < .5 ? 0xa0786a : 0x8f6a5d; }
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
@@ -1454,45 +1499,118 @@ const ESCENAS = {
       A.act({ tipo: "nubes", ...A.rect(0, 60, 192, 190), n: 3, v: 1.4, off: 20, tam: 1.1, col: "#ffffff", al: .16 });
       A.act({ tipo: "pajaros", y: A.Y(24), n: 3, v: 8, off: 0 });
     } },
-  bosque: { base: "dosel", camino: "tierra", luz: "dia", relleno: [],
+  // Ecoparque Los Yarumos: bosque de niebla dentro de la ciudad. Cascada con su río, puente tibetano, canopy entre los árboles,
+  // muro de escalar, mirador de madera, sendero de bromelias y mucho bosque con los mismos árboles y pasto del Recinto.
+  bosque: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [r => S.bromelia(r() * 2 | 0), .04], [r => S.roca(r() * 2 | 0), .03], [() => S.helecho(), .05], [() => S.hongos(), .02], [() => S.piedritas(), .02]],
     poner(A) {
-      A.suelo(4, 3, 7, 7, "pastoOscuro"); A.suelo(11, 0, 11, 6, "tejados");
-      A.spr(S.miradorMadera(), 88, 50); A.spr(S.banca(), 70, 108); A.spr(S.helecho(), 112, 100); A.spr(S.pino(), 112, 62);
-      const l = A.linea(70, 60, 190, 230, "#2a2a2a", 12); A.act({ tipo: "cable", l, n: 1, vel: .06, w: 3, h: 5, col: "#d9443a" });
-      A.act({ tipo: "pajaros", y: A.Y(140), n: 5, v: 10, off: 40 });
-      A.act({ tipo: "mariposas", x: A.X(90), y: A.Y(90), r: 18, n: 3, o: 2, cols: ["#3b7fd0", "#f4d35e"] });
-      A.act({ tipo: "nubes", ...A.rect(0, 10, 192, 220), n: 3, v: 5, off: 30, col: "#ffffff", al: .7, sombra: true });
-      A.act({ tipo: "colibri", x: A.X(96), y: A.Y(110), r: 18, n: 1 }); A.act({ tipo: "mirones", pts: A.pts([[94, 60], [102, 60]]) });
+      A.suelo(0, 0, 1, 15, "pradoOscuro"); A.suelo(4, 10, 11, 15, "pradoOscuro"); A.suelo(10, 3, 11, 9, "pradoOscuro");
+      const RIO = [[168, 92], [160, 110], [164, 128], [148, 150], [128, 170], [110, 186], [96, 206], [92, 226]];
+      A.dibuja((g, M) => {
+        // Peña de la cascada: roca en capas con musgo.
+        for (let y = 46; y < 92; y++) { const Y = M(y), Y2 = M(y + 1), w = 32 - Math.abs(y - 69) * .55 + (hash(0, y >> 2, 71) * 5 | 0);
+          for (let x = Math.round(192 - w); x < 192; x++) { const bx = (x + ((y >> 3) & 1) * 4) >> 3, by = y >> 3, e = (x + ((y >> 3) & 1) * 4) % 8 === 0 || y % 8 === 0, borde = x < 192 - w + 2;
+            g.fillStyle = borde ? "#4e4a45" : y < 50 + (hash(x, 0, 72) * 4 | 0) ? (x & 1 ? "#4d8b31" : "#5ea03c") : e ? "#5c5852" : hash(bx, by, 73) < .2 ? "#5a8a4a" : hash(bx, by, 74) < .5 ? "#7d7a74" : "#8c8880"; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        for (let y = 54; y < 92; y++) { const Y = M(y), Y2 = M(y + 1); for (let x = 163; x < 173; x++) { const k = (x * 7 + y) % 5; g.fillStyle = x === 163 || x === 172 ? "#e8f3fb" : k === 0 ? "#ffffff" : k < 3 ? "#9cc7ef" : "#cfe5f7"; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        // Río sinuoso con orillas de piedra, y una laguna al final.
+        const pts = RIO.map(([x, y]) => [x, M(y)]);
+        const pinta = (rad, col) => { g.fillStyle = col; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n;
+          for (let dy = -rad; dy <= rad; dy++) { const m = Math.round(Math.sqrt(rad * rad - dy * dy)); g.fillRect(Math.round(x) - m, Math.round(y) + dy, 2 * m + 1, 1); } } } };
+        pinta(7, "#7d7a74"); pinta(5, "#2f6fc0"); pinta(3, "#3b7fd0"); pinta(1, "#5a96dc");
+        const lx = 92, ly = M(234); for (let dy = -10; dy <= 10; dy++) { const m = Math.round(16 * Math.sqrt(1 - (dy / 10.5) ** 2)); g.fillStyle = "#7d7a74"; g.fillRect(lx - m - 2, ly + dy, 2 * m + 5, 1); g.fillStyle = Math.abs(dy) > 7 ? "#3b7fd0" : "#2f6fc0"; g.fillRect(lx - m, ly + dy, 2 * m + 1, 1); }
+        // Puente tibetano: tablas sobre el río y cuerdas a los lados.
+        const by = M(170); g.fillStyle = "#3a2a1a"; g.fillRect(108, by - 4, 46, 1); g.fillRect(108, by + 4, 46, 1);
+        for (let x = 110; x < 152; x += 3) { g.fillStyle = (x >> 1) & 1 ? "#a5703f" : "#8a5a32"; g.fillRect(x, by - 2, 2, 5); }
+        for (const x of [108, 152]) { g.fillStyle = "#5e3c20"; g.fillRect(x, by - 7, 2, 12); }
+      });
+      // Cascada que cae de la peña y espuma en el pozo.
+      A.act({ tipo: "rio", ...A.rect(164, 56, 8, 36), vel: 60, n: 18 });
+      A.act({ tipo: "corriente", pts: A.pts(RIO), vel: 14, n: 14 });
+      A.act({ tipo: "brillos", pts: A.pts([[166, 92], [170, 94], [88, 232], [98, 236], [84, 238]]) });
+      A.act({ tipo: "patos", x: A.X(92), y: A.Y(234), rx: 10, ry: 5, n: 2 });
+      A.gente(112, 172, 38, 2);
+      // Mirador de madera arriba con gente, y el muro de escalar al lado con su escalador.
+      A.spr(S.miradorMadera(), 70, 52); A.act({ tipo: "mirones", pts: A.pts([[76, 58], [84, 58]]) });
+      A.spr(S.muroEscalar(), 100, 60); A.act({ tipo: "escalador", x: A.X(108), y0: A.Y(64), y1: A.Y(84), o: .3, ropa: "#e07a2a" });
+      A.act({ tipo: "mirones", pts: A.pts([[118, 96], [96, 96]]) });
+      // Canopy: dos cables que bajan desde el mirador por encima del bosque.
+      const c1 = A.linea(150, 40, 124, 100, "#3a3026", 4), c2 = A.linea(128, 104, 166, 156, "#3a3026", 4);
+      A.dibuja((g, M) => { for (const [x, y] of [[150, 40], [124, 100], [128, 104], [166, 156]]) { const Y = M(y); g.fillStyle = "#6b4a2b"; g.fillRect(x - 3, Y, 7, 2); g.fillStyle = "#8a5a32"; g.fillRect(x - 3, Y, 7, 1); } });
+      A.act({ tipo: "canopy", l: c1, n: 2, vel: .07 }); A.act({ tipo: "canopy", l: c2, n: 1, vel: .06 });
+      // Bosque: árboles grandes como en el Recinto, orquídeas, guaduas y bromelias en el sendero.
+      for (const [x, y, v] of [[132, 48, 0], [150, 50, 1], [176, 104, 0], [178, 140, 1], [168, 176, 0], [176, 214, 1], [140, 210, 0], [158, 238, 1], [118, 238, 0], [66, 160, 1], [70, 196, 0], [124, 120, 1], [104, 140, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34 + 34);
+      for (const [x, y, v] of [[2, 40, 0], [2, 96, 1], [2, 150, 0], [2, 206, 1]]) A.spr(S.arbolGrande(v), x - 6, y);
+      for (const [x, y, v] of [[88, 108, 0], [150, 194, 1], [64, 230, 2]]) A.spr(S.arbolOrq(v), x, y);
+      A.spr(S.guadua(), 186, 28); A.spr(S.guadua(), 10, 236);
+      for (const [x, y, v] of [[66, 120, 0], [66, 134, 1], [66, 104, 1], [80, 146, 0], [118, 156, 1], [134, 104, 0]]) A.spr(S.bromelia(v), x, y);
+      A.spr(S.banca(), 70, 138); A.act({ tipo: "mirones", pts: A.pts([[74, 140], [78, 140]]) });
+      A.act({ tipo: "pajaros", y: A.Y(30), n: 4, v: 9, off: 40 });
+      A.act({ tipo: "colibri", x: A.X(80), y: A.Y(124), r: 14, n: 2 });
+      A.act({ tipo: "mariposas", x: A.X(130), y: A.Y(140), r: 20, n: 4, o: 2, cols: ["#3b7fd0", "#f4d35e", "#ef6f8f"] });
+      A.act({ tipo: "nubes", ...A.rect(0, 60, 192, 190), n: 3, v: 1.4, off: 50, tam: 1.1, col: "#ffffff", al: .16 });
     } },
-  cable: { base: "tejados", camino: "adoquin", luz: "dia", relleno: [],
+  // Estación Cámbulos del cable, junto a la terminal de buses: fila para subir, buses parqueados, parquecito y el barrio alrededor.
+  cable: { base: "barrio", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(8, 9, 11, 15, "dosel"); A.suelo(0, 12, 1, 15, "dosel");
-      A.spr(S.estacionCable(), 66, 104);
-      const l1 = A.linea(110, 250, 204, 170, "#2a2a2a", 5);
+      A.suelo(4, 6, 7, 10, "anden"); A.suelo(8, 7, 11, 12, "anden"); A.suelo(4, 11, 7, 15, "prado");
+      A.spr(S.estacionGrande(), 66, 104); A.luzEn(A.spr(S.farol(), 64, 124), 2, 2, 12, "#ffd38a");
+      A.act({ tipo: "mirones", pts: A.pts([[72, 132], [76, 133], [80, 132], [84, 133], [88, 132], [92, 133]]) });
+      // Terminal de transportes: techo largo y buses parqueados en sus bahías.
+      A.dibuja((g, M) => { const y0 = M(114), y1 = M(124); g.fillStyle = "#8a90a0"; g.fillRect(130, y0, 60, y1 - y0); g.fillStyle = "#a8aebb"; g.fillRect(130, y0, 60, 2); g.fillStyle = "#5d6272"; g.fillRect(130, y1, 60, 1);
+        g.fillStyle = "#e8e6e0"; for (let k = 0; k < 4; k++) g.fillRect(132, M(140 + k * 16) - 1, 56, 1); });
+      [[132, 140, 0], [158, 156, 1], [134, 172, 2], [160, 188, 0]].forEach(([x, y, v]) => A.spr(S.bus(v), x, y - 11 + 11));
+      A.act({ tipo: "gente", ...A.rect(130, 126, 60, 12), y: A.Y(130), n: 3, o: 2 });
+      // Parquecito con árboles, bancas y gente.
+      for (const [x, y, v] of [[78, 196, 0], [104, 226, 1], [72, 250, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34);
+      A.spr(S.banca(), 92, 200); A.spr(S.banca(), 70, 230); A.perro(96, 240, 14, "#8a5a32", { dueno: true, ropa: "#3b6fb0" });
+      for (const [x, y, v] of [[100, 180, 0], [66, 214, 2], [110, 248, 1]]) A.spr(S.mataFlor(v), x, y);
+      A.spr(S.kiosco(1), 110, 186);
+      // Árboles en las calles del barrio y el cable a Villamaría con sus cabinas.
+      for (const [x, y, v] of [[176, 70, 0], [144, 76, 1], [182, 226, 0], [150, 232, 1], [2, 60, 0], [2, 180, 1]]) A.spr(S.arbolGrande(v), x - 10, y - 34);
+      const l1 = A.linea(116, 112, 204, 40, "#2a2a2a", 5);
       A.act({ tipo: "cable", l: l1, n: 3, vel: .035, w: 6, h: 5, col: "#3b6fb0", ventana: true });
       A.act({ tipo: "cabinas" });
+      A.act({ tipo: "autos", ...A.rect(124, -10, 5, 280), n: 2 });
       A.act({ tipo: "pajaros", y: A.Y(60), n: 4, v: 10, off: 10 });
-      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 200), n: 2, v: 4, off: 60, col: "#ffffff", al: .6, sombra: true });
     } },
+  // Centro: Plaza de Bolívar con la catedral, la Gobernación, el Bolívar Cóndor, árboles, palomas, vendedores y la estación Fundadores.
   plaza: { base: "baldosa", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(0, 13, 11, 15, "tejados"); A.suelo(0, 0, 1, 12, "tejados");
-      A.spr(S.catedral(), 108, 38); A.spr(S.bolivar(), 74, 104); A.spr(S.fuente(), 124, 148);
-      A.gato(A.spr(S.arbol(0), 168, 112)); A.perro(126, 196, 20, "#d9a520", { dueno: true }); A.spr(S.palma(), 162, 180); A.spr(S.arbol(2), 96, 146);
-      A.spr(S.banca(), 110, 176); A.spr(S.banca(), 144, 190); A.spr(S.banca(), 76, 184);
-      for (const [x, y] of [[100, 110], [180, 160]]) { A.spr(S.farol(), x, y); A.luz(x + 2, y + 2, 14, "#ffd38a"); }
-      A.spr(S.estacionCable(), 68, 214);
-      A.act({ tipo: "brillos", pts: [[130, 154], [136, 156], [142, 153], [134, 159]].map(([x, y]) => [A.X(x), A.Y(y)]) });
-      A.act({ tipo: "palomas", pts: [[100, 196], [118, 200], [130, 190], [150, 178], [90, 170], [140, 172], [160, 200]].map(([x, y]) => [A.X(x), A.Y(y)]) });
+      A.suelo(0, 13, 11, 15, "barrio"); A.suelo(0, 0, 1, 12, "barrio"); A.suelo(4, 0, 11, 1, "barrio");
+      A.spr(S.catedral(), 126, 40); A.spr(S.gobernacion(), 66, 58);
+      A.dibuja((g, M) => {   // rosetón de la plaza alrededor de la estatua
+        const cx = 116, cy = M(150); for (let dy = -22; dy <= 22; dy++) for (let dx = -30; dx <= 30; dx++) { const r = Math.hypot(dx / 1.35, dy); if (r > 22) continue;
+          g.fillStyle = r > 20.5 ? "#8a7f70" : ((Math.floor(r / 3) + (Math.floor(Math.atan2(dy, dx) * 4) & 1)) & 1) ? "#c9bca5" : "#ded3be"; g.fillRect(cx + dx, cy + dy, 1, 1); } });
+      A.spr(S.bolivar(), 107, 150);
+      for (const [x, y, v] of [[90, 128, 0], [182, 120, 1], [182, 196, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34);
+      A.spr(S.fuente(), 150, 168);
+      A.act({ tipo: "brillos", pts: A.pts([[156, 158], [162, 160], [168, 157]]) });
+      A.spr(S.banca(), 86, 176); A.spr(S.banca(), 140, 196); A.spr(S.banca(), 160, 140); A.spr(S.banca(), 96, 124);
+      A.act({ tipo: "mirones", pts: A.pts([[90, 178], [144, 198], [148, 198], [164, 142]]) });
+      for (const [x, y] of [[118, 108], [176, 160], [100, 196]]) A.luzEn(A.spr(S.farol(), x, y), 2, 2, 14, "#ffd38a");
+      A.spr(S.globos(), 132, 122); A.spr(S.carrito(1), 168, 206); A.act({ tipo: "vapor", pts: A.pts([[172, 196]]) }); A.spr(S.obleas(), 120, 206);
+      A.gato(A.spr(S.arbolGrande(1), 68, 166), "#f1ece4");
+      A.perro(126, 196, 20, "#d9a520", { dueno: true });
+      A.spr(S.estacionCable(), 68, 216);
+      A.act({ tipo: "palomas", pts: A.pts([[100, 196], [118, 200], [130, 186], [150, 182], [92, 168], [140, 172], [160, 200], [124, 174], [110, 166], [134, 160]]) });
       A.act({ tipo: "pajaros", y: A.Y(20), n: 3, v: 7, off: 90 });
-      A.gente(64, 130, 128, 3); A.gente(64, 200, 128, 3);
+      A.gente(64, 136, 128, 3); A.gente(64, 206, 128, 3);
     } },
-  atardecer: { base: "madera", camino: "madera", luz: "tarde", relleno: [],
+  // Café La Terraza, piso 23: terraza de madera con la barra de café, mesitas con tazas humeando, matas, bombillos
+  // y al frente el atardecer con la catedral y el nevado.
+  atardecer: { base: "madera", camino: "baldosa", luz: "tarde", relleno: [],
     poner(A) {
-      A.suelo(0, 0, 1, 15, "tejados"); cieloConBaranda(A, { ciudad: true });
-      A.spr(S.barra(), 66, 54); A.spr(S.mesa(0), 66, 96); A.spr(S.mesa(1), 84, 136); A.spr(S.mesa(2), 66, 186); A.spr(S.mesa(0), 86, 222);
-      A.spr(S.maceta(), 98, 58); A.spr(S.maceta(), 96, 238); A.spr(S.maceta(), 98, 160);
-      A.act({ tipo: "mirones", pts: A.pts([[100, 120], [100, 180], [96, 210]]) });
+      A.suelo(0, 0, 1, 15, "barrio"); cieloConBaranda(A, { ciudad: true });
+      A.spr(S.catedral(), 132, 150);
+      A.spr(S.barra(), 66, 54); A.spr(S.cafetera(), 70, 50); A.spr(S.cafetera(), 88, 50);
+      A.act({ tipo: "vapor", pts: A.pts([[74, 48], [92, 48]]) });
+      A.act({ tipo: "barra2", ...A.rect(66, 34, 36, 20), gente: [{ x: 18, pelo: "#2a1d16", piel: "#c99a6e", mujer: true }] });
+      [[66, 96, 0], [84, 132, 1], [66, 176, 2], [86, 214, 0]].forEach(([x, y, v]) => A.spr(S.mesa(v), x, y));
+      A.act({ tipo: "vapor", pts: A.pts([[74, 98], [92, 134], [74, 178], [94, 216]]) });
+      A.act({ tipo: "mirones", pts: A.pts([[70, 116], [80, 116], [88, 152], [98, 152], [70, 196], [90, 234], [100, 234]]) });
+      A.parejas(100, 90, 150, 2);
+      for (const [x, y] of [[98, 58], [96, 238], [98, 160], [66, 74], [66, 150], [66, 250], [98, 110], [98, 200]]) A.spr(S.maceta(), x, y);
+      const l = A.linea(104, 50, 104, 250, "#2a2420", 0); A.act({ tipo: "focos", l, n: 22, cols: ["#ffe9a8", "#ffd27a", "#ffb3c8"] });
+      const l2 = A.linea(64, 80, 104, 80, "#2a2420", 4); A.act({ tipo: "focos", l: l2, n: 7, cols: ["#ffe9a8", "#ffd27a"] });
     } },
   paramo: { base: "pastoSeco", camino: "tierra", luz: "dia", relleno: [[() => S.frailejon(), .24], [() => S.paja(), .22], [() => S.roca(0), .04]],
     poner(A) {
@@ -1986,6 +2104,19 @@ Object.assign(ACT, {
     F.pxA(x - 4 * d - 1, y + 1, 3, 1, "#cfe6ff", .6); F.px(x - 2, y - 1, 4, 2, i % 2 ? "#f1ece4" : "#8a6a4a"); F.px(x + d * 2 - (d < 0 ? 1 : 0), y - 3, 2, 2, i % 2 ? "#f1ece4" : "#2f6f4a"); F.px(x + d * 3 + (d > 0 ? 1 : -1) - (d < 0 ? 1 : 0), y - 2, 1, 1, "#f2a33c"); } },
   banistas(a, t, F) { a.pts.forEach(([x, y], i) => { const b = Math.round(Math.sin(t * 1.3 + i * 2)); F.pxA(x - 2, y + 2, 6, 1, "#a6eee7", .7); F.px(x, y - 2 + b, 3, 2, i % 2 ? "#2a1d16" : "#4a2a1a"); F.px(x, y + b, 3, 2, i % 2 ? "#9a6a44" : "#f0c49a"); }); },
   tren(a, t, F) { const L = ANCHO + 160, x = ((t * 34 + a.off) % L) - 80; F.spr(S.tren(), x, a.y, false); },
+  // Canopy: gente colgada de la polea bajando por el cable, con la cuerda tensa.
+  canopy(a, t, F) { const l = a.l, ROPA = ["#e07a2a", "#3b6fb0", "#d8344a", "#4d8b31", "#9b5fd0"];
+    for (let i = 0; i < a.n; i++) { const u = ((t * a.vel + i / a.n) % 1), x = l.x0 + (l.x1 - l.x0) * u, y = l.y0 + (l.y1 - l.y0) * u + l.comba * 4 * u * (1 - u);
+      F.pxA(x + 3, y + 18, 5, 2, "#2e1a54", .14); F.px(x - 1, y, 3, 1, "#5d6272"); F.px(x, y + 1, 1, 3, "#2a2a2a");
+      F.px(x - 1, y + 4, 3, 2, "#2a1d16"); F.px(x - 1, y + 6, 3, 3, ROPA[i % 5]); F.px(x - 2, y + 6, 1, 2, "#f2c14e"); F.px(x - 1, y + 9, 1, 2, "#2b2b33"); F.px(x + 1, y + 9, 1, 2, "#2b2b33"); } },
+  // Escalador que sube por el muro y baja de nuevo, con la cuerda desde arriba.
+  escalador(a, t, F) { const q = (t * .08 + a.o) % 1, sube = q < .7, f = sube ? q / .7 : 1 - (q - .7) / .3, y = a.y1 - (a.y1 - a.y0) * f, paso = Math.floor(t * 3) % 2;
+    F.px(a.x, a.y0 - 4, 1, Math.max(0, y - a.y0 + 2), "#f2c14e");
+    F.px(a.x - 1, y, 3, 2, "#2a1d16"); F.px(a.x - 1, y + 2, 3, 3, a.ropa || "#d8344a"); F.px(a.x - 2 - paso, y + 1, 1, 2, "#c99a6e"); F.px(a.x + 2 + paso, y + 2, 1, 2, "#c99a6e"); F.px(a.x - 1, y + 5, 1, 2, "#2b2b33"); F.px(a.x + 1, y + 5, 1, 2, "#2b2b33"); },
+  // Brillos que bajan por un río: puntos claros que avanzan por la línea del agua.
+  corriente(a, t, F) { const P_ = a.pts, L = [0]; for (let i = 1; i < P_.length; i++) L.push(L[i - 1] + Math.hypot(P_[i][0] - P_[i - 1][0], P_[i][1] - P_[i - 1][1]));
+    const tot = L[L.length - 1]; for (let i = 0; i < a.n; i++) { let d = ((t * a.vel + i * tot / a.n) % tot); let j = 1; while (j < L.length - 1 && L[j] < d) j++;
+      const f = (d - L[j - 1]) / (L[j] - L[j - 1]), x = P_[j - 1][0] + (P_[j][0] - P_[j - 1][0]) * f + ((i * 5) % 7 - 3), y = P_[j - 1][1] + (P_[j][1] - P_[j - 1][1]) * f; F.pxA(x, y, 2, 1, "#d8ecff", .8); } },
   // Telesilla: sillas que suben por un cable y bajan por el otro; las que suben llevan parejas.
   telesilla(a, t, F) { const ROPA = ["#3b6fb0", "#c8463c", "#d9a520", "#4d8b31", "#8a5a9e", "#ef7fa6", "#2f6f6a"], PELO = ["#2a1d16", "#4a2a1a", "#7a5a3a", "#1e1510"];
     for (const [l, sube] of [[a.l1, 1], [a.l2, 0]]) for (let i = 0; i < a.n; i++) { const u = ((t * a.vel * (sube ? -1 : 1) + i / a.n) % 1 + 1) % 1, x = Math.round(l.x0 + (l.x1 - l.x0) * u), y = Math.round(l.y0 + (l.y1 - l.y0) * u);
