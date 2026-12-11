@@ -10,4 +10,5 @@ await ctx.addInitScript(() => { localStorage.setItem("nuestroviaje-estado", JSON
 const pag = await ctx.newPage();
 await pag.goto(`http://127.0.0.1:${PUERTO}/`); await pag.waitForTimeout(5050);
 for (let k = 0; k < 10; k++) { await pag.screenshot({ path: `${sal}/ola-${k}.png`, clip: { x: 0, y: 110, width: 402, height: 110 } }); await pag.waitForTimeout(60); }
+for (let k = 0; k < 4; k++) { await pag.screenshot({ path: `${sal}/coin-${k}.png`, clip: { x: 60, y: 740, width: 282, height: 60 } }); await pag.waitForTimeout(140); }
 await nav.close(); srv.kill();
