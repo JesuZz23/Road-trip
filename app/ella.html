@@ -242,21 +242,6 @@
   .pxAvanza:active { transform: translateY(3px); box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 3px 0 #356b20, inset 0 -3px 0 #356b20; }
   .pxAvanza .pxTitulo { margin: 0; flex: none; }
   .pxAvanza > svg:first-child { shape-rendering: crispEdges; flex: none; }
-  /* Brillo que recorre el borde: una barrita clara (28 × 3 px) da la vuelta sobre el borde oscuro a saltos de cuadrito,
-     en el sentido del reloj, y descansa un momento entre vuelta y vuelta. Lados largos con más saltos que los cortos. */
-  .pxAvanza:not(.oro)::before { content: ""; position: absolute; left: -3px; top: -3px; width: 28px; height: 3px; pointer-events: none;
-      background: #f4ffe6; box-shadow: 0 0 0 1px rgba(184,240,138,.35); animation: rodea 3.4s infinite; }
-  @keyframes rodea {
-    0%     { left: -3px; top: -3px; width: 28px; height: 3px; opacity: 1; animation-timing-function: steps(28, end); }
-    36%    { left: calc(100% - 25px); top: -3px; width: 28px; height: 3px; animation-timing-function: steps(1, end); }
-    36.1%  { left: 100%; top: -3px; width: 3px; height: 28px; animation-timing-function: steps(5, end); }
-    42%    { left: 100%; top: calc(100% - 25px); width: 3px; height: 28px; animation-timing-function: steps(1, end); }
-    42.1%  { left: calc(100% - 25px); top: 100%; width: 28px; height: 3px; animation-timing-function: steps(28, end); }
-    78%    { left: -3px; top: 100%; width: 28px; height: 3px; animation-timing-function: steps(1, end); }
-    78.1%  { left: -3px; top: calc(100% - 25px); width: 3px; height: 28px; animation-timing-function: steps(5, end); }
-    84%    { left: -3px; top: -3px; width: 3px; height: 28px; opacity: 1; animation-timing-function: steps(1, end); }
-    84.1%, 100% { left: -3px; top: -3px; width: 28px; height: 3px; opacity: 0; }
-  }
   .pxAvanza .chev { display: flex; gap: 1px; flex: none; }
   .pxAvanza .chev svg { width: 8px; height: 14px; shape-rendering: crispEdges; opacity: .25; animation: chevCorre 1.2s steps(1) infinite; }
   .pxAvanza .chev svg:nth-child(2) { animation-delay: .2s; }
@@ -276,7 +261,7 @@
   @keyframes brilla { 0% { opacity: 1; transform: scale(1); } 10% { opacity: 1; transform: scale(.34); } 20%, 100% { opacity: 0; } }
   @keyframes regaloSalta { 0%, 60% { transform: none; } 70% { transform: translateY(-3px); } 80% { transform: translateY(0); } 88% { transform: translateY(-1.5px); } }
   @keyframes chevCorre { 0%, 45% { opacity: 1; } 50%, 100% { opacity: .25; } }
-  @media (prefers-reduced-motion: reduce) { .pxAvanza > svg:first-child, .pxAvanza .chev svg { animation: none; opacity: 1; } .pxAvanza .brillo, .pxAvanza::before { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pxAvanza > svg:first-child, .pxAvanza .chev svg { animation: none; opacity: 1; } .pxAvanza .brillo { display: none; } }
   .pxOp.verde svg { width: 20px; height: 18px; }
   .pxOp.centro svg { width: 20px; height: 18px; }
   .pxOp.rojo { background: #a3342c; color: #fff; justify-content: center; }
