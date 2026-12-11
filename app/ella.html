@@ -241,7 +241,22 @@
                           inset 0 3px 0 #7cc04f, inset 3px 0 0 #6aa944, inset 0 -6px 0 #356b20, inset -3px 0 0 #3f7a28, 0 9px 0 rgba(43,33,28,.28); }
   .pxAvanza:active { transform: translateY(3px); box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 3px 0 #356b20, inset 0 -3px 0 #356b20; }
   .pxAvanza .pxTitulo { margin: 0; flex: none; }
-  .pxAvanza > svg:first-child { width: 45px; height: 27px; margin: -4px 0 -2px; shape-rendering: crispEdges; flex: none; animation: motoBota .5s steps(1) infinite; }
+  .pxAvanza > svg:first-child { shape-rendering: crispEdges; flex: none; }
+  /* Brillo que recorre el borde: una barrita clara (28 × 3 px) da la vuelta sobre el borde oscuro a saltos de cuadrito,
+     en el sentido del reloj, y descansa un momento entre vuelta y vuelta. Lados largos con más saltos que los cortos. */
+  .pxAvanza:not(.oro)::before { content: ""; position: absolute; left: -3px; top: -3px; width: 28px; height: 3px; pointer-events: none;
+      background: #f4ffe6; box-shadow: 0 0 0 1px rgba(184,240,138,.35); animation: rodea 3.4s infinite; }
+  @keyframes rodea {
+    0%     { left: -3px; top: -3px; width: 28px; height: 3px; opacity: 1; animation-timing-function: steps(28, end); }
+    36%    { left: calc(100% - 25px); top: -3px; width: 28px; height: 3px; animation-timing-function: steps(1, end); }
+    36.1%  { left: 100%; top: -3px; width: 3px; height: 28px; animation-timing-function: steps(5, end); }
+    42%    { left: 100%; top: calc(100% - 25px); width: 3px; height: 28px; animation-timing-function: steps(1, end); }
+    42.1%  { left: calc(100% - 25px); top: 100%; width: 28px; height: 3px; animation-timing-function: steps(28, end); }
+    78%    { left: -3px; top: 100%; width: 28px; height: 3px; animation-timing-function: steps(1, end); }
+    78.1%  { left: -3px; top: calc(100% - 25px); width: 3px; height: 28px; animation-timing-function: steps(5, end); }
+    84%    { left: -3px; top: -3px; width: 3px; height: 28px; opacity: 1; animation-timing-function: steps(1, end); }
+    84.1%, 100% { left: -3px; top: -3px; width: 28px; height: 3px; opacity: 0; }
+  }
   .pxAvanza .chev { display: flex; gap: 1px; flex: none; }
   .pxAvanza .chev svg { width: 8px; height: 14px; shape-rendering: crispEdges; opacity: .25; animation: chevCorre 1.2s steps(1) infinite; }
   .pxAvanza .chev svg:nth-child(2) { animation-delay: .2s; }
@@ -261,8 +276,7 @@
   @keyframes brilla { 0% { opacity: 1; transform: scale(1); } 10% { opacity: 1; transform: scale(.34); } 20%, 100% { opacity: 0; } }
   @keyframes regaloSalta { 0%, 60% { transform: none; } 70% { transform: translateY(-3px); } 80% { transform: translateY(0); } 88% { transform: translateY(-1.5px); } }
   @keyframes chevCorre { 0%, 45% { opacity: 1; } 50%, 100% { opacity: .25; } }
-  @keyframes motoBota { 50% { transform: translateY(-1.5px); } }
-  @media (prefers-reduced-motion: reduce) { .pxAvanza > svg:first-child, .pxAvanza .chev svg { animation: none; opacity: 1; } .pxAvanza .brillo { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pxAvanza > svg:first-child, .pxAvanza .chev svg { animation: none; opacity: 1; } .pxAvanza .brillo, .pxAvanza::before { display: none; } }
   .pxOp.verde svg { width: 20px; height: 18px; }
   .pxOp.centro svg { width: 20px; height: 18px; }
   .pxOp.rojo { background: #a3342c; color: #fff; justify-content: center; }
@@ -1970,7 +1984,7 @@ function pintaAbajo() {
   if (diaCompleto(d)) {
     const ultimo = d === DATOS.dias.length - 1, libre = ultimo || diaDisponible(d + 1);
     ab.innerHTML = ultimo ? `<button class="pxAvanza oro" id="btnPremio" aria-label="Ir por la recompensa">${ICO.regalo()}${textoPx("Ir por la recompensa", "#4a2c03", "#fff3c0", 3)}<i class="brillo b1"></i><i class="brillo b2"></i><i class="brillo b3"></i></button>`
-      : libre ? `<button class="pxAvanza" id="btnAvanzar" aria-label="Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())}">${ICO.moto()}${textoPx(`Avanzar al ${DATOS.dias[d + 1].nombre}`, "#ffffff", "#1f3a14", 3)}<span class="chev" aria-hidden="true">${ICO.chev()}${ICO.chev()}${ICO.chev()}</span></button>`
+      : libre ? `<button class="pxAvanza" id="btnAvanzar" aria-label="Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())}">${textoPx(`Avanzar al ${DATOS.dias[d + 1].nombre}`, "#ffffff", "#1f3a14", 3)}<span class="chev" aria-hidden="true">${ICO.chev()}${ICO.chev()}${ICO.chev()}</span></button>`
       : `<button class="pxBtn" id="btnDescanso">${icoLuna()}<span>El ${esc(DATOS.dias[d + 1].nombre.toLowerCase())} se abre ${cuandoAbre(d + 1).cuando}</span></button>`;
     $("#btnAvanzar")?.addEventListener("click", hojaAvanzar);
     $("#btnDescanso")?.addEventListener("click", () => { SON.ui("noche"); hojaDescanso(); });
@@ -3035,12 +3049,6 @@ const ICO = {
   foto: () => icoPx(["kkkkkkkkkk", "kwwwwwwwwk", "kwwwwwwyyk", "kwwwwwwyyk", "kwwgwwwwwk", "kwgggwwgwk", "kggggggggk", "kggggggggk", "kkkkkkkkkk"], { k: "#2b211c", w: "#9cc4e4", y: "#ffd36a", g: "#4d8b31" }),
   cel: () => icoPx(["kkkkkkk", "kwwwwwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwwwwwk", "kwwkwwk", "kkkkkkk"], { k: "#2b211c", w: "#efe6d6", b: "#9cc4e4" }),
   ayuda: () => icoPx(["..kkkk..", ".kk..kk.", "......kk", ".....kk.", "....kk..", "...kk...", "........", "...kk...", "...kk..."], { k: "#2b211c" }),
-  // moto de lado con los dos (él de azul adelante, ella de amarillo atrás)
-  moto: () => icoPx([".....a.b.......", "....yybbb......", "....yybbs......", "....yybbbs.....", "...yyyybb..g...", "..kkkkkkkkkg...", ".kkwkkkkkkkkk..", "kkwwk....kkwkk.", ".kkk......kkk.."],
-    { a: "#4a2a1a", b: "#3b6fb0", y: "#f7e08a", s: "#9a6a44", k: "#1c1c22", w: "#8a8a8a", g: "#cfd6dc" }),
-  // regalo dorado con moño rojo y corazón
-  regalo: () => icoPx(["...rr.rr...", "..r.rrr.r..", "...rrrrr...", "kkkkkrkkkkk", "kyyyyryyyyk", "kkkkkrkkkkk", ".kyyyrwyyk.", ".kyyyryyyk.", ".kowwrwwok.", ".kyyyryyyk.", ".kkkkkkkkk."],
-    { r: "#d8344a", k: "#4a2c03", y: "#ffd36a", o: "#e8a93a", w: "#fff6d6" }),
   chev: () => icoPx(["w...", "ww..", ".ww.", "..ww", ".ww.", "ww..", "w..."], { w: "#ffffff" }),
   flechaOscura: () => icoPx(["....w...", "....ww..", "wwwwwww.", "wwwwwwww", "wwwwwww.", "....ww..", "....w..."], { w: "#4a2c03" }),
   llave: () => icoPx(["..yyy.....", ".y...y....", ".y...yyyyy", ".y...y.y.y", "..yyy....."], { y: "#ffd36a" }),
