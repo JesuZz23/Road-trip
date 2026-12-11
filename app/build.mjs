@@ -55,6 +55,8 @@ if (new Set(codigosRescate).size !== codigosRescate.length) throw new Error("Có
 const codigosDia = fuente.dias.map((d, k) => {
   if (!d.abre) return "";
   if (isNaN(new Date(d.abre))) throw new Error(`Fecha "abre" inválida en ${d.nombre}`);
+  // Código fijo en paradas.json: así no cambia aunque se cambien las pistas o códigos de las paradas.
+  if (d.codigo) { const c = normaliza(d.codigo); if (!/^[A-Z]{6}$/.test(c)) throw new Error(`Código de día inválido en ${d.nombre}: ${d.codigo}`); return c; }
   const h = createHash("sha256").update(todos.join("|") + "#dia" + k).digest();
   return Array.from(h.subarray(0, 6), b => LETRAS[b % LETRAS.length]).join("");
 });
