@@ -206,6 +206,18 @@
   .nocheTxt { font: 700 17px/1.35 var(--mono); color: var(--ink); margin: 0 0 6px; }
   .nocheSub { font: 500 13px/1.35 var(--mono); color: var(--muted); margin: 0 0 16px; }
   .codigo-dia { margin-top: 14px; }
+  /* Menú en pixel art: botones con esquinas escalonadas (el borde se arma con cuatro sombras sin difuminar). */
+  .pxTitulo { display: block; margin: 4px auto 20px; height: 30px; shape-rendering: crispEdges; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .pxMenu { display: grid; gap: 16px; padding: 3px; }
+  .pxOp { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 0; background: #fffaf2; color: var(--ink);
+          font: 700 15px/1.1 var(--mono); text-align: left; letter-spacing: .01em;
+          box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, inset 0 -4px 0 #e3d6c5, 0 7px 0 rgba(43,33,28,.25); }
+  .pxOp:active { transform: translateY(2px); box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c; }
+  .pxOp svg { width: 24px; height: 24px; shape-rendering: crispEdges; flex: none; }
+  .pxOp .icoSon { width: 26px; height: 20px; }
+  .pxOp.verde { background: #4d8b31; color: #fff; justify-content: center; box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 -4px 0 #356b20, 0 7px 0 rgba(43,33,28,.25); }
+  .pxOp.rojo { background: #a3342c; color: #fff; justify-content: center; }
+  .pxNota { font: 500 12.5px/1.45 var(--mono); color: var(--muted); margin: 18px 2px 0; }
 
   /* Splash de entrada: amanecer en la carretera en pixel art. */
   #splash { position: fixed; inset: 0; z-index: 60; background: #1b1d4a; transition: opacity 1s cubic-bezier(.4,0,.2,1); touch-action: none; }
@@ -1948,7 +1960,22 @@ function abreHoja(html, alAbrir, cerrar) {
   if (alAbrir) alAbrir();
 }
 function cierraHoja() { velo.classList.remove("on"); hoja.classList.remove("on"); setTimeout(() => { if (!hoja.classList.contains("on")) document.documentElement.style.background = ""; }, 320); const f = alCerrar; alCerrar = null; if (f) f(); }
-velo.addEventListener("click", cierraHoja);
+velo.addEventListener("click", () => { if (!$("#noche")) SON.ui("cerrar"); cierraHoja(); });   // la hoja de noche ya suena "buenas" al cerrarse
+
+// Sonido de todos los botones: cada uno según lo que hace. Los que ya tienen su sonido propio (en su código) se saltan.
+const SON_BOTON = { btnMenu: "menu", btnMenu2: "menu", btnFoto: "camara", btnCambiar: "camara", pvOtra: "camara",
+  btnLuego: "cerrar", mCerrar: "cerrar", bNo: "cerrar", no: "cerrar", btnAbrir: "confirma", btnAvanzar: "confirma",
+  btnPremio: "sigue", fiestaOk: "sigue", empezar: "sigue", bSi: "borrar" };
+const CON_SONIDO_PROPIO = new Set(["btnSon", "mSon", "si", "pvSi"]);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled || b.classList.contains("pxBtn") || b.classList.contains("nodo") || b.closest("#splash")) return;   // los candados suenan en su código
+  if (CON_SONIDO_PROPIO.has(b.id)) return;
+  const txt = b.textContent.trim();
+  if (b.id === "btnOk") { if (!txt.startsWith("Seguir el camino")) SON.ui("cerrar"); return; }   // "Seguir el camino" suena en su código
+  if (b.id === "ok") { SON.ui(txt.startsWith("Seguir") ? "confirma" : "cerrar"); return; }
+  if (b.id === "empezar") { SON.ui(txt.startsWith("Empezar") ? "sigue" : "confirma"); return; }
+  SON.ui(SON_BOTON[b.id] || "toque");
+}, true);
 // Safari no achica la pantalla al abrir el teclado: medimos cuánto tapa y subimos la hoja esa altura.
 function ajustaTeclado() {
   const vv = window.visualViewport; if (!vv) return;
@@ -2180,7 +2207,7 @@ SON.activa = on => {
   const ac = sonido(); if (!ac) return;
   SON.bus.maestro.gain.setTargetAtTime(on ? .9 : 0, ac.currentTime, .08);
   $("#btnSon").innerHTML = icoSon(on);
-  const m = $("#mSon"); if (m) m.innerHTML = icoSon(on) + `<span>${on ? "Sonido encendido" : "Sonido apagado"}</span>`;
+  const m = $("#mSon"); if (m) m.innerHTML = icoSon(on) + `<span>${on ? "Sonido encendido" : "Sonido apagado"}</span>`;   // sirve igual para el botón pixel
 };
 const listo = () => audio && audio.state === "running" && SON.on;
 const hz = m => 440 * 2 ** ((m - 69) / 12);
@@ -2489,6 +2516,11 @@ SON.ui = tipo => {
     case "error": tono(B, 196, t, .16, { tipo: "square", vol: .07, filtro: 1200 }); tono(B, 147, t + .17, .28, { tipo: "square", vol: .07, filtro: 1200 }); break;
     case "abre": soplo(B, t, .06, { tipo: "lowpass", f: 3000, vol: .12 }); [523, 659, 784, 1047, 1319].forEach((f, k) => tono(B, f, t + .08 + k * .075, .16, { tipo: "square", vol: .05, filtro: 3500 })); break;
     case "foto": soplo(B, t, .04, { f: 3500, q: .5, vol: .16 }); soplo(B, t + .09, .06, { f: 2200, q: .5, vol: .12 }); break;
+    case "cerrar": [784, 523].forEach((f, k) => tono(B, f, t + k * .06, .09, { tipo: "triangle", vol: .08 })); tono(B, 392, t + .12, .08, { tipo: "square", vol: .025, filtro: 1500 }); break;
+    case "menu": soplo(B, t, .03, { f: 2500, q: 1, vol: .05 }); [523, 784].forEach((f, k) => tono(B, f, t + k * .05, .07, { tipo: "square", vol: .05, filtro: 2600 })); break;
+    case "camara": soplo(B, t, .025, { f: 3200, q: .6, vol: .14 }); tono(B, 1100, t + .03, .14, { tipo: "sine", a: 1900, vol: .05 }); tono(B, 1900, t + .17, .05, { tipo: "square", vol: .03, filtro: 3000 }); break;
+    case "confirma": [659, 988].forEach((f, k) => tono(B, f, t + k * .07, .11, { tipo: "square", vol: .055, filtro: 3000 })); break;
+    case "borrar": [392, 330, 262].forEach((f, k) => tono(B, f, t + k * .09, .14, { tipo: "square", vol: .05, filtro: 1400 })); break;
     case "toque": tono(B, 660, t, .07, { tipo: "square", vol: .06, filtro: 2400 }); tono(B, 990, t + .03, .06, { tipo: "triangle", vol: .06 }); break;
     case "noche": [1568, 1319, 1047, 784].forEach((f, k) => tono(B, f, t + k * .11, .7, { tipo: "triangle", vol: .05, at: .003 }));
       [2637, 3136].forEach((f, k) => tono(B, f, t + .5 + k * .09, .5, { tipo: "sine", vol: .02, at: .002 })); break;
@@ -2787,15 +2819,32 @@ async function entraAlDia() {
   td.classList.remove("on");
 }
 
+// Iconito pixel desde filas de texto: cada letra es un color de la paleta, "." es vacío.
+function icoPx(filas, pal) {
+  let r = ""; filas.forEach((f, y) => [...f].forEach((c, x) => { if (pal[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[c]}"/>`; }));
+  return `<svg viewBox="0 0 ${filas[0].length} ${filas.length}" aria-hidden="true">${r}</svg>`;
+}
+const ICO = {
+  foto: () => icoPx(["kkkkkkkkkk", "kwwwwwwwwk", "kwwwwwwyyk", "kwwwwwwyyk", "kwwgwwwwwk", "kwgggwwgwk", "kggggggggk", "kggggggggk", "kkkkkkkkkk"], { k: "#2b211c", w: "#9cc4e4", y: "#ffd36a", g: "#4d8b31" }),
+  ayuda: () => icoPx(["..kkkk..", ".kk..kk.", "......kk", ".....kk.", "....kk..", "...kk...", "........", "...kk...", "...kk..."], { k: "#2b211c" }),
+  cerrar: () => icoPx(["w.....w", "ww...ww", ".ww.ww.", "..www..", ".ww.ww.", "ww...ww", "w.....w"], { w: "#ffffff" }),
+};
+// Texto en letras de cuadritos (3 × 5; la N de 4) como SVG nítido.
+function textoPx(txt, color = "#2b211c", sombra = "#d9a520") {
+  const L = { O: "###|#.#|#.#|#.#|###", P: "###|#.#|###|#..|#..", C: "###|#..|#..|#..|###", I: "###|.#.|.#.|.#.|###", N: "#..#|##.#|#.##|#..#|#..#", E: "###|#..|##.|#..|###", S: "###|#..|###|..#|###", " ": "..|..|..|..|.." };
+  let x = 0, r = "";
+  for (const ch of txt) { const f = L[ch].split("|"); f.forEach((fila, y) => [...fila].forEach((v, gx) => { if (v === "#") r += `<rect x="${x + gx + .5}" y="${y + .5}" width="1" height="1" fill="${sombra}"/><rect x="${x + gx}" y="${y}" width="1" height="1" fill="${color}"/>`; })); x += f[0].length + 1; }
+  return `<svg class="pxTitulo" viewBox="0 0 ${x} 5.5" style="width:${x * 6}px" aria-hidden="true">${r}</svg>`;
+}
 function hojaMenu() {
-  abreHoja(`<h3 id="mTitulo" style="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">Opciones</h3>
-    <div class="botones">
-      <button class="bloque claro conIco" id="mSon">${icoSon(SON.on)}<span>${SON.on ? "Sonido encendido" : "Sonido apagado"}</span></button>
-      <button class="bloque claro" id="mRespaldo">Respaldar mis fotos</button>
-      <button class="bloque claro" id="mAyuda">¿Cómo se juega?</button>
-      <button class="bloque" id="mCerrar">Cerrar</button>
+  abreHoja(`<div id="mTitulo" role="heading" aria-level="3" aria-label="Opciones">${textoPx("OPCIONES")}</div>
+    <div class="pxMenu">
+      <button class="pxOp" id="mSon">${icoSon(SON.on)}<span>${SON.on ? "Sonido encendido" : "Sonido apagado"}</span></button>
+      <button class="pxOp" id="mRespaldo">${ICO.foto()}<span>Respaldar mis fotos</span></button>
+      <button class="pxOp" id="mAyuda">${ICO.ayuda()}<span>¿Cómo se juega?</span></button>
+      <button class="pxOp verde" id="mCerrar">${ICO.cerrar()}<span>Cerrar</span></button>
     </div>
-    <p class="sub" style="margin-top:14px">Las fotos viven solo en este celular. De vez en cuando respáldalas en Fotos.</p>`, () => {
+    <p class="pxNota">Las fotos viven solo en este celular. De vez en cuando respáldalas en Fotos.</p>`, () => {
       $("#mSon").onclick = () => { sonido(); SON.activa(!SON.on); if (SON.on) SON.ui("toque"); };
       $("#mRespaldo").onclick = respaldar;
       $("#mAyuda").onclick = () => hojaBienvenida(false);
@@ -2804,7 +2853,7 @@ function hojaMenu() {
       let reloj = null; const tit = $("#mTitulo"), suelta = () => clearTimeout(reloj);
       tit.addEventListener("pointerdown", () => { reloj = setTimeout(() => {
         if ($("#mCero")) return; if (navigator.vibrate) navigator.vibrate(30);
-        const b = document.createElement("button"); b.className = "bloque"; b.id = "mCero"; b.style.background = "#a3342c"; b.textContent = "Empezar de cero (pruebas)";
+        const b = document.createElement("button"); b.className = "pxOp rojo"; b.id = "mCero"; b.textContent = "Empezar de cero (pruebas)";
         $("#mCerrar").before(b); b.onclick = hojaBorrar;
       }, 2000); });
       tit.addEventListener("pointerup", suelta); tit.addEventListener("pointerleave", suelta); tit.addEventListener("pointercancel", suelta);
