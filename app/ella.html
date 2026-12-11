@@ -2142,7 +2142,7 @@ function aviso(txt) { abreHoja(`<h3>Uy</h3><p class="sub">${esc(txt)}</p><button
 // Sonido (todo sintetizado: música por escena, ambiente, moto/pasos, botones) + fin de día: fuegos y pieza
 // =====================================================================
 let audio = null, ruido = null;
-const MUSV = .5;   // volumen de la música: bajito para que se oiga el ambiente
+const FONDO = .75, MUSV = .5;   // volumen de la música: bajito para que se oiga el ambiente
 const SON = { on: localStorage.getItem("roadtrip-sonido") !== "0", bus: null, cancion: null, escena: "", ambiente: null, mov: null, ultimo: {} };
 function sonido() {
   if (!audio) {
@@ -2151,8 +2151,10 @@ function sonido() {
     const g = n => { const x = audio.createGain(); x.gain.value = n; return x; };
     const maestro = g(SON.on ? .9 : 0), comp = audio.createDynamicsCompressor();
     comp.threshold.value = -16; comp.ratio.value = 4; maestro.connect(comp).connect(audio.destination);
-    SON.bus = { maestro, musica: g(MUSV), amb: g(.85), fx: g(1.1) };
-    ["musica", "amb", "fx"].forEach(k => SON.bus[k].connect(maestro));
+    // "fondo" junta música y ambiente para poder bajarlos un instante cuando suena un botón; "ui" es el canal de los botones, más fuerte.
+    SON.bus = { maestro, fondo: g(FONDO), musica: g(MUSV), amb: g(.85), fx: g(1.1), ui: g(4.5) };
+    ["musica", "amb"].forEach(k => SON.bus[k].connect(SON.bus.fondo));
+    ["fondo", "fx", "ui"].forEach(k => SON.bus[k].connect(maestro));
     const n = audio.sampleRate * 2 | 0; ruido = audio.createBuffer(1, n, audio.sampleRate);
     const d = ruido.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
   }
@@ -2472,19 +2474,20 @@ SON.mover = (modo, t) => {
 // --- Botones y candados ------------------------------------------------------------
 SON.ui = tipo => {
   if (!listo()) { sonido(); if (!listo()) return; }
-  const t = audio.currentTime + .01, B = SON.bus.fx;
+  const t = audio.currentTime + .01, B = SON.bus.ui;
+  { const f = SON.bus.fondo.gain; f.cancelScheduledValues(t); f.setTargetAtTime(FONDO * .3, t, .03); f.setTargetAtTime(FONDO, t + (tipo === "letra" || tipo === "borra" ? .15 : .5), .25); }   // agachón
   switch (tipo) {
     case "candado": soplo(B, t, .05, { tipo: "lowpass", f: 2500, vol: .14 }); tono(B, 180, t, .09, { tipo: "square", a: 120, vol: .08, filtro: 900 }); tono(B, 1320, t + .05, .08, { tipo: "square", vol: .03 }); break;
-    case "letra": tono(B, azarEn(860, 1000), t, .06, { tipo: "square", vol: .045, filtro: 3000 }); break;
+    case "letra": tono(B, azarEn(860, 1000), t, .07, { tipo: "square", vol: .075, filtro: 3000 }); break;
     case "borra": tono(B, 520, t, .05, { tipo: "square", vol: .03, filtro: 2000 }); break;
-    case "completo": [988, 1319].forEach((f, k) => tono(B, f, t + k * .07, .09, { tipo: "square", vol: .05 })); break;
+    case "completo": [988, 1319].forEach((f, k) => tono(B, f, t + k * .07, .1, { tipo: "square", vol: .07 })); break;
     case "error": tono(B, 196, t, .16, { tipo: "square", vol: .07, filtro: 1200 }); tono(B, 147, t + .17, .28, { tipo: "square", vol: .07, filtro: 1200 }); break;
     case "abre": soplo(B, t, .06, { tipo: "lowpass", f: 3000, vol: .12 }); [523, 659, 784, 1047, 1319].forEach((f, k) => tono(B, f, t + .08 + k * .075, .16, { tipo: "square", vol: .05, filtro: 3500 })); break;
     case "foto": soplo(B, t, .04, { f: 3500, q: .5, vol: .16 }); soplo(B, t + .09, .06, { f: 2200, q: .5, vol: .12 }); break;
-    case "toque": tono(B, 660, t, .05, { tipo: "triangle", vol: .05 }); break;
+    case "toque": tono(B, 660, t, .07, { tipo: "square", vol: .06, filtro: 2400 }); tono(B, 990, t + .03, .06, { tipo: "triangle", vol: .06 }); break;
     case "noche": [1568, 1319, 1047, 784].forEach((f, k) => tono(B, f, t + k * .11, .7, { tipo: "triangle", vol: .05, at: .003 }));
       [2637, 3136].forEach((f, k) => tono(B, f, t + .5 + k * .09, .5, { tipo: "sine", vol: .02, at: .002 })); break;
-    case "buenas": tono(B, 659, t, .35, { tipo: "triangle", vol: .05, at: .003 }); tono(B, 523, t + .14, .7, { tipo: "triangle", vol: .05, at: .003 }); break;
+    case "buenas": tono(B, 659, t, .35, { tipo: "triangle", vol: .08, at: .003 }); tono(B, 523, t + .14, .7, { tipo: "triangle", vol: .08, at: .003 }); break;
     case "sigue": [784, 1047, 1319, 1568].forEach((f, k) => tono(B, f, t + k * .06, k === 3 ? .35 : .1, { tipo: "square", vol: .045, filtro: 3200 }));
       tono(B, 2093, t + .24, .4, { tipo: "triangle", vol: .03 }); break;
   }
@@ -3083,7 +3086,7 @@ function splash() {
 }
 // Toque de entrada: arpegio alegre y la moto que acelera.
 function arranque() {
-  if (!listo()) return; const ac = audio, B = SON.bus.fx, t = ac.currentTime + .02;
+  if (!listo()) return; const ac = audio, B = SON.bus.ui, t = ac.currentTime + .02;
   [523, 659, 784, 1047].forEach((f, k) => tono(B, f, t + k * .07, .18, { tipo: "square", vol: .045, filtro: 3200 }));
   tono(B, 1568, t + .28, .5, { tipo: "triangle", vol: .035 });
   tono(B, 55, t + .1, 1.3, { tipo: "sawtooth", a: 170, glide: 1.1, vol: .12, filtro: 600, q: 2, at: .08, vib: 17, vibP: .05 });
