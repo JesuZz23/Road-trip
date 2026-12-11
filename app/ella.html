@@ -91,7 +91,8 @@
                 opacity: 0; pointer-events: none; transition: opacity .5s ease; }
   #titulo-dia.on { opacity: 1; pointer-events: auto; }
   #titulo-dia h1 { font: 800 52px/1 var(--mono); margin: 0; letter-spacing: .04em; text-shadow: 4px 4px 0 rgba(0,0,0,.5); }
-  #titulo-dia p { margin: 14px 0 0; font-size: 16px; opacity: .85; }
+  #titulo-dia p { margin: 14px 0 0; font: 700 16px/1.3 var(--mono); opacity: .85; }
+  #tdH .pxTitulo { margin: 0 auto; }
 
   /* ---------- Recompensa ---------- */
   #premio { background: #1d1a17; display: none; }
@@ -208,6 +209,13 @@
   .nocheTxt { font: 700 17px/1.35 var(--mono); color: var(--ink); margin: 0 0 6px; }
   .nocheSub { font: 500 13px/1.35 var(--mono); color: var(--muted); margin: 0 0 16px; }
   .codigo-dia { margin-top: 14px; }
+  .codigo-dia .casillas { gap: 10px; padding: 3px; }
+  .codigo-dia .casilla { border-radius: 0; border: 0; background: #fffaf2;
+                         box-shadow: 0 -3px 0 #c9b59b, 0 3px 0 #c9b59b, -3px 0 0 #c9b59b, 3px 0 0 #c9b59b, inset 0 -4px 0 #ece1d0; }
+  .codigo-dia .casilla.llena { box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, inset 0 -4px 0 #ece1d0; }
+  .codigo-dia .casilla.actual { box-shadow: 0 -3px 0 var(--vino), 0 3px 0 var(--vino), -3px 0 0 var(--vino), 3px 0 0 var(--vino), inset 0 -4px 0 #ece1d0; }
+  .codigo-dia .casilla.actual::after { width: 3px; border-radius: 0; }
+  .codigo-dia .pxOp { margin-top: 6px; }
   /* Menú en pixel art: botones con esquinas escalonadas (el borde se arma con cuatro sombras sin difuminar). */
   .pxTitulo { display: block; margin: 4px auto 20px; height: auto; shape-rendering: crispEdges; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .pxMenu { display: grid; gap: 16px; padding: 3px; }
@@ -218,6 +226,9 @@
   .pxOp svg { width: 24px; height: 24px; shape-rendering: crispEdges; flex: none; }
   .pxOp .icoSon { width: 26px; height: 20px; }
   .pxOp.verde { background: #4d8b31; color: #fff; justify-content: center; box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 -4px 0 #356b20, 0 7px 0 rgba(43,33,28,.25); }
+  .pxOp.centro { justify-content: center; }
+  .pxOp.verde svg { width: 20px; height: 18px; }
+  .pxOp.centro svg { width: 20px; height: 18px; }
   .pxOp.rojo { background: #a3342c; color: #fff; justify-content: center; }
   .pxTexto { font: 500 15.5px/1.6 var(--mono); color: var(--ink); margin: 0 0 18px; }
   .pxCaja { display: flex; gap: 12px; align-items: flex-start; background: #fffaf2; font: 500 13.5px/1.5 var(--mono); color: var(--ink); padding: 12px 14px; margin: 0 3px 22px;
@@ -264,7 +275,7 @@
 </section>
 
 <div id="splash"><canvas id="splashC"></canvas><div class="toca" id="splashT"><span id="moneda"></span><span class="txt">INSERT COIN</span></div></div>
-<div id="titulo-dia"><div><h1 id="tdH"></h1><p id="tdP"></p></div></div>
+<div id="titulo-dia"><div><div id="tdH" role="heading" aria-level="1"></div><p id="tdP"></p></div></div>
 <div class="velo" id="velo"></div>
 <div id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fiestaT"><canvas id="fuegos"></canvas><div class="fiesta-c" id="fiestaC"></div></div>
 <section class="hoja" id="hoja" role="dialog" aria-modal="true"><div class="asa"></div><div id="hojaCuerpo"></div></section>
@@ -1864,7 +1875,7 @@ function pintaAbajo() {
   if (diaCompleto(d)) {
     const ultimo = d === DATOS.dias.length - 1, libre = ultimo || diaDisponible(d + 1);
     ab.innerHTML = ultimo ? `<button class="bloque oro" id="btnPremio">Ir por la recompensa 🎁</button>`
-      : libre ? `<button class="bloque" id="btnAvanzar">Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())} →</button>`
+      : libre ? `<button class="pxOp verde" id="btnAvanzar"><span>Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())}</span>${ICO.flecha()}</button>`
       : `<button class="pxBtn" id="btnDescanso">${icoLuna()}<span>El ${esc(DATOS.dias[d + 1].nombre.toLowerCase())} se abre ${cuandoAbre(d + 1).cuando}</span></button>`;
     $("#btnAvanzar")?.addEventListener("click", hojaAvanzar);
     $("#btnDescanso")?.addEventListener("click", () => { SON.ui("noche"); hojaDescanso(); });
@@ -2809,12 +2820,12 @@ async function huellaDe(sal, cod) {
 }
 function hojaCodigoDia(sig) {
   const n = 6, dia = DATOS.dias[sig];
-  abreHoja(`<div class="eyebrow">${esc(dia.nombre)}</div>
-    <p class="pista-hoja">Escribe el código para abrir el ${esc(dia.nombre.toLowerCase())} antes de tiempo.</p>
+  abreHoja(`<div role="heading" aria-level="3" aria-label="${esc(dia.nombre)}">${textoPx(dia.nombre)}</div>
+    <p class="pxTexto" style="text-align:center">Escribe el código para abrir el ${esc(dia.nombre.toLowerCase())} antes de tiempo.</p>
     <form id="fDia" class="codigo-dia" autocomplete="off">
       <div class="casillas" id="casillas"></div>
       <p class="error" id="err"></p>
-      <button class="bloque vino" id="btnAbrir">Abrir el día</button>
+      <button class="pxOp verde" id="btnAbrir">${ICO.flecha()}<span>Abrir el día</span></button>
     </form>`, () => {
       montaCasillas(n, () => $("#fDia").requestSubmit());
       $("#fDia").addEventListener("submit", async e => {
@@ -2835,17 +2846,82 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 function hojaAvanzar() {
   if (!diaDisponible(est.dia + 1)) return hojaDescanso();
   const sig = DATOS.dias[est.dia + 1].nombre;
-  abreHoja(`<div class="eyebrow">Fin del ${esc(DATOS.dias[est.dia].nombre.toLowerCase())}</div><h3>¿Avanzamos al ${esc(sig.toLowerCase())}?</h3>
-    <p class="sub">Cuando avances ya no podrás volver a este mapa. Las fotos y los mensajes quedan guardados.</p>
-    <div class="botones"><button class="bloque" id="si">Avanzar</button><button class="bloque claro" id="no">Todavía no</button></div>`, () => {
+  abreHoja(`<div class="entra">
+      <canvas class="nochePx mapaPx" id="rutaPx" width="120" height="56"></canvas>
+      <div role="heading" aria-level="3" aria-label="¿Avanzamos al ${esc(sig.toLowerCase())}?">${textoPx(`¿Avanzamos al ${sig}?`)}</div>
+      <p class="pxTexto">Cuando avances ya no podrás volver a este mapa. Las fotos y los mensajes quedan guardados.</p>
+      <div class="pxMenu"><button class="pxOp verde" id="si"><span>Avanzar</span>${ICO.flecha()}</button><button class="pxOp centro" id="no">${ICO.atras()}<span>Todavía no</span></button></div>
+    </div>`, () => {
+      animaRuta($("#rutaPx"), est.dia + 1);
       $("#no").onclick = cierraHoja;
       $("#si").onclick = () => { SON.ui("sigue"); est.piezas[est.dia] = true; est.dia++; guarda(); cierraHoja(); entraAlDia(); };
     });
 }
 
+// Carretera en pixel art hacia el día que sigue: la moto rueda en su sitio y el paisaje (el del día nuevo) pasa hacia atrás,
+// con un letrero de madera que dice el día. Cada día tiene su cielo, sus montañas y lo que hay a la orilla.
+const RUTA_DIAS = [
+  null,
+  { cielo: ["#8fc3e6", "#a9d2ec", "#c6e2f0", "#e2f0f4"], lejos: "#7fa6a0", medio: "#3f7a4a", cerca: "#2f5a3e", pasto: "#4f8a52", orilla: "pino", nubes: "#ffffff" },
+  { cielo: ["#7fa7d0", "#9bbad8", "#bccbdc", "#d9dde0"], lejos: "#8a8f7a", medio: "#7a7a4a", cerca: "#5c5a32", pasto: "#8a8a4a", orilla: "frailejon", nubes: "#eef0f2" },
+  { cielo: ["#6d9ccc", "#8cb4dc", "#b4cfe8", "#dbe8f2"], lejos: "#9aaabb", medio: "#6d7f93", cerca: "#4f6150", pasto: "#6a8a5a", orilla: "nevado", nubes: "#ffffff" },
+  { cielo: ["#f4a06a", "#f7b97e", "#f9d19a", "#fbe6bc"], lejos: "#b9806a", medio: "#a8552f", cerca: "#6a5a4a", pasto: "#7a8a52", orilla: "casa", nubes: "#ffe0c8" },
+];
+function animaRuta(cv, d) {
+  const g = cv.getContext("2d"), W = 120, H = 56, R = RUTA_DIAS[d] || RUTA_DIAS[1];
+  const P = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const F = { px: P, pxA(x, y, w, h, c, al) { g.globalAlpha = al; P(x, y, w, h, c); g.globalAlpha = 1; }, luz(x, y, w, h, c, al) { g.globalAlpha = al; P(x, y, w, h, c); g.globalAlpha = 1; } };
+  const hz = 30, ry = 40, mx = 46;
+  const perfil = (x, base, amp, f1, f2, fase) => base - Math.round(amp * (.6 * Math.abs(Math.sin(x * f1 + fase)) + .4 * Math.sin(x * f2 + fase * 2)));
+  const orilla = (x, y) => {
+    if (R.orilla === "pino") { P(x, y - 2, 1, 2, "#4a3020"); P(x - 1, y - 5, 3, 3, "#1f4a2e"); P(x - 2, y - 3, 5, 1, "#1f4a2e"); P(x, y - 7, 1, 2, "#1f4a2e"); P(x, y - 5, 1, 1, "#3f7a4a"); }
+    else if (R.orilla === "frailejon") { P(x, y - 4, 1, 4, "#6a5a3a"); P(x - 1, y - 6, 3, 2, "#c8c89a"); P(x - 2, y - 5, 1, 1, "#c8c89a"); P(x + 2, y - 5, 1, 1, "#c8c89a"); P(x, y - 7, 1, 1, "#e8d86a"); }
+    else if (R.orilla === "nevado") { P(x - 1, y - 2, 3, 2, "#8a8a92"); P(x, y - 3, 2, 1, "#a8a8b0"); P(x - 1, y - 3, 1, 1, "#ffffff"); }
+    else { P(x - 3, y - 6, 7, 6, "#f4ead6"); P(x - 4, y - 8, 9, 2, "#a3342c"); P(x - 3, y - 9, 7, 1, "#a3342c"); P(x - 1, y - 3, 2, 3, "#6a3a1a"); P(x + 2, y - 5, 1, 1, "#9cc4e4"); }
+  };
+  // letrero de madera: dos palos, tabla y "DÍA N" en letras 3 × 5
+  const letrero = x => {
+    const txt = `DÍA ${d + 1}`, gl = ch => (ch === "Í" ? "#|#|#|#|#" : LETRAS_PX[ch] || LETRAS_PX[" "]).split("|"), ancho = [...txt].reduce((s, ch) => s + gl(ch)[0].length + 1, 1);
+    const y = ry - 15; P(x + 2, y + 7, 1, 8, "#5a3a1a"); P(x + ancho - 3, y + 7, 1, 8, "#5a3a1a");
+    P(x - 1, y - 3, ancho + 2, 11, "#5a3a1a"); P(x, y - 2, ancho, 9, "#c8935a"); P(x, y + 6, ancho, 1, "#a8733a");
+    let xx = x + 1; for (const ch of txt) { const f = gl(ch); f.forEach((fila, gy) => [...fila].forEach((v, gx) => { if (v === "#") P(xx + gx, y + 1 + gy, 1, 1, "#3a2410"); }));
+      if (ch === "Í") { P(xx, y - 1, 1, 1, "#3a2410"); P(xx + 1, y - 2, 1, 1, "#3a2410"); } xx += f[0].length + 1; }
+  };
+  let f = 0;
+  const cuadro = () => {
+    if (!cv.isConnected) return clearInterval(reloj);
+    const t = f / 12;
+    for (let y = 0; y < hz; y++) { const u = y / hz * (R.cielo.length - 1), a = Math.floor(u), fr = u - a;
+      for (let x = 0; x < W; x++) P(x, y, 1, 1, R.cielo[Math.min(R.cielo.length - 1, a + (fr * 16 > BAYER[(y & 3) * 4 + (x & 3)] ? 1 : 0))]); }
+    [[10, 5, .5], [70, 10, .8], [100, 3, .35]].forEach(([x0, y, v]) => { const x = ((x0 - t * 4 * v) % (W + 30) + W + 30) % (W + 30) - 22;
+      P(x + 2, y + 2, 16, 3, R.nubes); P(x + 5, y, 7, 2, R.nubes); P(x + 2, y + 5, 16, 1, R.cielo[1]); });
+    const des = (v) => t * v;   // cada capa se mueve más lento cuanto más lejos
+    if (R.orilla === "nevado") for (let x = 0; x < W; x++) {   // volcán nevado detrás de todo, casi quieto
+      const dx = Math.abs(x - (78 - t * .6)), pico = hz - 26 + Math.round(dx * .75), nieve = Math.max(0, 9 - Math.round(dx * .35) + ((x * 7) % 3));
+      if (pico < hz) { P(x, pico, 1, hz - pico, "#7f8fa6"); P(x, pico, 1, nieve, "#ffffff"); if (nieve) P(x, pico + nieve, 1, 1, "#d8e2ee"); }
+    }
+    for (let x = 0; x < W; x++) {
+      const xa = x + des(3), a = perfil(xa, hz - 6, 12, .05, .12, 1.2); P(x, a, 1, hz - a, R.lejos);
+      const xb = x + des(8), b = perfil(xb, hz, 7, .08, .19, 3.1); P(x, b, 1, ry - b, R.medio);
+      const xc = x + des(14), c = perfil(xc, hz + 5, 4, .11, .27, 5.3); P(x, c, 1, ry - c, R.cerca); P(x, c, 1, 1, R.pasto);
+    }
+    const s = des(30);
+    for (let k = 0; k < 6; k++) orilla(((k * 23 + 7 - s) % (W + 20) + W + 20) % (W + 20) - 10, ry);
+    P(0, ry, W, 9, "#3a3a44"); P(0, ry, W, 1, "#8a8a92"); P(0, ry + 8, W, 1, "#8a8a92");
+    for (let k = 0; k < 14; k++) P(((k * 10 - s) % W + W) % W, ry + 4, 5, 1, "#f4e7b0");
+    P(0, ry + 9, W, H - ry - 9, R.pasto);
+    for (let y = ry + 10; y < H; y += 2) for (let x = ((y * 7) % 9 - Math.round(s)) % 9; x < W; x += 9) if (x >= 0) P(x, y, 1, 1, R.cerca);
+    letrero(((60 - s) % (W + 110) + W + 110) % (W + 110) - 30);   // pasa con la carretera y vuelve cada tanto
+    dibujaMoto(F, mx, ry + 6, t, true, 1, true);
+    if (f % 3 === 0) P(mx - 11 - (f % 6 ? 2 : 0), ry + 3, 2, 1, "#c8c8d0");   // humito
+    f++;
+  };
+  cuadro(); const reloj = setInterval(cuadro, 1000 / 12);
+}
+
 async function entraAlDia() {
   const d = est.dia, td = $("#titulo-dia");
-  $("#tdH").textContent = DATOS.dias[d].nombre;
+  $("#tdH").innerHTML = textoPx(DATOS.dias[d].nombre, "#fff6d6", "#00000088", 14); $("#tdH").setAttribute("aria-label", DATOS.dias[d].nombre);
   $("#tdP").textContent = `${porDia[d].length} ${porDia[d].length === 1 ? "candado" : "candados"} por abrir`;
   td.style.background = ["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][d];
   td.classList.add("on");
@@ -2864,6 +2940,8 @@ const ICO = {
   foto: () => icoPx(["kkkkkkkkkk", "kwwwwwwwwk", "kwwwwwwyyk", "kwwwwwwyyk", "kwwgwwwwwk", "kwgggwwgwk", "kggggggggk", "kggggggggk", "kkkkkkkkkk"], { k: "#2b211c", w: "#9cc4e4", y: "#ffd36a", g: "#4d8b31" }),
   cel: () => icoPx(["kkkkkkk", "kwwwwwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwwwwwk", "kwwkwwk", "kkkkkkk"], { k: "#2b211c", w: "#efe6d6", b: "#9cc4e4" }),
   ayuda: () => icoPx(["..kkkk..", ".kk..kk.", "......kk", ".....kk.", "....kk..", "...kk...", "........", "...kk...", "...kk..."], { k: "#2b211c" }),
+  flecha: () => icoPx(["....w...", "....ww..", "wwwwwww.", "wwwwwwww", "wwwwwww.", "....ww..", "....w..."], { w: "#ffffff" }),
+  atras: () => icoPx(["...k....", "..kk....", ".kkkkkkk", "kkkkkkkk", ".kkkkkkk", "..kk....", "...k...."], { k: "#2b211c" }),
   cerrar: () => icoPx(["w.....w", "ww...ww", ".ww.ww.", "..www..", ".ww.ww.", "ww...ww", "w.....w"], { w: "#ffffff" }),
 };
 // Texto en letras de cuadritos (3 × 5; M, N y W más anchas) como SVG nítido. Las tildes y la Ñ llevan una marca arriba.
