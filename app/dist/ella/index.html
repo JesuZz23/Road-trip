@@ -190,11 +190,9 @@
   .fiesta-c h2 { font: 800 30px/1.1 var(--mono); margin: 8px 0 10px; text-shadow: 3px 3px 0 rgba(0,0,0,.45); }
   .fiesta-c p { font-size: 16.5px; line-height: 1.5; margin: 0 0 22px; color: #f3ead9; }
   .fiesta-c .bloque { max-width: 280px; margin: 0 auto; }
-  #fiesta.on .nivel { animation: aparece .7s .9s both; }
-  #fiesta.on .pieza-caja { animation: llega 1s 1.1s cubic-bezier(.2,1.4,.4,1) both; }
-  #fiesta.on h2 { animation: aparece .7s 1.8s both; }
-  #fiesta.on p { animation: aparece .7s 2s both; }
-  #fiesta.on .bloque { animation: aparece .6s 2.7s both; }
+  /* Todo el contenido entra junto, con la misma animación, cuando el fondo ya oscureció. */
+  #fiesta.on .fiesta-c { animation: fiestaEntra .8s 1s cubic-bezier(.2,1.25,.4,1) both; }
+  @keyframes fiestaEntra { from { opacity: 0; transform: translateY(16px) scale(.86); } }
   @keyframes flota { to { transform: translateY(-9px); } }
   @keyframes titila { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
   @keyframes llega { from { opacity: 0; transform: scale(.3); } }
@@ -375,7 +373,7 @@
 <input type="file" accept="image/*" class="file" id="archivo">
 
 <script>
-const DATOS = {"titulo":"RoadTrip","fechas":"12 – 16 de diciembre de 2026","bienvenidaTitulo":"Juguemos un juego","bienvenida":"Hola mi amor, espero estés emocionada por nuestro viaje de aniversario, este es un juego interactivo que estará activo durante todo el recorrido. Las reglas son sencillas, pregúntamelas, si hiciste todo bien, al final del viaje tendrás una recompensa, ¡buena suerte!","recompensa":{"titulo":"Feliz segundo aniversario","texto":"Cada foto es un lugar donde estuvimos juntos. Juntas forman nuestro 2."},"dias":[{"id":"sab","nombre":"Día 1"},{"id":"dom","nombre":"Día 2","abre":"2026-12-13T05:00","sal":"YXu2/wlzUY/JIJfq","huella":"zePvnQpspTDOMVFEKBmKVUUc+Cc4lr+n8muvvJiFg7s="},{"id":"lun","nombre":"Día 3","abre":"2026-12-14T05:00","sal":"6YVjIBqU0/NbnKfc","huella":"0K6bYMhN9VQn9yN3HsXQfb5gi6lvXKJx9c9U/tsZIYU="},{"id":"mar","nombre":"Día 4","abre":"2026-12-15T05:00","sal":"dH/IpvNZ+0G9Z+f8","huella":"7vTDrNDlh/KfUlD2apVsFo+1mng3ZhDnSCmsnqja5is="},{"id":"mie","nombre":"Día 5","abre":"2026-12-16T04:00","sal":"Gdp3EeeQ1XMLSs1I","huella":"gvUnbglJyMmmNDO7sJBWp2An5tr8UpC44ue39oLvGAg="}],"iteraciones":60000,"paradas":[{"dia":"sab","pista":"Lo que más disfrutas hacer...","escena":"ciudad","llegada":"pie","letras":6,"sal":"acB+atM+2pINQBvVLwKLpA==","iv":"AtGa8nqjHCWbODtX","datos":"UfADrS2OIIgomV94ycbiqsK4ldcNC0nnPFQkHmCBujzkX0Ox7pvIY/uEpz4Z2QpqwfXsuvoB+uP3jLR1EVZFvvTY4cQCaep/WdPBRK26LRyPnapg2TgAE6pDU1gGQi7wgda8jzQlwUd1y8icnlDH9AbI2y+GOHCnoCg62MheoNBk5Mz3NnwQq3hcGExfqypf9N58XnVqRrhFZqUHSiqAgELAM/paTlCr2dLiT2cpZDD6Bm0D+QnCO8Ha3TpwtJFQSVXyhdboFizXG/Xhey+dS/ZiHipXtAFn/AfJwsqn2vaSjtoO9WZPRWAjOpcOi473tQBji8moD08hVHrW7MtJU8+QrzQNqfsaXTM="},{"dia":"sab","pista":"Ya casi, pero en chué","escena":"carretera","llegada":"moto","letras":8,"sal":"bF290EH7mvZIUXemTF41zA==","iv":"RGEvOn+xu/p/9DzG","datos":"rWBV05AelPqPZ/r+IbLN9zkFHtyWcFa4i25LzBiLC+s7k6BVATHv20cKc5RlUVx3iBqWEiOLqEjvH1O5kdWqIi5WZpURkQdICd4AnZgTcsPTqwfxS1vTTXv5/iwL/fzC8tbjklHSfSBo20W4AnmOK9vGZyqHWrT/01LWgCWZ+hDsl5reaCjSnkcJLo1uje1P+E3iOZaJkF8YugR+IrRepCjrxgs/8r5kQyIt7o1umaJ4AmglrWh+Jky49bAYUukXXS8kuzzkCNUlYbB/nGiUqbyehXgshwGX0kjTLiCbvj9Q3ahdJtadUzCQ+CXHiyY5yMXs8nhFEY8Y3Wz7HosQ9tpwMVi5mG+sGSk4TKIwnXVTwUpJ1DX8sNI4lJkaY//KmkaOxw=="},{"dia":"sab","pista":"El escenario que comparten el Sol y la Luna","escena":"mirador","llegada":"moto","letras":5,"sal":"m1ZJcevaRu+bWyIWwNRakQ==","iv":"9Mi2KsA96XN21+eA","datos":"lH8N7cJ0zKNN/gUQMXVOERxZCtUnuutf/7Rhopad6IBuOhWAkWNUXphdKRlExPceF2lPEhvMmQaC5vBfSj/tN8qFQaXVWACLusVyCWRDkI6h5crHYqECbBd8gsQKM4OotR0MiHT41BSkzyEBnTVOa3Hpl2YfPmkoes9k3Ez4fsE/Dunbw0/AyNomc9+WbcppPbFO0FbRydawC/+R4qYlLFtzrFSnkCHDQjbj/wtX3NNgK20PS34oJbcv5oW96q+XFgIHkm5sE7pHWXD+VoQgIQWeE2iIKjWrhlu+Rb/UsZeNwAKi3Y2FAMRKdBKaZaBLNe9Wxu8boCj6/Xn7zki8sbw1rUgVs32dsPW4ATyOFa9WOFtTrXBowXEcgqXv38kZq4Ewvg=="},{"dia":"sab","pista":"Qué hambre, aguanta un...","escena":"oriental","llegada":"moto","letras":5,"sal":"M7VSEdKiog34B956aFbH4A==","iv":"TO2e7FCIt21KHD3w","datos":"Z2ES8npugOAuFUqCtfpg8zIF2FhFXOo/fUruZCagz81ZXH/vO6uvRdJIeqJUMbNyv87xeV+8bzS6Q9UzjA5l5GKCjzBsX9IQwSud9TOnVflRxFKCoKt3OcNwNwDk7i5Je6A+GoyxChs318qfW+1CSW+e+QfUjq7fSIoEJ7z/C0mlENV74YduZqA4snRyTbhE/+hZn4UjLw4kR3WeGIQ4UMENutQBOZ2UUsAQYqo+BA=="},{"dia":"sab","pista":"La ciudad de noche, desde arriba","escena":"torre","llegada":"pie","letras":5,"sal":"mTnxH5pPAsHp68wQ1wuLkQ==","iv":"hd+CF5hJ+6S/PevU","datos":"PUilw2EdtZJXXyrWTm5Rssh3g+oXQ4sgA/uXrtiGhs87yainF1fs80Wbx2P2NtowN2B3uuVhCTz/LIpO61scnKQ6XjdiVsYGsEuvaT+YdvR17OIU4I+bpaO+q+AwSDzFPfqg6oEZS77Z476jJA6Hy7Ps0PkogBGNMTLjcZCvrXDc6wzrNg/FwX1Lu+GGviGe7t/SsK3UMOw9uDOhoAEPnc2/3lK/fuMHBbuL+GeMo9hZwuLfFGe4Ol+8QijwcmWw6D277gdMHWucfpgQxyJ0hAIvlnIjW+wNi2848q8KpEZflrLXspEisgaht59hDg=="},{"dia":"sab","pista":"Pidamos solo uno...","escena":"terraza","llegada":"pie","letras":6,"sal":"oG0YP1PqbZUe10MC9GAMMg==","iv":"1tgSqgLpOUwr1fAc","datos":"PldDPCVJ20B7mpqIml4M9zDVos6Z/nsDGeP9cOxWxY4noxez2R8FSFLWS21u47tSQ9T7Onz9qoBLTuediZea3t/zaFKJuacmCrkAZSDMgjsWDmlTjfO4K2VY0WvNmqfOJo2elYgDWxvgX4aSMMU965k/uTRipuCyuJFGysQL6dBQ7d1YBkY4g9Xp7+wFMRKsCV1Gym1K8M8YAe62k1qE5yEBApEtWSOcc+q4IHlDuz0O9IX9r4Qa7ECq3hk/9q2DtfaDHpox0PhY1xUqt7en5imzBfw5V87TJS1rB67TdtlWN1OxtwN3yTgny1cn61RUptMQhVQnrZ5tKiElIbVInRktiu/UA2qvOqunHxC+2xLyOekYau5iqI5X/9l77eUA0400AASn"},{"dia":"dom","pista":"Una flor tan bonita como tú","escena":"orquideas","llegada":"moto","letras":8,"sal":"bDruGI8YwdsYdGUWr+Vy0A==","iv":"JtdmqL43E6Iw/vPr","datos":"rshZRLbE2aJ3jvfCMrWDYP5EmmtUCCTB92virCPJaCJYHP46ffZx7Y2JwGrpnTRuk3ciV7ITwPjoahlGeiJiMyO83zg7yKpeg2uSxsFDExQz34OQ2J4WvOysWSgx542laCTzS7fpH0xEkKspusGkYo/l698jvpGD+YB3te/IO92eR4iPsh+dKGex9at3r7e+z+H+yBOjCRlJbL5342dW8WTrsOnbeY8yYt3cPi/sO9/YfYB4325c++kDxLj18ojqXFNZZGgR"},{"dia":"dom","pista":"Un bosque dentro de la ciudad","escena":"bosque","llegada":"moto","letras":5,"sal":"Z5M+MJfZhjY0CrShdu5fkw==","iv":"wnmNmIuqhEpkxAhd","datos":"V2W3ev0nKYyeRfLwtUw722nHRY/MiW4hBl1DFRtix+fqaQnFZyqUvLYWCj14VL5jQ7twhL8VuWyHTmhfIFYPvB++zXZwXYnxsOO7xW+mEjEe7u6I9ejibMvODk0rIXXlPcDSI8b28S+bkVdKgX0c8PY74Yz5wv0NF6Qo6miZSdvRfw17J9wgraM1mYL5Gkj1fsyGWPXpDVlzPcJaxCvzEKAiirZnjB/rhp0pnTUXRgIrBuDz6hqMfWwBDwZL7tvy6FryGQpfdhIVHOoHLEkll+PhauTwh352iaz3P2uvHk8JOUWkkpC/Y6psv0s="},{"dia":"dom","pista":"Ir al centro por el aire","escena":"cable","llegada":"moto","letras":5,"sal":"j1Z3zfwJUEsykCqSEpbunA==","iv":"7Kjk2soTPc+BWsfo","datos":"mHVKaWR/X0PHi7hmtDP5VXTvbRAZ5yyRiQg7xfCK3fB5H+pOJJdvQK1WRN2FrNVwrVwoxW+P/QLx9NYj6eimiiSBgnkux4nxVhA6yGkgr1EyUrUJrLr37nOzN/+sqs7kJZhoKguzl2dtpzQ+Ria0LG2y1mNJATOrslz5qcBxFL0GJFVpkkK66dvI5hzt0mIol4u1ppCQm2rl610INWeFa3/syzt6pic0V3Y7KBt3Vr1OXZ7jNNqlJhNE+YPJCEvdLSc3i3waI4eRu2W+xWusx3CqL+UbtSAxa65s+JF/xObhMZ6drhSS8MyWp6yxbUeC514Db3UFYYtIVSbWCIb49iZPJ7fx7A=="},{"dia":"dom","pista":"Almuerzo junto a la catedral","escena":"plaza","llegada":"cable","letras":5,"sal":"e5sirGSYMPHg4KRqHljXSw==","iv":"COPQy44KvNuQ86f4","datos":"aAkfdqNpus0ehOjPpZ9Ey4Miwc/gg9YjuiGoUhH1ZT9MnOTCfIyTxAGH1ZJx0lFxyQF8gowOkGhAeGj2TgKa/vjjlVAVaoNSExy+FFIOT1iVlXFKGqKqwv2D+jtv8rjnSXYclUArf5m4TvWKu5IPrXgjItThgVgUWKA3HVx5gsXqCOm9aUF0U9OJwOBF1iihk+HAajnSfo6+PBdLperEpcgmBsqoAp7dC38vIbOp1KLlXaaYxsSR4TsKUQLoQc18x/xptJqsCkksz7wbVYxEjvCxz2bOeQpDi3QLO0cqP9rPpGNyx3tq1k2LXRWpAni13BMAWX3OgrX2FaLg7VcW6zyj7iBlwA34MpxzacS21+Qrffwr8UyagCWu"},{"dia":"dom","pista":"Otro atardecer, ahora en un piso 23","escena":"atardecer","llegada":"pie","letras":5,"sal":"2A1ZoKNufgy7jMDJaZ2hNw==","iv":"kI4M52qm5qNjXGRO","datos":"glGlKn6LqJ06pk+DS3k/z72eyQ8CeJ5lx3iV18QsKVrCjSeBNKf2hG60mzwHWvCglF3NVTj55APYpAD0cuXXd5NioE4M46g/6N4XIKKaWpNU4Z3XlZGDFeIlIH3xlN0lxlUDkLw0sK063DIVsUPcumeZJaHILZLnB3Bov7Cb9MhRJM5NcDvNfPnHiStcfgK8NHP4uChN4OGftBB5LcxC9Pr1AkEYOmm7tHl1fe6KyMz/SFopURzCcMzPgpMBrWJ9FLS6PyH+b7SdVo0eY2Ps6OCzRxFyXXdivF8hc1mWEUkwJMJFRaiXlqR6bQRdA6kWGNXU/CCgbkZ+Dw=="},{"dia":"lun","pista":"Todo lo que alcances con tu mirada te pertenece","escena":"paramo","llegada":"moto","letras":5,"sal":"MqgB3tRi/aCQ/69H6h1zAQ==","iv":"bsXoyDLo4AGBOEnA","datos":"augsya4AKUd1muA6DiPYBY5gDuXBkHWscLzSs1o9DZl46fiRfHuDQEYvJ80u0XJDuhDE5cRn4jlDPdqKxeonlPwGD+O7pKoUCUrW55WM8bN+X7YNY+HosHtShVBiECjZHGSlujnmX/VQUHS9ggdXMY1kT4r6NuWmZydlIrZKShhi5mcw0zwCpPsbFqNNDSBJHqXOuoPO3zZDtzJJARimC3N8fyXmsskJMr7LJD+T8wX1t0i3/DfkZAOIVclwMzbLaWeyzQP8Eb51ewc7z1F5LQjp"},{"dia":"lun","pista":"Un pueblo al otro lado de la montaña","escena":"pueblo","llegada":"moto","letras":5,"sal":"90cAFtcolrp2jxgz1nNPrw==","iv":"w79ytNkZ/UPeCaoM","datos":"Mdmnw2Ns8SrsCYd7f2f/HW3/kmMGSY0q+DegARN017OrAa3uOupNMj41XgjADacDT2tb7UiL7y1AGAT0iuSoMvITMeKjoBHm6z1pc4NlsefIfG4hQKdK7oUV9edK/pFO61wmOlko72Ips9pUvk7qIzWhx0X4OjhVT/vzmWksyNPhsKlg07NfQczC2dZdo1OSUq+LXT6a1rS8cQNSiB23wFI6gKtu0/AdM8jcZWOTG9EnK2De3KX2oZUamZCxzqyzCkn2D4oDYaplIm59mEK1H8Vd6SW+oN7qeipXfcXYumWepJPeKP8HNzo="},{"dia":"lun","pista":"Calor después del frío, esto parece terapia.","escena":"termales","llegada":"moto","letras":5,"sal":"JhRDWShoSsxFWRTHnI/+fg==","iv":"wD4tkQFVeB80JlDB","datos":"HbD6tTSazxquZvdIgS9RYPkCVZ1H270Xia5NEhZP5o10c0A2FAFugaq1Y7draEXYcWbVDVie2q8rQlkHrdSMYG1bG7ihh9pYaVZcNVyrN/xh6b6UN7cpNfyiFa4ztZ0+rmXYTQZlsehkoajTAhUpF46t63SzGGeyie+lUka/7p3DNINegT+Z7y9AjQfyQb9/0fO6VJcgfprDBfCa8WWlX8h42pPIGY8uBx2Dkr+5CqSodraNh+fXcSlRn1MCOR4/6buq3CO9RO/3JPZ4t0uotrNF8/thKWICj8PNFUVGnIoEgYWK4IeiOeKRsqXwcOj/4Y/s1tFUBA61Z0F8FqxLqc9nAPerU/2F7LEU/9KBq7yyk7bchO6LTP9F8XOktscLt2RwswqKFjN9yFdTkPaOEZTNaK1w6l76ZNOP2/ZLMLdniiP5S2xESYTpzOhg0OybKab0xiKnWkxqvwfsqeNAxlSa1phAarShToFYWdjdEuMELV1Au0g11LiWjLlzK438qFK/3NHe"},{"dia":"lun","pista":"Si tienes hambre, este es tu momento, nuestro momento","escena":"velas","llegada":"pie","letras":5,"sal":"HNxEmDRV390kBzuFOn1ZaQ==","iv":"pkOACQMUlclDZfAH","datos":"EPcve5lL47DQUcugkPmVE1e7vFZJH0lliH5B8VCg+2SbhPinBBDVoUE6rwsjbmOABpfhljnOENmfV7rb08B0IR2TEEGWueL3slX8FGtbLcRd3tluiF1nqQXLaY5xxM6Oo98K6FKhPaGyKI6ywpiO9E0pvpSH57oyIXzH0HQh+VZjkszd54cZhnkP8gi6ymFR5ieUzAsAPBZ2nwFUjFMGyZAewAjMiS4l8bFwvEFRIz9JMdXPyx3wNa7u1wOQwbeh4cERi9EOawdRv6dMVGRzCqQUrw1LUOBzaFViy16ZGCbt6+m2yvMeA+p2"},{"dia":"mar","pista":"El punto más alto del viaje","escena":"nevado","llegada":"moto","letras":5,"sal":"bhEnjGNGI3sWkkjiUvgPuw==","iv":"9Fuk4DsQXKdHEMX8","datos":"5VPM1DzL0B1nExWTuAA+e+10iV93CRl6bEoAuwoR+0i+pcyX5PMbFW5d30Ju7iz2py4uz/IOhEeVgqhBgPu7jI0TArnOaA5ZgL+gDAno2owLGrEGCGcFaSKW/N0sy91ieB819E3NgOPtqqYC6HySE1pU+6/A22rLstj96vs6LdLycxYdnBisFDamIVi2i0HO11mQiMGUwi1m2UMnXpCmnxHr21Bkxzm1ZxWrB1aM/rNply4aIS/1u/jl8VVGgSwVs0C7Cb/KSoS6/SV6VhivEGU5M/Kjgi+hn0cNsl2biBIAHdxa9+pnzDXarfS3IgxBk2LDEtXDZcB0h00AAw5GQx2GHrJDUqBMCydJfeowomGMSavUD++OMrFWcqu/+wkuqbDZ9mO08BcNeiRJfCaxG9bKMROkbKcnrWQyLKpnq0SHKFHEkuCWos6ALXUWiLLp+y9ev3UQTE0nXKs4U3iBtyyscaBI/lhrVHBYFbazOfCaFtXryreaWJvMquA/Cr7yGq5JLmy3YeAZBNLgMmaUpqxqF/NdbMqqkz20dk44V7p4nvylCUN09sRTRWOQpFoVjDB9Res5gr02R92SicePMVt2EqWtiLCgriNlhHAfrE/X"},{"dia":"mar","pista":"Una casa en la montaña","escena":"hacienda","llegada":"moto","letras":5,"sal":"c6aXDrPHB6I+65XHzLTeOw==","iv":"XDIdrmkoAu6xjhkZ","datos":"2cBEAar+QmbADQwyvTgS/uF3+qgQsJA/trSXwhk0ZjQXfwVsCDMUCF4P1Qr7QTafhteAN9ptoGFfStABvTWryCzpY1UhVdEpAsEnC8/Sr7a5qt4IB7m2GNiKpMQCAy7ZRAmX3A1vsktpwvumQcmjOqbA15RyhK7J+X4yeMemcIMyWBt8GeE0BJBMwptyzjYSVf/YQ52lHQE1UQCVTlw5hWNZ+2ebX7hq37SL/kp84dCNP8ESFolDo/X1+jjKtouW5k7KX582DGohEuMIHRApYBOMTq5ERBMOvILOXO78htck174SGR4pZqRZtpolmZb870EGe4KkCsSHgaHmHqP6NdQS3u4KExqxOrg18GPWEr15pPye3KEPrOfW+onD4qyH3T7N49zVSoF+SPPrUqh+MNP83Q=="},{"dia":"mie","pista":"De vuelta","escena":"hogar","llegada":"moto","letras":5,"sal":"T5Yc0a9lWIjFi5viAyUCPQ==","iv":"ydQGOXSrlwUllfm/","datos":"HJ6gvb1e6rcaMdkWR09RDalzg4+MDXboqdzu0bKgdrP992HUqgDbJcgnhkvyfEr52fGIipxRDcVQVPg7zkMLjoabHEfbfNE5ZNwYDWPGzLDC5Ig5DaF1GIM6s+9WZSLI+3ZJ9RNhIO6ztsXLP0Lz9ZTpoZ6L8yKy4q6FkPO+1HKn+NuJO1evzkkpbnFjm5A+ykysTtLPK7tx/HfjDMeNkfi2xft6cqmI7DD3X+jUQuzA6+rx6OqsSbmeNt4Vh/jHyjBJohIjHmjXmDftEQXviqINca7cbAhDA9o4KSrynuwb1kNc1FctOeBqnh/0eZ0sYg9s+9AItHVikk7AKV+pSANlPFfmxm5bhTGd8rzwB968bUOHPNzIdenW7VvQR2AicmfbmG5XPtiXaQtnvPM5/1UoViVKIkoMAWei65Mido3Ti3BrXIiuMbop5Yu+OlNQDWNvZ4hSG3ZgcvCYqQzi6g2MjsZSJb2bmlXK9yhMI5oiDrjOcZ5vk6o/KA4W70rhHBxW402SC09oCPWpWLpqSJnIqK7x2ZmS4k0TpfBR+5jPozc="}],"rescates":[{"sal":"TbTI4H/7SThItuZ8bPaJlA==","iv":"U2ppUqXsOE4YbAiX","datos":"kLHt5XEYU19M4A9wUMP3QZ835UYraRKUKuwLJcUbfXtBBhmlJzymn5D6t+EB1vHv"},{"sal":"20xR/BlZIgQ+jl9lfha+GQ==","iv":"Bif2ZtfYu7jUpzrd","datos":"RoSzsfZi5dkmx0vUf6wNr6LCD6K4GISZM0Ri0RHiEiZa01BUoOJUIY7zrVg/JsoH/LJLOB2hGFqLPn4="},{"sal":"R/x8gwe30LF7hoRW31TFSg==","iv":"UW0xoctiBRmHQajP","datos":"SDICvpPDky1HVK0yTjpMQhQFGPrJB81Vhj1qZdxwfwhSg721nv/vAz3fK+ulM+hlR1bfce4OgqPFSvTzT3pjmGy4PQ=="},{"sal":"4eSv/WDngymdzLf2u8IVSA==","iv":"tkTkk7Ic3cZxBnWz","datos":"jB1tm7E22lhb0ImO7bftmJ+FLcdx/vXGx9g+OY1cOcA4tkr9/ElfXJMFPGFVcE0bzlbgIMFVP/AoSNYuM06BSgkbR3pEGZ6zWG6n"},{"sal":"oY8TGsvuiZ7wityx1SpwDA==","iv":"qpnoJd2T2bOjuKV3","datos":"sHhOHWHVXTn7EWvYzP9cmYfstgd4qmhR4McUuu0lGEqhTqAh/ewhqwq7RCBF7u/FOrMNJkd/rwJKvcA4BJQGr6mMtNdMsWZ9H2cOitYRkuhQcNY="},{"sal":"d3X0x67mXyTp7zNJCGzM5w==","iv":"TLqFYAtCywGbjXoT","datos":"YjiQQ14sK2kfJA6rps4eI60KkJqjTHoxOMPjC5DjtvO2cclp9C5ZjufIlBvu2AwBxbDie1uJu4PyMyhMeNMSETSrs+/WJkdrkuC/Dyjl61sRvq0sXW5bXdRC9lU="},{"sal":"gjYube+uDZ8MGIQsVFnSVg==","iv":"B9qDakZ1uWKVDi5x","datos":"FZbauS4dltR+G0F6W5pQAYQexrOhJTeTo2DKzqabhomfoxhwmqr/7yPS3YJKY7U5UvbeTzC5nvEH5ijhMEpJTGXSpUnqENgcfa/u6nfNx3M7kfo2OFqITR7glN7poSCcE0UL3vOI+g=="},{"sal":"htjZU4kXvOaOP1w9eakgbg==","iv":"g+sH053cEvfNsIZv","datos":"s/yAWQZuUWwsU0Rfs57GhSZDQAa8YJB+9ajk0jePVKjFqAoxHJxiZcixbWlZlO4Jp6drKMcS+3m2UFigPVSgOfZ6rVDBNOKlbyjGxfNQ9cwJku3DkjX3f5slA5TP+gny5gXyDTbfy8d+KQP+tW5R"},{"sal":"v24dcGJg1hWpdI7KfL49NA==","iv":"1Z9J70BeZx1gqAs4","datos":"4YJvuASxvjWuM29B6lMD13Oc0f4+Ij32UONETGMkAgT03V1vGL5etpKC5G9pZPHaP6JPGooSUBbafjrQjq4tmxAvzsWk15XG1hpgl2sRmxSCIXWV62GKEVCeaanfwIkNW1D8vH7WYMk91rRcvJLTLQlZEFQ3e8E="},{"sal":"+B5YozKSMzEHW8maaHoMYQ==","iv":"9IjJBzv500GoIUY1","datos":"jlQme4exXR1ClOrYRSkt8km5HiJTqT9jtbzUw8qq9tKhUeOzfNmBjU//+IipZ+jLyDvk746egAZQUiSz6NjeOHQcGWcV+W8PumWpVB46awtX10Gb2pcGmw011kB1srsqIfuuouzM64JWzmuB49armP0SzBHxDhAYVDObXRvzB50="},{"sal":"3tdq5hLGf9a5uRAAtJHHzg==","iv":"K460EHW8HQkgfy/t","datos":"yNYgqLrGMEvMGLuEkjRW2JCNGnBaaGfMVUO4FfwPNL7tuWWkBWJqbnHfOZnnSqiA3J+QInh7bjn1Ygpd1Rfe68X2Ny6e7z2Wsdm3ZihTn6CGwEpT3n+9GLIRjRuuN/mf2Ac+ZH3yb9OWcD6YZfNDAyDsGVvcO0TJkn7b2zyyCWgMniFLrVu0Qw=="},{"sal":"+JtkoQzlSQzKU8xteSlJhg==","iv":"uJm49zIx3WRyK6Ek","datos":"5vYPtOKonh5TvCcdPy2zUJW4TRI6JtYJs40KKW3C+p0GvYwVgvMkp9RK9EvRpNd0Rm634whGQN6ExB/nnnwhV24w7wAk40DeHsyMpQ8Uh+e95rFx/w6GNnVQTRPouXeZbR4NdrUSltP9oxo5BzVJF4E2b42RjKIiaC6/iKCBuuytjQNAz7XikbVRtzAdrb2z"},{"sal":"AcUogWUx5qfOZufBqcAYLQ==","iv":"tXSGNk8pjNREVpMd","datos":"B+1ygk7AMdcSMygpFCiLUOQFeCs2yH07O0Z0GcT4LFZhvGKhVeAeLfzqper8jjv0nFsH/QAvzck+wJRicu0DRWkmxfIRdnvV5+QZFQCdpP1SJMcIdqFWhCa6ggV+9o5XqhRZITDKjslpI+NhU+3Mm4VKHWyo4MBdqonEgrdLgqc8bgcQiZQl3zWopnYMwc8O7LHZL3QsoeE="},{"sal":"gEjdBT2V7X877YT6THqQjg==","iv":"jfaWSmsEdDAL90lo","datos":"Nh0pXGT8KXiMs91vWkqNoXELNTyqHa5I/IlqqhC1xE6SkIbmGDHyog98XQF5mGE6G6NTYU2uGCfvVVOkxR67Caz+Z2TgRGwVjakpuumM7DezvFtrO4Ei3d8tRKoU5RgLI4MXk6Aky7lBwVYyHdlK+P0rgrMrQrLKtfXOxprH3p/BvO+6kcz40Av2IM7ryr5fY9LXvqt+HT+bsJv9YprnOw=="},{"sal":"HwABqRkEHYfnyuSCeun58A==","iv":"Q4P+R++6LiIRkZpR","datos":"ia3Ap2A6WTh0k8VvcS5tju7R63dtlJlT8S169IXAU6eSXyyJ5VwBJyg2hluRJX+ODQpDNoOkldt0K3KpFHuatlLazUj0iI7yxdvFtWnvt5tYrsNQeUJgk0fkUrbA9/rp4CjCiWhF62vFa8dFmgn68W3RFYhGH/ku34LZ4pYWC1BNaNDK1JIohjt0rtqHVI2BGqU0gAIvucyWpVbIlboWExdpH2hr4f6d"},{"sal":"MpwEMb4gBQPxPlOjSevmGA==","iv":"3rjvPCYU2s9xf2gl","datos":"047WzZ5TCdJHHuQY6Qnwk56a5G8/mm1whNpYE0Nr52L8JfvDTTR1D9qvpg/9ZGRlypmBECTGcR0Y8uSYwZaHLzzf25i5Oe092/ljkQm+1ZIEp4ZugMeUq+gCA0pisGRM4h7EpwYeF6irIXAkaU9kyqhRaiA6UVhbNypbJdBwdHPUHkBqx8da+QDzn9Hi65+QIsVZvJTNyRAZWkyZwoeziGbHcCxUQCJjEytQxzqChQg="},{"sal":"q7fOqM4pVhKOWVE0B9CZmw==","iv":"oDvSvQGY+i3K0TNm","datos":"6hc13+1hlVjZfNxT21zIzAbSqeBYcDuRT9awiJQc7DlCTKP1uA7mc7MYS1W3pkixdB4QdSF/hEXawWDMK6hg0N0BAr7fk0Hif89dWTwHk+fOddsaMjy3f2dOGYzlPmgWzQnr3fPqmlh/Q74GMm/DMGllEH0jTwsv8gHd4H+BaOxhuAGPLUYrESwwIhj4gJ/UnfqSTqxSb9VkMRdojpK1T/FlWQjKVoU2sTg195IVy1S90ht3j1zGIw=="},{"sal":"jGMdZ23F0Sr0EmWDI+De5Q==","iv":"hz9I6GESRYD/wAus","datos":"McIUbbSVTMZ0OyCrt1o68C+mF2oPtiTRh+6VfPhUR8X3qV9tTVDaXPqfuEw3ctwuYBigl3xzRbccTrGFef15H+Zoa8EhjoYhJGrhFlLLnog4QroRMfdDrVlp/E2manWC5rVgUgbB5NXTVSe0CYQPCAGbcsaEy+Ce30PXrzlmXYWRr+kXgVn/yZXxOWehfM15Sw7k4IO2Jle8KXynUWLLn9XnVLXMe8YyCfhmEzzGksNprKqj3/2jIu9ruPwgnpuO"}]};
+const DATOS = {"titulo":"RoadTrip","fechas":"12 – 16 de diciembre de 2026","bienvenidaTitulo":"Juguemos un juego","bienvenida":"Hola mi amor, espero estés emocionada por nuestro viaje de aniversario, este es un juego interactivo que estará activo durante todo el recorrido. Las reglas son sencillas, pregúntamelas, si hiciste todo bien, al final del viaje tendrás una recompensa, ¡buena suerte!","recompensa":{"titulo":"Feliz segundo aniversario","texto":"Cada foto es un lugar donde estuvimos juntos. Juntas forman nuestro 2."},"dias":[{"id":"sab","nombre":"Día 1"},{"id":"dom","nombre":"Día 2","abre":"2026-12-13T05:00","sal":"7X14iF/WT9UxO5oK","huella":"5oPTeW3tEALM8sZdPcz03vLG+S0zC+ZJSmmLQLL1woc="},{"id":"lun","nombre":"Día 3","abre":"2026-12-14T05:00","sal":"4q8dNyRPpQsd6a3w","huella":"qiZheyLy/CUCdNXpi3WDLB1S3tGWHZYrmGE85xfIzIw="},{"id":"mar","nombre":"Día 4","abre":"2026-12-15T05:00","sal":"PBBFbWcTYBgQ193Q","huella":"a40pTKY/0H40wOMQo4gUs36hIrgKqcAxLJtWArIJKuM="},{"id":"mie","nombre":"Día 5","abre":"2026-12-16T04:00","sal":"nsxJZh3NlWfc5Q+f","huella":"9cP4eEy8phixfqjJMLN95vZ/JVLYlsxaTWE6SFa0Sgc="}],"iteraciones":60000,"paradas":[{"dia":"sab","pista":"Lo que más disfrutas hacer...","escena":"ciudad","llegada":"pie","letras":6,"sal":"7tvoyDaKX+zjBQXEvmI+OQ==","iv":"5ccLGU5oS1H9bC1N","datos":"AiX+aFardsXUGOIe/MQMqm8mBfA/b4O2aHhAU4/fqBcMY6l+Gt/Huzr1nxRJNGH7ht/6NnrUIYFBwZKu8gm1Bk7t2ENBnTM+nhL8snKKmEbiy+WXt9u/p/VsVzYChLhPZZQ2Aeegj+lCeaDBdcD5fTlngzcYPmZR79LvlGlMxODYscWp9IdW1C4sG9bxn7/t/LRMXAsZi4zZrwAxrch2wxxx9MAb00XQGxr92a0ZWqfsExX3JnfpJcc65VcF6SIbHMLU9X3H1JLboEeLY9g4kiH0Adlx1MtkAKxn649rklqzAVYrWO1WZFAbjUIP3ONph9Bqc3hxBidAmrTj3dVn+TT49OXOBGvG0Pc="},{"dia":"sab","pista":"Ya casi, pero en chué","escena":"carretera","llegada":"moto","letras":8,"sal":"jr5Se//gUyfOBLnR9LbhrQ==","iv":"T7t7rd7wVvrMcQSb","datos":"u8kcWAENG6P/2nU/oZmvl60FjAYNBYvJKr2tO4+iIdEHSZc1JixPxbBugLQvTxYyr/YwwawmXYQ0jJv/Ol0SynQXinYqKSEbxR3PcKSK/xoMo0ffy0HVk1zfRHtpcZ6KaNekYtWb9exgDxVjyUslPZUr0yml1uSvHBBGZp37uR3sc9OIlCIuR7Y2IoUKPoqK6yoa/7j1W+GnV/w9S17s01w6Mn0Ga+sg7oRL1Vt1OWk37n5awQF3rcAQdojzwX2LQuPr3Baz6q67JjI/iDvyErjE/YRZi2o9YmmTIL+0ArllRR/0htZHJZd4B70vu/AmDTPEchII/HVi39KMiFCqOV91NC0lN+LyyPTGeW3nZAbcwwo/x+YKs6sejf0DSNEO0OLnGA=="},{"dia":"sab","pista":"El escenario que comparten el Sol y la Luna","escena":"mirador","llegada":"moto","letras":5,"sal":"NkL8BPag21uT+nYLdkw/AQ==","iv":"4bcATUqRcs2v9Ddr","datos":"63x/Vzwh2WODeoEPD9B2uQaXrbF38wrFfXlf+wG5/3l7L5oL4Vnx9ihsRDAGW6E0sGlUfXkIqACRI7GuEovj5+fitHwBYxgZhGvs+sOngO25UdDzHrevJuQ1z1IyVT6XLMMOHnXureFGACelh+cBa66+R+Z3p+ezCjKpNJyxlaYZkCxxDCzaQEO0J4/E227ev0VrSxoxxLDRau51R8yV1cQmkLdbBIffElVRYX862aCgxdSRhlSD17UIhM/u3beRlj9tOItbnHEJjLbEur3YJMga765xtICNSlYgMgqkzLXvqQmWII57+GUPMPx2KbzWs2T1RPsi15kDXC9Acqny0oS+N+H7Cg6bC/DvdybFCGRA79KOjlYdNUIRBa0/LhfIcR4HYg=="},{"dia":"sab","pista":"Qué hambre, aguanta un...","escena":"oriental","llegada":"moto","letras":5,"sal":"uvMJsp51MQH2KkxoOiES8w==","iv":"+fOJpmE3w0gGOQ+J","datos":"IAj9XKP8cVDSE+m3vYx7q9W2pdVluWp1lq2jZQ7Rt3KJo7s+tIqgYJV8PhUEPhRt0jznsCXSB3UKrWB7SKiDPCgsHjpDOEFObBeLXN0vilM+zX4LWvAs4kbx2bq/rsu0L6Pw/NL/VdvmoXfDRHc/f/TizE/opX4qbvavJdGnKb9FhfrZoJmzpm4kVyb3gv0OfaiY58He9Xhxp5dqFWytfHk3vLvCo9s8qM+FfiYFTQ=="},{"dia":"sab","pista":"La ciudad de noche, desde arriba","escena":"torre","llegada":"pie","letras":5,"sal":"0M+GjhVclfIFZIRSrOoDtw==","iv":"QoykbHQSS90cI1QD","datos":"zfC1LOS/ZyWc2a7nLXJjAiW3ULDLAK5BXXzhV5us+6FhJJBxqNXoYZB73FGrxq2XS26IiWtGFQDFMEU62RQtH3oDGQ+EYigbS5lr8LK4JCz54w2YSBk+R6kdyFCKlkM7iSMbvtlBmTK19jg2u4fjm9XZM3RNuhrkg/ffjMFe7drT37EouvMtv3C4athz9HunH5pLJWWzqqPzvYGS41EngeGjlfwjZy7nUHWuhClbXqi1MNjORdpdvq0drSIr0YU/vrxqG34ERiBHqDS3bhwikLFVP4Bd30tv4r2H1TC4FmJYvF0HNWJZKw8M/Q82RA=="},{"dia":"sab","pista":"Pidamos solo uno...","escena":"terraza","llegada":"pie","letras":6,"sal":"YjSIBDo6Xus6yEAGOsKf9Q==","iv":"K83py//1Jo/RV1mG","datos":"Jgd6BbPvwIGslYK21LlGK8Y2c2fEOy+NZFoUfePZTT7m/00/E49hBj+ssaGshtILSnZAYZ6FbPOGBB53/DNSkmFBDp2oIag6/k31teas7pYL9XtW7CJDoqJm0+UjIy/ey5txZ9xGC6eHjd/LQ28qw7WIjSXIepHs3IuxJV3RAykxaKHc55Ue3IzOYNznZr4ILXbrH+V/zs8GM4KZpMQ9HT3QZItHMMOaP4HLMe6HpHseiDjeCXnPWFIUalDRyl+PAO6vDufpiTcBpRRjyPgNPUpDVlakxH4KKMenlGSr7Hlfpb9ryuZRvBrRJLsMyU9aN5HJHWQS5+XzHSb+VUohR5BCu/VRt2Id62e7R+rmvlvSVRCbjBrTsMhCTp7xlS1/1SY7jnEP"},{"dia":"dom","pista":"Una flor tan bonita como tú","escena":"orquideas","llegada":"moto","letras":8,"sal":"BmYO3PBH6Wu5zy2s/6jglQ==","iv":"iKIc6Ph4+/L8nfjL","datos":"mPvnuUf586XVfeSh7vjaZLJ1hH7a/1N0vDpBsXAWrp4B76IcCpWesOv4MQv4Pp0/maNcHSMdiu1WpTiwLR6VEWgXVtJC1bgDr7GQP2wKztIkPx3wgEfoaXBGIiskTAZfzxX9kKU+Jptrnsybw4IJ58zZT+LQ0d0zN7BDOBWG9nyQFY/4kT+YVEN8p8J1AMDVbQu+R8TMQxkR9dt62nnuHqfi6tEkUNe4/swx/Zkii1FWLGN3gPxZjBa7tXMWpQPX0lpMDwOs"},{"dia":"dom","pista":"No te gusta pisarme descalza","escena":"bosque","llegada":"moto","letras":6,"sal":"bm1rpwHj0C2hZ3oXDTMBfg==","iv":"+bEMGFqi5RRcBuww","datos":"5aZwEbtNKKxc3Npm9TXkjFDBdJnrIdkkqFJ4JFOV31Unmp8XBq9jz9ZMzUDvZJB1ym3vsWorRKgXrbbOtDmKwl0jpnfI/6pYn34t88VhlP+o9L8GEUVNWjWBnsoN+n/+JLHYMHItP05ywboeWJfJ1kzEbCf0+xY+zMlqUzv7vkzUkPYhVGKYd3eBD8wfWgo9ZnM7DVxgytSqUXuXhme7xgx3A+uquP++q2VeWvRf7+vbVuJQjL50QtABEwVsI3HQSpiWB9ZLSBG5Mo8H6xHo8HQ/xo+PkVD7K1iLkZrlN7m9Lq+bspEirWjgB94="},{"dia":"dom","pista":"Lo más lejano que puedes ver allí arriba","escena":"cable","llegada":"moto","letras":6,"sal":"ks9mrztSoH9yzS9sQNN2vQ==","iv":"nYdd4I4qmEtCYF2f","datos":"oyPAfik6gyvugHFsKNBFU31hf3unI2gT9FIbvBhjda7suf9q+5tzCgmizLrcpGEXd+NRdp7KqVw7ax6NO9M9KAmGZn1CRQ1eyTRE4XCszzTEMl1JWPX1DkQsyVTxFf5FJ7729wTC9185n3k3sECzICf1K+fz44Yl44C9tj6WFLFpqroubX62zL1YXZ/VrdEJuSsoVCX9BlwkynwMTBvRP+NcBrj2CH7kGklsixbQ1vR3PpV5DBPEnDsW/ENnLYlJZ7VdTIT9wBSavEwIJ/qVeB6KGsBAJ98nvkCSoN/Nq9VJfZd2kqZZhxGZRG+H8TYnC+2MTbUA93ExxIZv1DP9TOPus2eVjw=="},{"dia":"dom","pista":"Ya va siendo hora de evitar la...","escena":"plaza","llegada":"cable","letras":9,"sal":"Xmqt+8rZqjZ2prWlDSt9xA==","iv":"hfIOKHw06syP2zef","datos":"36LwYgq1t4QLvdLobQvc3kfgduhex+N+4hphpuFw/RJ/FkyBkl6Y8us6ZBQanjrc1KCX2rll9KStHASE2OpEDi6DZiFqNRBkxuvmperdW22pBGQoYxDbl9icxAHmex9HEIodNUev6VA4kshfvEZwqpSJYJmwURfkO6nL52qpSCYR52jwjYaedw9Xem+vClRP2nO0FQ7zIT149o0osg5782qCaRkIkaCAEXVdrDyXszls1hlA0gDbDcIai9st+wmQovkF8gdUJZJFSBYXveIiXoHd59pNSPyFdF0C+gGN/OcBojEkri1A5b/9qsZEygqBQ/qEuo0ato+5apjZu2vL3UBHLCcVJKs0totCdLAGphChRN0N39Dfmp0m"},{"dia":"dom","pista":"Cuando te beso me siento sobre las...","escena":"atardecer","llegada":"pie","letras":5,"sal":"M3Vysp+C7wC9KXrBXZRN3w==","iv":"XJ8X2nsPgwd+g179","datos":"1kKdpgBlNmCKy8etvx28PQHpGnIgPp8zWsl8Z9ZBYIStqJwea7UqF1zwhN2KVz5VPkbzqlOhf2kr1kMC6Ur5rYOg2m/2b4IuOaUoDEMmRDR2/BdZePb8KM6IOaFyZ2FaEbkX8VxEnVgluRo8aTWwfSEv/zE8bKSUlHtsbBkfpHc0/2ZarGjAww3BZztgKnvfypmUNaK4cAt+gnASiZpxhSUzDTFS6RArYSN9xsIDIsI3W6lNquJW2D4u/yODYxPZwZEmf0onntsG7qzmTaXB7D2Ewn67WScph9rAzR3EhlsytNDDVWpMEzUiXaGb2CAa8OpHhfCeb84uWQ=="},{"dia":"lun","pista":"Todo lo que alcances con tu mirada te pertenece","escena":"paramo","llegada":"moto","letras":9,"sal":"4rNZL+BAUrVHuKkgqjcDdw==","iv":"4agIh5Nf8emitq4+","datos":"MHdelsjna1Opma5Y86/umxzlu2s53Ctg+oJJHvPsSUSqy/Vm+deIGYZRtwx6OrnkRAj2v3Qy9BL4XQ83GhvHALAMD4w0KO6ISGdqIrxHL+rj8PVikL0lhL6fvVBxpSCOYZ8gjXwZtsqY2122jrDOm7lCICAPvYO2uR/NtSJYJ0cYksz+dUojBrao/SAYsW5XwH9XYeaVm2c/5iTgK0bnA1OcB42Q7GkEctkCY1PG51F/0duQr75NE5r3jZ9yRq78ezLdcZSjEu2w14IKQNaok0i0"},{"dia":"lun","pista":"Un espejo oscuro escondido en el páramo","escena":"lagunaNegra","llegada":"moto","letras":6,"sal":"7kI5P3qUhY/cX888lju8BA==","iv":"8K2+awxrNup7SZVd","datos":"2f2RyrICSIcDd0X9n5ClbtdwmeRLub2saSqIFfWAObVii3erDH1ZscaAburPcWYZXLE7pR9XTZ6Bmp/4+fE5jogHhrlJbdqFoqtyz/O0GrNWcNCO5Gbr0DpqR2Nne2AfQhpTVsp4IozMw8g2hJn9pJedkJm4kc4lw+aLUcaWm/3kV1yf3xNrVwwzp6jS492J"},{"dia":"lun","pista":"Un pueblo al otro lado de la montaña","escena":"pueblo","llegada":"moto","letras":5,"sal":"W4MDkmq15Uck2Q3Bsz6H6w==","iv":"qDz/y7lEejMxglM9","datos":"SpWwFapVwKsiPWNCUtRbU70cf5TmhXmbCDcPmWAs6xM68ubUvLcdR1Gch2FIHqjkmBlfHBUAR0ePG0yG9PmD7YlDqYfEOdeBJgwyzu+k9ZEBq5ZT0LK3jje7N/8wr2HYsSdeUs5gjs2J4MQj4ZcpqiKfO232lsDBYBGZg1wl8rh/ECceqnDVh2nLiOb8uLKqBUziXzSk9r4tb1JpahqufBk2mAUrQC/NdheflGHBIkk+ENpttzWpg97v20c/KewkIBMRKGiRqfWKhqYlg3tCGmTNuSc2zRdlX9WNouQtmY57LakT9D2HiDI="},{"dia":"lun","pista":"Calor después del frío, esto parece terapia.","escena":"termales","llegada":"moto","letras":5,"sal":"oJMvXeTfcnxSW1OOAkvoBw==","iv":"VPchzwM1EJE8aWFt","datos":"rtwBEKjEu7fc81su7wsPs9uHqSTHSp7xCzvk9U2RGVh19M0KHSOJvP19SUV5Yg+M6FnrRXeRDW7Pdp3LjWL05mOklxiuPlcQ7HHeE+pMaFZC3wF9EGETxX2cCaite2qd8uw4TxkLVMAXERK/5JsSqFpr29X4KWhLBNLitX8xaJB4ikQiI7omSFEcTDEe4zUGWfKv+0TLIWgbM1anhcTtComWc2ISXrbHIZnaeDqVVUUAl3uGJsU23ZW4CIQpFe28oiXZCpwZuJ3FGE3rS4CKzI9s7geyVtcSItumfcYdAWuy7QCzJs4WpbnRmJPWZu3gC2cdb7EqhEQLHTa8PSCfXhsHg4bskHGSAnwtdejV2lANZzjuDSFzb3F8sTptlhMp64+ISQx42Co3D/Y6MO7m+4kzsLPDBsv6D4yR7u40QQNq4fJ828og3QZbq2SdaXLZPfg2DGsZw8M+h7gtsIjGVZ7S+rxdT77VQw+C7/i46YNW8t0GMgyCDpf/T/WBFAJ50lIzZL6q"},{"dia":"lun","pista":"Si tienes hambre, este es tu momento, nuestro momento","escena":"velas","llegada":"pie","letras":5,"sal":"ha9SOQ4Wwmuqni5M3u2AqA==","iv":"sdq8C2u9nVPq6F9Q","datos":"3dYacfNry8S0N5qnnY75lwctTwZcvN6RnLZb+7WHfir9mRd5YUsr7Gy4BD1RQeK5rVwlgcN22cCMQPbamMMMmE1t+8pdrEbO3lNSO+pxFAmnv7WTxfTFfaRiTDLYhXLmIyvjeV1N5dfvPxQkhqVbm0G2N1bxbhJ3AATZqIdgswpd2J0WpfJGHjw+JZ2+oYv4w7g4vdwWylRFZ/vwS6aeaXIJjHf7fLRMIz2w3rHZvjf/TjlqFUqaqYUj9r+DmEKte1kpXKXEv/RTmmx8KJssyqdyC+oUi+hlsz0ig7kmb5nWHoODcHivmmZA"},{"dia":"mar","pista":"El punto más alto del viaje","escena":"nevado","llegada":"moto","letras":5,"sal":"hBtcUiMSKGdG1GRvE+lZnQ==","iv":"lVcXNfpCv52AnGF8","datos":"zCpRJN/24uGb64B8ti6LtJpfa71ZtOO9nfXEAcmmVgfgmrEI//DVzgqZOJCzekfNoauz/XEJn3K/5i9wl1KHfHluMq+McdWxkjo92/rtosJEUwPrz2iDLXFm+zMBtFVPvecE7bMTGscdqTPsyNvkQdVB9wIYJwcjXQS8iRC9RPk3W3CWa3cIi6R7tFkiXDPe4I36Tg5aH7IVobmRiJEi7SlBlYOq4QQxU698KBAvyHmWHEFgPdSxBLexSKSYqJdAv2mfkF61w5vCeOXnc+79bDaFWwfv+jSOoedHJz84G7dZfPnlzTLYZEksVXLlB/aQHnV1I3w9U43DMZsQBiUqhfJS5402W2kHHvd2ZtvA6ewvFdtQhUkEzZUH/uF4dOeXkgw2t+y/1JrVyOfMhDcgc0g5tA0/S2O9eSHUCVPo2ZxgclUwoMxo7HK/GsGFhFLvtl99TVCFlimIqSqOwQab5UeRwvpPN3jHifPJh90WIO3vuSIw8TGxDfn9whpkIbrpnwQ3MKGycFWKomsIyReCckeKNNjgtBUiYX3TN0EuY52Fxyr2gykdDdpVFnyrt3Zrp/DNgaElLAo/88RzOdI7aRu+8ENUyV79SziNbIIVExyt"},{"dia":"mar","pista":"Una casa en la montaña","escena":"hacienda","llegada":"moto","letras":5,"sal":"cqHa3ZO8o5vXjst4GXq7Iw==","iv":"B9umD+RsJ8mHY9ho","datos":"OFnSctSJsur9m2YNaIFSPYu7LES9ofaJ8S95H0UXkWGgqH6es12jzieIZ7yquETaz8ytnKCQdMFNYedNeun6uD4O3O3J45Y0PFOCrjD8FqYNcJe2geAvguxpWN5wYi+TuE82x7m6R5pw1y0g61nsTDNTZtTPUAMJQQ7rptuSyHpxnfo/HDEt/F/R+ZxYA3Ofx0REXzicPZh7dSFe2vC5Wju+OZs4BFSQ8TO1oPRQi7jLf5J5+s6RhE71IufFmmX0Hz/6OIPhVegawNlHMhxovuPHBXW3nFLGAsZXUKua12ziGuYGVvEgVFQ3vkQrBAW3iIhDFdQhtzA/HlnpNtUwP3mysEjLBf0XQnsKVfd7R2BhGiQhcjRJIKQzFbogstHV7B6K0j5NtglE5LVnJ4IVo52QIQ=="},{"dia":"mie","pista":"De vuelta","escena":"hogar","llegada":"moto","letras":5,"sal":"W3hasV0i357fESFo0n8YHQ==","iv":"J7YsK/JGlIVfxGJE","datos":"Hxledm188TasTjeCMKPEy8KOmeF3rrbxMt4xxcjqSWWkAbkaJsvPdKWUd2NfX8w+yUmCKbBwdIqYbpuVrA2D+mMerris+z8eT6Gf2QcAudm+2lVXiIffAZsShPIIRj9OAt6QP8DpP/Qe4Gj+Qz74FKC5qFqCt05lrG0/gy0PkgM8jFJ9ddT/MJ2OoWsQdaK841zn+7NQHwLXfG7MUW/k6ZtmZbQq41ffXWKrYKvowdcGK9eoOUc4R7/sqK1yXo5SQrqUj72gwQqCpDR9xM26I4dHtZVB9WP7/aG5GZ69RIaw9SjTUoIjVdvwz3rTljMzI9UoMQx7HshC9X4lxDwdqV26Qe2xrM1PQwKsX00xQZXorlPsnM9keFIJGpGiNlTOLwPxa+Nb2OLMKtC7qJHt67NJEZpC5aINqMpBSP3nL/0MTh1cfLB0XqPl/URQjG9eqqqkfnR5IeUpVCiDHwKxyvGqkEOUxjrNO6AUO1jROln/jwWGcA3J/HVzbrOXFbduDhRoj4Cbil57N7ZaekvlANYomJSnpm83vNhnlQ+HVeyzF6Y="}],"rescates":[{"sal":"SVIveiqUejNu1p/a0jcm3g==","iv":"/Xrz9TXVbTcdLsRo","datos":"HK2sJ8IcnxIeJ+mPv3tiT3nViWh8UU3JtrCyB+uAgN46xXyi5lgF32RV6PxAxd56"},{"sal":"6/QDiZER7dYhk6RlYuH0pw==","iv":"r0sbROHrS9G7MRFg","datos":"tEBzgfQSaUU26hmOPD07Wms8l2yO/xBH37S7hQjD0XVAvAbUr1e/PntZj+/mcoh/aHRTdvB7Z9Wf95c="},{"sal":"ehQJRZJoRTQlcxnpTgM5sg==","iv":"O+OqKb8nbPNDwYXB","datos":"3DdNU0oJf6R7Y1E4wXLdxqO/gEG32zbYvtFFp45DSK70GuEwVMQG4hs/9oiejgfvKMO9K+dYsAEJbOVSR4+nyYujpw=="},{"sal":"ou7xO8umoRpdCMzrIcyFuQ==","iv":"F++GbWP7AcNRhcth","datos":"QNN4WK/w0HWhcGly8Ea6NPUGa0WR0DtURUwjXYSCiaiIl3+EJ8PHahzuYassrgkTiKYlMzZAuPsL/1OVVm93JN4M7bIjUGWg3oLz"},{"sal":"O78sMtXgvFXyLIb80ii7TQ==","iv":"1q91+CtIQm/EdzW7","datos":"Hp5wBlvwqmm1oRfpiS/nVSl20s5DHKwD5WDeia7YKXH1dLvj2LwLA843XEGt25AVaoUT7oJYxP/Cz7lUKtKU7CYnItUX2X7JkQVNRWJp6jrgbE4="},{"sal":"Tu2Q+0KmOanBqNagBrB/SA==","iv":"/LVuJdeKX2a2Lwm9","datos":"1/OU39rfP1Eb66PKmfhxqaM1fQ+LEc3bTCOv2pVtqPTSfRUTNUFxuoDJF1dPShNoAbXT45nxOpjBjQq2fqgQuSdbErEhPxOT1wLE9x8stGZJoEzgpwGttlM79ng="},{"sal":"H4yYpQ+Wb6gOh+ZL5mY0UQ==","iv":"qdl6RiFKqCoXhZlg","datos":"Iq8ABpudS2VbRmKLuSUmJQacWEYOcBPPM+UApLluA+apsPtWLW0BtrU5r0TYwGSdF+GNfZ9nx0tYpsCjR6wmNTYZvIuoYChoDdlCtVXidTyza41dXtN0NlIWrNnKbmJDZq4w7S0Dug=="},{"sal":"c8K6Swvij3ARPW+QmZZBuQ==","iv":"m0UgPpTz48cQ0cxc","datos":"zMj6HIXhh881diInYYOvK2HWPUpdSOk6L5aE1PU8lKfczDcF2Igy16qdEH2qmXjlw84Ss+QeNfdmgfkaM7kO1AhZ6p//gQ8gdfWk9efTNC4zPqMfw/bvgdfgJrz1mM142lyq/F44XvDfVIdm0pGR7A=="},{"sal":"+k/9tGb8WDsNydUVSJhLTQ==","iv":"+Ogax9FS6El2Xeoj","datos":"OVZqT+cJUZF/UYJa5opfsxxIXv7/lYQDLRa6EhfJGvR4Hs+z5Uyqu0V4tRpGaXXp62jq75aIAHFmv1L+xEaS5PmRHgiC8GlDhuUcxPeMcHGejGzaNZllE1VgNUlknAUFF8l5CPhZriLHp/6RG9yASVlzv77F5FewCQ=="},{"sal":"wYDck4VeS0JYcpwO32/VGg==","iv":"+09PZsiHvIK8uq6w","datos":"ZwdPnnAOMUaUzBmCQ9CbSUo9ztE1iuOW6IQ6OqJUbTTPJTO7SaRFezsWkco/UB1FQJVyhDGLsW9Y6yZIzVe+ZGbU6XxLqtd6QX6pX7lMtA5MrQ6f+bH3E0r4Hy5PFlgS1AmwXey7TpwRo3+ebtI6sX9x4K67pB06SsnNyaTS0NFJpwEDYtU="},{"sal":"ilyHUNiZIZau0oYZlW8CLg==","iv":"MxRm7aiVDIx6Q8cz","datos":"CA/JIjAAmMKdWMSsHKDbIJKn0HGkqUjeGTmWKaLOan3MzsZX61qrA4XUt9WENQowsMpZc2GznApm9kfuaz5KceBwXGzQrOY1Mu19ajw1wZGQF0o3mweJpUhfxOTsV3Fi0mExg2MUKnvDbvPMK5lAo/gByEfbFnqT9XrQ7xUSjLBURI/2QW6gtX7hpnAtrw=="},{"sal":"LRU5ASkF6LHDa+ou+q/REg==","iv":"iWBLesN+BkVC/rW1","datos":"l9CuYXlydDm/TNx/rBMrEUJ5aCaq3u2uH8DLyE8kMs0Y7borD+MZV/hclXkXc63o5F1690SKdH0HGb82DpnePPdZKm1AuqI+N5cY8dwLEWYsObaZARgxajqlPH+hXFZHsImeqSR+RzkWvp7zwg/Co0K7mY7EmyA9n1qLYpjLa+DP91/7SP9VsZFqIiLRynk4Eqvxof5KKI619w=="},{"sal":"6d/CMaLug7pZD1iCvYmgDg==","iv":"v6pruJoQnfMc5/eP","datos":"aWlCHUapO+9zJspnphyvuHOkWYv4x8Kjn8K6Lo6zAp6+/6eSU3tX6DuXznBJLSNmVsCku+wSfsds88rnjglGiYqo1TzFDuazNHYfJB6GUg+0D1Wu5O9UVR9GU/yOhb8XRaaTzmUXcvgxhOM2mUCpUb0YSkyYSPgWuVdLeNI8cTj+nEzZEq6HIs7neZqGeuvJoRikR3s9chfh47IruBUXBuTD3g=="},{"sal":"xjdvHyRJzHtgkfqr1DSq3A==","iv":"G/wa624w9GugZWVH","datos":"9Zvexz090Dyk0X51/VsWGqPL/qfbT9pXh/xIqEOwBTKqBKOtvF0Sw16BzpN1Vev17lMpqgaXrvry2z9wk0QG5Ow6Lfg/4cH5sJTXomZv3uAy6SR/4YpAETqbrpfEsNwKrjKA5484+qsF+nmGGZrHw9KbGHmx4BFdldOJRjrWzhmV/7rveiIiKppL9VzgNMg7ui/3/AiKMWrUJFFAwvDCx6n2m5h7Wk6S8O1d"},{"sal":"icdof7hYIiVltXpSUaichw==","iv":"4eSTzVPBzHqcLmjJ","datos":"NODPlErBiDswdXnNazpdoHfbm29Lz9So+K880ExdxQIu+5FsBcKRRPRLR4f5SsePQDXAPG5cRl7hSbIsRsaSCFK+pB8ThrA/G0KbntQh3TrFLL+15W+fVUO5GMbjzwwT7kmcMLyJE06m0DW244UuES0jEBEoCx9pYOjtUi5QHh+J+vKVlFw4udBByOYFtaKsAcJrEREVjhfwxGEgb3V9WtrTa3jJ1YyfnwBSW6Phz5B0oYU="},{"sal":"+ZtQeFKBrcwONsy2sE+w8A==","iv":"jDWG8ev4hftxeiWh","datos":"3oiDyuANpRNgeDEyOwGzfFTmCIZhxqdZ/kDvrIpx6VkYUcE3mWDs9SMOBfDqB/8xB7ldGKdpbAOoANXai+umRj0fIrV7yRiliDE9bOThXaZB4xxN5uCtODCzv2Z7p4l1XKBhCo8lmYdHJlonMddYKD/bOUpG+xRc4CMSGm3yxWo1cwYoyft9JckO/v4dkgcS4xTlwwxjb9twIsHlttDQI4POy1FzeatQ3ANw05OVqeakSlBrI6jT/HwpGQ=="},{"sal":"N5WPZNIDcZx+h4NXJNJksQ==","iv":"DdR78/B12jGSboYc","datos":"uxNNwTak0XM/5B9VrZKbl3iWlGFBCPsh8piDl3zaZDSsJCmc89uDYxOzWU4QrUCZHvMAF6h7Fmm2KKsGHkCVoVFfQMqjTSXsFKFmrSuMKQndG8XVSVbG/eVEjXrM0d2segvSlzXTtF+XxmlbihvUFvHbwJKwWwNSqRUwZvWdGA23wL/2YJ9p3LjOOrjspWcO/0MkV7igYaQAa/6J8UgaCr9+oFQIUK9c8HXa4G5HvAeKFo5zYFsoQhUf2mf1bfeRM3zS"},{"sal":"q03EFoY4WhiL1yaBJcd/3Q==","iv":"RX9FAvxJTFKDIuoP","datos":"56Oja/gz5SpTnADmHaZJ+ungc3lR4m7KBVsImjyeIkr6da90tmYRIrw5bRS8Ze4nceDYhkmYHTXw/UaxFkGYQKsQUtxIeQxP1dAGcg9QpIphnxDbnj75HDURLxPjpj4tzDL+JcaqgRDk9/XtwCyUiIpIGgsBGtDg13hJYxJfAZ86GnUMmAh5bWs2vzoa0/krQ8xpssDeNclHcofNCiE1bZplbbWIAIqcXpLv8bacsigP9Hlhh7Q9/muw2x/FkDCtN5oEzQEAX1ljJCU="},{"sal":"HKiKnDBYOJIOUMcwx6uogg==","iv":"deeKHzRGKYXwbRJF","datos":"tjmP7yicCCjJH+fbzEkX3VYZNPeo7V2uc5cRPUHruKFc+UUW8PELNetRHRUUEzFfTDWExLzG4JogC4KG0oejNlbLv8N/3RHVNljnezhfQv/d0C9YOX6gNh3uxP6UaJXwRa1zD8DVZi5HHmiNFbeAAXDIXxDNf8PvL2g+wM9N4YunVN/0t0gcBeV63KnvpRBCVC5Rsph7tpwr374ahnjcMMcGQZOMdPRphTm06rPjduasgWqHylHcOAxULuvCRsDwjlGva1J/Gij+/CMAAujsGiwbjQ=="}]};
 
 // =====================================================================
 // Utilidades
@@ -904,6 +902,31 @@ const S = {
     R(2, 13, 2, 3, "#555555"); R(14, 13, 2, 3, "#555555"); R(5, 12, 8, 3, "#8a5a32"); R(8, 6, 1, 7, "#666666");
     O(9, 5, 8, 4, c); for (let x = 2; x < 17; x += 4) R(x, 3, 2, 4, "rgba(255,255,255,.22)"); P(9, 1, "#eeeeee");
   }),
+  // Café La Terraza: mesa redonda con sombrilla de rayas, dos tazas y una silla a cada lado.
+  mesaCafe: v => hazSprite("mesaCafe" + v % 3, 26, 22, ({ R, O, P }) => {
+    const [a, b] = [["#c8463c", "#f4ead8"], ["#2f6f6a", "#f4ead8"], ["#6b4a2b", "#e8d2a8"]][v % 3];
+    O(13, 20, 11, 1, "rgba(46,26,84,.22)");
+    for (const x of [1, 21]) { R(x, 12, 4, 1, "#6b4a2b"); R(x + (x < 13 ? 0 : 3), 8, 1, 5, "#6b4a2b"); R(x, 13, 1, 4, "#4a3222"); R(x + 3, 13, 1, 4, "#4a3222"); }
+    R(12, 8, 2, 11, "#5a5a5a"); O(13, 14, 6, 2, "#6b4a2b"); O(13, 14, 5, 1, "#a8784a"); R(8, 13, 2, 1, "#ffffff"); P(8, 12, "#5a3a22"); R(16, 15, 2, 1, "#ffffff"); P(17, 14, "#5a3a22");
+    for (let y = 0; y < 8; y++) { const m = Math.round(12 * Math.sqrt(Math.max(0, 1 - ((7 - y) / 8) ** 2))); for (let x = 13 - m; x <= 13 + m; x++) R(x, y, 1, 1, ((x - 13 + 24) >> 2) & 1 ? a : b); }
+    R(1, 7, 25, 1, "rgba(0,0,0,.18)"); P(13, 0, "#d9a520"); }),
+  // Barra de café: letrero con taza encendida, repisa con tazas y bolsas de café, máquina de espresso, molino y vitrina con torta.
+  barraCafe: () => hazSprite("barraCafe", 40, 13, ({ R, E, P, O }) => {
+    R(7, 0, 26, 6, "#2a1d16"); R(7, 0, 26, 1, "#4a3426"); E(10, 2, 4, 3, "#ffd38a"); E(14, 3, 1, 1, "#ffd38a"); E(11, 1, 1, 1, "#fff0c0"); E(13, 1, 1, 1, "#fff0c0");
+    for (const x of [17, 19, 21, 24, 26, 28, 30]) E(x, 2, 1, 2, "#ffcf7a"); E(17, 3, 14, 1, "#ffcf7a");
+    R(0, 6, 40, 6, "#5a3e2c"); R(0, 9, 40, 1, "#3a2a1e");
+    ["#f1ece4", "#c8463c", "#f1ece4", "#2f6f6a", "#f1ece4"].forEach((c, i) => R(22 + i * 3, 7, 2, 2, c));
+    R(34, 6, 4, 3, "#b89462"); R(34, 6, 4, 1, "#8a6a42");
+    R(0, 12, 40, 1, "#3a2a1e"); }),
+  // Ascensor del edificio que sube a la terraza: puertas de acero y la flecha encendida.
+  ascensorCafe: () => hazSprite("ascensorCafe", 16, 22, ({ R, E, P }) => { R(0, 0, 16, 22, "#5a5a62"); R(1, 1, 14, 2, "#2a2a2e"); E(6, 1, 4, 2, "#ffcf7a"); P(7, 1, "#2a2a2e"); P(8, 1, "#2a2a2e");
+    R(2, 4, 12, 18, "#9aa0a8"); R(7, 4, 2, 18, "#6f747c"); R(2, 4, 5, 1, "#c8ccd2"); R(9, 4, 5, 1, "#c8ccd2"); E(14, 10, 1, 2, "#7fe08a"); }),
+  // Pizarra de tiza con el menú y una tacita dibujada.
+  pizarraCafe: () => hazSprite("pizarraCafe", 10, 14, ({ R, P }) => { R(1, 0, 8, 11, "#6b4a2b"); R(2, 1, 6, 9, "#24302a");
+    R(3, 2, 4, 1, "#f4ead8"); R(3, 4, 3, 1, "#f2c14e"); R(3, 6, 4, 1, "#f2a7c3"); R(3, 8, 2, 1, "#f4ead8"); P(6, 8, "#f4ead8"); R(1, 11, 1, 3, "#4a3222"); R(8, 11, 1, 3, "#4a3222"); }),
+  // Bultos de café de fique, uno abierto con granos.
+  sacosCafe: () => hazSprite("sacosCafe", 14, 9, ({ R, O, P }) => { O(7, 8, 6, 1, "rgba(46,26,84,.22)"); O(4, 5, 4, 3, "#b89462"); O(10, 5, 4, 3, "#a5824f");
+    R(3, 1, 2, 1, "#6b4a2b"); O(10, 2, 3, 1, "#4a2a1a"); P(9, 2, "#6b3a22"); P(11, 1, "#6b3a22"); R(2, 5, 3, 1, "#8c2f39"); R(9, 6, 3, 1, "#2f6f6a"); }),
   // Mesita redonda de mármol con dos cócteles y una vela; v cambia los colores de los tragos.
   mesita: v => hazSprite("mesita" + v % 4, 14, 13, ({ R, O, P, E }) => {
     const [a, b] = [["#ef6f8f", "#9bd35a"], ["#5ac8e0", "#f2a33c"], ["#f2a33c", "#ef6f8f"], ["#9bd35a", "#5ac8e0"]][v % 4];
@@ -918,10 +941,28 @@ const S = {
     E(0, 5, 60, 1, "#ffb35a"); E(0, 11, 60, 1, "#ff8a5a"); }),
   parlante: () => hazSprite("parlante", 6, 9, ({ R, O }) => { R(0, 0, 6, 9, "#18181c"); R(0, 0, 6, 1, "#2e2e36"); O(3, 3, 1, 1, "#3a3a44"); O(3, 6, 2, 1, "#3a3a44"); }),
   maceta: () => hazSprite("maceta", 8, 12, ({ R, O }) => { O(4, 5, 3, 4, "#2d6a28"); O(4, 4, 2, 3, "#3f8a35"); R(1, 8, 6, 4, "#a5503b"); R(1, 8, 6, 1, "#c0654c"); }),
-  frailejon: () => hazSprite("frailejon", 10, 14, ({ R, O, P }) => {
-    R(2, 13, 7, 1, "rgba(0,0,0,.2)"); R(4, 7, 2, 7, "#6b5a3a"); R(3, 8, 4, 5, "#7d6c48"); O(5, 4, 4, 3, "#9aaa7a"); O(5, 4, 3, 2, "#c8d4a8"); P(5, 4, "#e3c24a");
-    R(1, 1, 1, 3, "#8b9a6a"); P(1, 0, "#f2c94c"); R(8, 2, 1, 2, "#8b9a6a"); P(8, 1, "#f2c94c");
-  }),
+  // Frailejón: falda de hojas secas en el tronco, roseta plateada y peluda arriba; v = 0 bajito, 1 mediano, 2 alto con flores amarillas.
+  frailejon: (v = 1) => hazSprite("frailejon" + v, 13, [11, 17, 23][v], ({ R, P, L, r }) => { const H = [11, 17, 23][v], tr = [0, 6, 11][v], cx = 6;
+    R(3, H - 1, 7, 1, "rgba(46,40,30,.25)");
+    // Falda de hojas secas que cubre el tronco, con flecos claros y oscuros.
+    for (let y = H - 2 - tr; y < H - 1; y++) { const w = 2 + (r() < .5 ? 1 : 0); R(cx - w + 1, y, 2 * w - 1, 1, ["#6b5638", "#86704c", "#5a4830"][y % 3]);
+      if (r() < .5) P(cx - w, y, "#9c8862"); if (r() < .5) P(cx + w, y, "#4e3e28"); }
+    // Roseta de hojas plateadas y peludas que salen en estrella.
+    const cy = H - 5 - tr; R(cx - 4, cy, 9, 3, "#56603f");
+    for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2, lg = k % 2 ? 4 : 5, ex = Math.round(cx + Math.cos(an) * lg * 1.25), ey = Math.round(cy + 1 + Math.sin(an) * lg * .7);
+      L(cx, cy + 1, ex, ey, k % 3 ? "#a7b394" : "#8e9c7a"); P(ex, ey, "#e4eadb"); }
+    P(cx, cy, "#d7dfc8"); P(cx, cy + 1, "#c4cdb2"); P(cx - 1, cy + 1, "#7d8b64");
+    if (v === 2) for (const [x, h] of [[1, 6], [11, 5], [cx + 2, 7]]) { L(cx, cy, x, cy - h + 1, "#7f8e5c"); P(x, cy - h, "#f2c14e"); P(x - 1, cy - h + 1, "#f2c14e"); P(x + 1, cy - h + 1, "#e0a820"); } }),
+  // Delineador de la carretera: poste blanco con franja negra y reflector.
+  delineador: () => hazSprite("delineador", 3, 8, ({ R, E }) => { R(1, 7, 2, 1, "rgba(0,0,0,.25)"); R(0, 0, 2, 7, "#f1ece4"); R(0, 2, 2, 1, "#2a2a2e"); E(0, 1, 2, 1, "#ff8a3a"); }),
+  // Señal amarilla de curva peligrosa.
+  senalCurva: d => hazSprite("senalCurva" + (d ? 1 : 0), 9, 15, ({ R, P }) => { R(4, 8, 1, 7, "#8a8a8a");
+    for (let y = 0; y < 9; y++) { const m = 4 - Math.abs(y - 4); R(4 - m, y, 2 * m + 1, 1, m === 4 - Math.abs(y - 4) && (y === 0 || y === 8) ? "#2a2a2e" : "#f2c14e"); P(4 - m, y, "#2a2a2e"); P(4 + m, y, "#2a2a2e"); }
+    const f = d ? -1 : 1; R(4 - f, 3, 1, 3, "#2a2a2e"); P(4, 2, "#2a2a2e"); P(4 + f, 2, "#2a2a2e"); P(4 + f * 2, 3, "#2a2a2e"); }),
+  // Letrero de madera de la Laguna Negra.
+  letreroLaguna: () => hazSprite("letreroLaguna", 22, 16, ({ R, P }) => { R(3, 8, 2, 8, "#5a3a22"); R(17, 8, 2, 8, "#5a3a22"); R(0, 0, 22, 10, "#8a5a32"); R(0, 0, 22, 1, "#a8784a"); R(0, 9, 22, 1, "#5a3a22");
+    for (let x = 2; x < 20; x++) if ((x * 5) % 7 > 1) P(x, 3, "#f1ece4"); for (let x = 4; x < 18; x++) if ((x * 3) % 5 > 1) P(x, 6, "#f1ece4"); }),
+
   roca: v => hazSprite("roca" + v, 10, 7, ({ R, O }) => { O(5, 4, 4, 2, "#7a7a7a"); O(4, 3, 3, 1, "#9a9a9a"); if (v) R(2, 2, 5, 2, "#f2f6fa"); R(2, 6, 6, 1, "#555555"); }),
   montana: volcan => hazSprite("montana" + (volcan ? 1 : 0), 56, 36, ({ R }) => {
     for (let y = 0; y < 36; y++) { const m = Math.round(y * .72) + (volcan ? 4 : 1), nieve = y < (volcan ? 12 : 9) + (y * 7) % 3;
@@ -1013,7 +1054,7 @@ const S = {
     if (v % 3 === 1) for (const [x, y] of [[9, 12], [20, 10], [15, 17], [24, 15], [12, 5]]) { P(x, y, "#f4f1ea"); P(x + 1, y, "#ffc0d6"); }
   }),
   // Decoración del suelo: roca con musgo, tocón, tronco caído, hongos, piedritas y matas con flores.
-  roca: v => hazSprite("roca" + v % 2, 11, 8, ({ R, O }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); O(5, 4, 5, 3, "#5f5f5e"); O(5, 3, 4, 2, "#7a7a78"); O(4, 2, 2, 1, "#9a9a96");
+  rocaMusgo: v => hazSprite("rocaM" + v % 2, 11, 8, ({ R, O }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); O(5, 4, 5, 3, "#5f5f5e"); O(5, 3, 4, 2, "#7a7a78"); O(4, 2, 2, 1, "#9a9a96");
     if (v % 2) { O(4, 2, 3, 1, "#5a8a4a"); R(7, 3, 2, 1, "#4a7a3a"); } }),
   tocon: () => hazSprite("tocon", 10, 8, ({ R, O, P }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); R(2, 3, 6, 4, "#6b4a2b"); R(2, 3, 2, 4, "#8a5a32"); O(5, 2, 3, 1, "#c8935a"); P(5, 2, "#8a5a32"); R(1, 6, 1, 1, "#6b4a2b"); R(8, 6, 1, 1, "#6b4a2b"); P(7, 4, "#5a8a4a"); }),
   tronco: () => hazSprite("tronco", 18, 7, ({ R, O, P }) => { O(9, 6, 9, 1, "rgba(46,26,84,.2)"); R(2, 1, 14, 5, "#6b4a2b"); R(2, 1, 14, 1, "#8a5a32"); R(2, 5, 14, 1, "#4a3220");
@@ -1032,6 +1073,37 @@ const S = {
     const C = ["#d8344a", "#f4d35e", "#3b7fd0", "#4d8b31", "#f2a33c", "#9b5fd0"]; for (let k = 0; k < 26; k++) P(2 + (k * 7) % 17, 1 + (k * 11) % 26, C[k % 6]);
     for (const x of [7, 14]) R(x, 0, 1, 28, "#7a7068"); }),
   // Gobernación de Caldas: fachada republicana blanca con columnas, frontón y escalinata.
+  // Catedral Basílica de Manizales: neogótica de concreto, torre central altísima con el Corredor Polaco arriba, rosetón y tres portadas.
+  catedralGrande: () => hazSprite("catedralG", 64, 68, ({ R, E, P }) => {
+    const c = "#b3aea6", s = "#97928a", l = "#cdc8bf"; R(2, 66, 62, 2, "rgba(46,26,84,.25)");
+    // aguja central con cruz, galería del Corredor Polaco y fuste de la torre
+    P(32, 0, "#d9a520"); R(31, 1, 3, 1, "#d9a520"); P(32, 2, "#d9a520");
+    for (let j = 0; j < 9; j++) R(32 - (j >> 1), 3 + j, 1 + (j >> 1) * 2, 1, j & 1 ? c : l);
+    R(26, 12, 13, 3, "#6f6a62"); for (let x = 27; x < 38; x += 2) E(x, 13, 1, 1, "#ffe3a0"); R(25, 15, 15, 1, l);
+    R(28, 16, 9, 22, c); R(34, 16, 3, 22, s); E(30, 19, 2, 5, "#9fc4ea"); E(30, 27, 2, 5, "#9fc4ea"); R(28, 16, 9, 1, l);
+    // torres laterales
+    for (const x of [6, 50]) { for (let j = 0; j < 7; j++) R(x + 4 - (j >> 1), 20 + j, 1 + (j >> 1) * 2, 1, c); P(x + 4, 19, "#d9a520"); R(x, 27, 9, 14, c); R(x + 6, 27, 3, 14, s); E(x + 3, 30, 2, 5, "#9fc4ea"); }
+    // nave con contrafuertes, rosetón y portadas
+    R(4, 38, 56, 28, c); R(4, 38, 56, 2, l); R(52, 38, 8, 28, s);
+    for (const x of [4, 14, 26, 38, 50]) R(x, 40, 2, 26, s);
+    for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) { const r = Math.hypot(dx, dy); if (r > 6.4) continue;
+      E(32 + dx, 46 + dy, 1, 1, r > 5.4 ? "#6f6a62" : r < 1.5 ? "#f4d35e" : ((Math.atan2(dy, dx) * 8 / Math.PI) & 1) ? "#d8344a" : "#3b6fb0"); }
+    for (const x of [8, 18, 42, 46]) E(x, 44, 2, 8, "#9fc4ea");
+    for (const [x, w] of [[9, 6], [28, 9], [43, 6]]) { R(x, 56 - (w > 6 ? 2 : 0), w, 10 + (w > 6 ? 2 : 0), "#4a3a2c"); R(x + 1, 55 - (w > 6 ? 2 : 0), w - 2, 1, "#4a3a2c"); R(x - 1, 55 - (w > 6 ? 3 : 1), w + 2, 1, s); }
+    R(0, 66, 64, 2, "#8a857d"); }),
+  // Bolívar Cóndor de Arenas Betancourt: bronce sobre un pedestal alto, alas abiertas.
+  bolivarGrande: () => hazSprite("bolivarG", 28, 40, ({ R, P }) => { const b = "#5e4126", b2 = "#8a6438";
+    R(4, 38, 22, 2, "rgba(46,26,84,.25)"); R(9, 22, 10, 16, "#8a8580"); R(9, 22, 10, 2, "#a39e98"); R(16, 24, 3, 14, "#76716b"); R(7, 36, 14, 2, "#a39e98");
+    for (let k = 0; k < 11; k++) { R(13 - k, 9 + (k >> 1), 1, 3 + (k > 6 ? 1 : 0), b); R(14 + k, 9 + (k >> 1), 1, 3 + (k > 6 ? 1 : 0), b); }
+    R(2, 13, 2, 3, b2); R(24, 13, 2, 3, b2); R(12, 4, 4, 18, b); R(13, 1, 2, 3, b); P(13, 2, b2); R(13, 6, 1, 12, b2); R(11, 18, 2, 4, b); R(16, 18, 1, 4, b); }),
+  // Edificio del centro de Manizales visto de frente: soportales abajo, balcones de madera y alero de teja.
+  soportal: v => hazSprite("soportal" + v % 4, 30, 40, ({ R, E, P }) => {
+    const F = ["#efe3c8", "#e8c98a", "#f4f0e8", "#d9a48a"][v % 4], F2 = ["#d8c9a8", "#cfae6c", "#dcd6cc", "#c08870"][v % 4];
+    R(1, 38, 29, 2, "rgba(46,26,84,.25)"); R(0, 0, 30, 3, "#a5503b"); R(0, 3, 30, 1, "#7a3a2a");
+    R(0, 4, 30, 34, F); R(27, 4, 3, 34, F2);
+    for (const y of [7, 17]) for (const x of [3, 12, 21]) { E(x, y, 5, 6, "#ffd98a"); R(x - 1, y + 6, 7, 1, "#6b4a2b"); R(x - 1, y + 7, 7, 1, "#8a5a32"); for (let k = 0; k < 7; k += 2) P(x - 1 + k, y + 5, "#6b4a2b"); }
+    R(0, 26, 30, 1, F2); for (let k = 0; k < 3; k++) { const x = 1 + k * 10; R(x, 28, 8, 10, "#5a4a3c"); R(x + 1, 27, 6, 1, "#5a4a3c"); E(x + 2, 30, 4, 4, "#ffcf7a"); }
+    R(0, 37, 30, 1, "#8a857d"); P(26, 29, ["#d8344a", "#3b6fb0", "#4d8b31", "#f2c14e"][v % 4]); }),
   gobernacion: () => hazSprite("gobernacion", 54, 36, ({ R, E, P }) => { R(2, 34, 52, 2, "rgba(46,26,84,.25)");
     R(0, 8, 54, 24, "#ece6da"); R(0, 8, 54, 2, "#d6cfc0"); R(0, 30, 54, 2, "#c9c1b0");
     for (let k = 0; k < 7; k++) { const x = 3 + k * 7.5 | 0; R(x, 12, 3, 18, "#f8f4ec"); R(x + 2, 12, 1, 18, "#cfc7b6"); }
@@ -1160,11 +1232,19 @@ function colorSuelo(t, x, y, h) {
       if (hv === 7 && dl >= 6 && dr >= 6) t = lt(c, 1.32);
       if (dt !== m && db !== m && (dl === dt || dl === db || dr === dt || dr === db)) t = lt(c, 1.25);   // limas en las esquinas
       return hash(x, y, 99) < .12 ? dk(t, .92) : t; }
+    case "pajonal": case "pajonalLibre": {   // páramo (pajonalLibre se ve igual pero no recibe relleno) visto desde arriba: oliva y caqui con manchones oscuros en las cañadas, parches rojizos y matas de paja clara
+      const v = ruidoPx(x, y, 7, 61) * .6 + ruidoPx(x, y, 2.5, 62) * .4, roj = ruidoPx(x, y, 13, 63);
+      if (h < .04) return v < .35 ? 0x6e7240 : 0xa89e66;
+      if (roj > .86) return h < .5 ? 0x7a5a3e : 0x8a6a48;
+      return v < .28 ? 0x464b2c : v < .42 ? 0x5b6136 : v < .58 ? 0x6e7240 : v < .74 ? 0x878350 : 0xa0975e; }
+    case "turbera": { const v = ruidoPx(x, y, 3, 64); if (h > .93) return 0x8fa060; return v < .35 ? 0x3d4a2e : v < .65 ? 0x4a5532 : 0x5a5f36; }
+    case "aguaNegra": { const v = ruidoPx(x, y, 6, 65); if ((x + y * 3) % 17 === 0 && h < .5) return 0x4a6070; return v < .4 ? 0x141c22 : v < .7 ? 0x1a242b : 0x223038; }
     case "anden": return (lx % 8 === 0 || ly % 8 === 0) ? 0x9d978e : (h < .5 ? 0xb9b4ac : 0xc2bdb5);
     case "adoquin": { const f = y >> 2, off = (f & 1) * 4; if ((y & 3) === 3 || ((x + off) & 7) === 7) return 0x6f574d; return hash((x + off) >> 3, f, 5) < .5 ? 0xa0786a : 0x8f6a5d; }
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
     case "madera": { const f = y >> 2, off = (f * 7) % 24; if ((y & 3) === 3 || (x + off) % 24 === 0) return 0x6e4a2a; return hash(0, f, 9) < .5 ? 0x9a6a3e : 0xa8784a; }
     case "piedras": { const ex = x & 7, ey = y & 7; if (hash(x >> 3, y >> 3, 11) < .6 && ex > 0 && ey > 0 && ex < 7 && ey < 7) return h < .5 ? 0xb8b2a6 : 0xc4beb2; return pick([0x6f7a68, 0x7c8774, 0x66705f]); }
+    case "viaNegra": { const v = hash(x, y, 66); return v < .06 ? 0x2a2a2e : v < .5 ? 0x1c1c20 : 0x222226; }
     case "viaA": if (ly === 1) return 0xe8e8e8; if (ly === 15 && x % 12 < 6) return 0xf2c14e; return pick(PAL.via);
     case "viaB": if (ly === 14) return 0xe8e8e8; return pick(PAL.via);
     case "cebra": return ((x >> 2) & 1) ? 0xeeeeee : pick(PAL.via);
@@ -1190,9 +1270,9 @@ function colorSuelo(t, x, y, h) {
   }
 }
 // Cielo de atardecer (para los miradores): franjas con tramado, como en los juegos viejos.
-const DURO = new Set(["alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
+const DURO = new Set(["viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
 const mezclaCol = (a, b, f) => [16, 8, 0].reduce((s, k) => s | Math.round((a >> k & 255) * (1 - f) + (b >> k & 255) * f) << k, 0);
-const REDONDO = new Set(["agua", "aguaOscura", "termal", "hielo", "piedra", "nieve"]);
+const REDONDO = new Set(["aguaNegra", "turbera", "agua", "aguaOscura", "termal", "hielo", "piedra", "nieve"]);
 const CIELO = [0x4b3f7a, 0x7a4a86, 0xb4567e, 0xe0705a, 0xf59a55, 0xffc46b, 0xffdc8f];
 function colorCielo(x, y, z) {
   const f = Math.max(0, Math.min(.999, (y - z.top * TL) / (ZH * TL))) * (CIELO.length - 1), i = Math.floor(f), resto = f - i;
@@ -1201,7 +1281,7 @@ function colorCielo(x, y, z) {
 }
 
 // ---------- Luz: día, tarde o noche por estación ----------
-const LUZ = { amanecer: { m: [255, 240, 228], n: .08 }, dia: { m: [255, 255, 255], n: 0 }, tarde: { m: [255, 205, 172], n: .4 }, noche: { m: [118, 128, 190], n: 1 }, nocheCalida: { m: [168, 138, 178], n: 1 } };
+const LUZ = { amanecer: { m: [255, 240, 228], n: .08 }, dia: { m: [255, 255, 255], n: 0 }, tarde: { m: [255, 205, 172], n: .4 }, noche: { m: [118, 128, 190], n: 1 }, ocaso: { m: [226, 172, 196], n: .75 }, frio: { m: [222, 230, 244], n: 0 }, nocheCalida: { m: [168, 138, 178], n: 1 } };
 
 // ---------- Escenas: qué hay alrededor de cada candado ----------
 // Se dibujan como si el candado estuviera a la izquierda (camino en las columnas 2-3);
@@ -1443,7 +1523,7 @@ const ESCENAS = {
     } },
   // Recinto del Pensamiento (bosque de niebla): Pabellón Zeri, mariposario, mirador de colibríes junto al candado, huerto de aromas,
   // sendero de madera, bosque de orquídeas, la Senda de Oriente (jardín japonés con bonsáis) y la telesilla subiendo por el guadual.
-  orquideas: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .04], [r => S.roca(r() * 2 | 0), .025], [() => S.piedritas(), .03], [() => S.hongos(), .015], [() => S.helecho(), .03]],
+  orquideas: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .04], [r => S.rocaMusgo(r() * 2 | 0), .025], [() => S.piedritas(), .03], [() => S.hongos(), .015], [() => S.helecho(), .03]],
     poner(A) {
       // Suelos: sendero de madera desde el candado hacia los jardines y otro que sube al pabellón; bosque más oscuro abajo a la izquierda y en el guadual.
       A.suelo(4, 9, 11, 9, "madera"); A.suelo(7, 4, 7, 8, "madera");
@@ -1490,11 +1570,11 @@ const ESCENAS = {
       // Bosque de orquídeas abajo a la izquierda, con helechos y luz que se cuela.
       A.spr(S.arbolOrq(0), 66, 168); A.spr(S.arbolOrq(1), 86, 196); A.spr(S.arbolOrq(2), 64, 222); A.spr(S.arbolOrq(1), 90, 234);
       A.spr(S.arbolGrande(0), 78, 160); A.spr(S.tronco(), 84, 224); A.spr(S.tocon(), 98, 184); A.spr(S.hongos(), 70, 200); A.spr(S.hongos(), 104, 244);
-      A.spr(S.roca(1), 66, 236); A.spr(S.roca(1), 100, 206);
+      A.spr(S.rocaMusgo(1), 66, 236); A.spr(S.rocaMusgo(1), 100, 206);
       // Árboles grandes en las orillas de arriba y matas con flores bordeando los senderos.
       A.spr(S.arbolGrande(1), 162, 18); A.spr(S.arbolGrande(0), 74, 16); A.spr(S.arbolGrande(1), 104, 22);
       for (const [x, y, v] of [[66, 142, 0], [116, 142, 1], [130, 142, 3], [150, 142, 0], [170, 142, 2], [100, 94, 1], [126, 74, 2]]) A.spr(S.mataFlor(v), x, y);
-      A.spr(S.roca(0), 118, 122); A.spr(S.piedritas(), 112, 112); A.spr(S.tocon(), 182, 136);
+      A.spr(S.rocaMusgo(0), 118, 122); A.spr(S.piedritas(), 112, 112); A.spr(S.tocon(), 182, 136);
       for (const [x, y] of [[96, 172], [74, 206], [100, 214], [70, 246], [104, 192], [66, 186], [98, 252]]) A.spr(S.helecho(), x, y);
       for (const [x, y, v] of [[80, 176, 2], [104, 228, 0], [76, 232, 3], [92, 248, 1]]) A.spr(S.flores(v), x, y);
       A.act({ tipo: "mariposas", x: A.X(84), y: A.Y(210), r: 16, n: 3, o: 5, cols: ["#3b7fd0", "#9b5fd0"] });
@@ -1515,7 +1595,7 @@ const ESCENAS = {
     } },
   // Ecoparque Los Yarumos: bosque de niebla dentro de la ciudad. Cascada con su río, puente tibetano, canopy entre los árboles,
   // muro de escalar, mirador de madera, sendero de bromelias y mucho bosque con los mismos árboles y pasto del Recinto.
-  bosque: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [r => S.bromelia(r() * 2 | 0), .04], [r => S.roca(r() * 2 | 0), .03], [() => S.helecho(), .05], [() => S.hongos(), .02], [() => S.piedritas(), .02]],
+  bosque: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [r => S.bromelia(r() * 2 | 0), .04], [r => S.rocaMusgo(r() * 2 | 0), .03], [() => S.helecho(), .05], [() => S.hongos(), .02], [() => S.piedritas(), .02]],
     poner(A) {
       A.suelo(0, 0, 1, 15, "pradoOscuro"); A.suelo(4, 10, 11, 15, "pradoOscuro"); A.suelo(10, 3, 11, 9, "pradoOscuro");
       const RIO = [[168, 92], [160, 110], [164, 128], [148, 150], [128, 170], [110, 186], [96, 206], [92, 226]];
@@ -1565,7 +1645,9 @@ const ESCENAS = {
   // Estación Cámbulos del cable, junto a la terminal de buses: fila para subir, buses parqueados, parquecito y el barrio alrededor.
   cable: { base: "barrio", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(4, 6, 7, 10, "anden"); A.suelo(8, 7, 11, 12, "anden"); A.suelo(4, 11, 7, 15, "prado");
+      A.suelo(4, 6, 7, 10, "anden"); A.suelo(8, 7, 11, 12, "anden"); A.suelo(4, 11, 7, 15, "prado"); A.suelo(0, 0, 11, 1, "anden");
+      // Frente a la calle de la plaza, edificios de soportales: del centro a pie se pasa poco a poco a los techos del barrio.
+      [[0, 0], [31, 1], [62, 2], [96, 3], [128, 0], [160, 2]].forEach(([x, v]) => A.spr(S.soportal(v), x, -6));
       A.spr(S.estacionGrande(), 66, 104); A.luzEn(A.spr(S.farol(), 64, 124), 2, 2, 12, "#ffd38a");
       A.act({ tipo: "mirones", pts: A.pts([[72, 132], [76, 133], [80, 132], [84, 133], [88, 132], [92, 133]]) });
       // Terminal de transportes: techo largo y buses parqueados en sus bahías.
@@ -1585,54 +1667,155 @@ const ESCENAS = {
       A.act({ tipo: "autos", ...A.rect(124, -10, 5, 280), n: 2 });
       A.act({ tipo: "pajaros", y: A.Y(60), n: 4, v: 10, off: 10 });
     } },
-  // Centro: Plaza de Bolívar con la catedral, la Gobernación, el Bolívar Cóndor, árboles, palomas, vendedores y la estación Fundadores.
+  // Centro: Plaza de Bolívar a pie. Al norte la Gobernación, al sur la Catedral con el Corredor Polaco; en medio la media torta
+  // de escalinatas, el Bolívar Cóndor, la fuente, palomas, vendedores y el hombre dorado; alrededor edificios con soportales y la calle.
   plaza: { base: "baldosa", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(0, 13, 11, 15, "barrio"); A.suelo(0, 0, 1, 12, "barrio"); A.suelo(4, 0, 11, 1, "barrio");
-      A.spr(S.catedral(), 126, 40); A.spr(S.gobernacion(), 66, 58);
-      A.dibuja((g, M) => {   // rosetón de la plaza alrededor de la estatua
-        const cx = 116, cy = M(150); for (let dy = -22; dy <= 22; dy++) for (let dx = -30; dx <= 30; dx++) { const r = Math.hypot(dx / 1.35, dy); if (r > 22) continue;
-          g.fillStyle = r > 20.5 ? "#8a7f70" : ((Math.floor(r / 3) + (Math.floor(Math.atan2(dy, dx) * 4) & 1)) & 1) ? "#c9bca5" : "#ded3be"; g.fillRect(cx + dx, cy + dy, 1, 1); } });
-      A.spr(S.bolivar(), 107, 150);
-      for (const [x, y, v] of [[90, 128, 0], [182, 120, 1], [182, 196, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34);
-      A.spr(S.fuente(), 150, 168);
-      A.act({ tipo: "brillos", pts: A.pts([[156, 158], [162, 160], [168, 157]]) });
-      A.spr(S.banca(), 86, 176); A.spr(S.banca(), 140, 196); A.spr(S.banca(), 160, 140); A.spr(S.banca(), 96, 124);
-      A.act({ tipo: "mirones", pts: A.pts([[90, 178], [144, 198], [148, 198], [164, 142]]) });
-      for (const [x, y] of [[118, 108], [176, 160], [100, 196]]) A.luzEn(A.spr(S.farol(), x, y), 2, 2, 14, "#ffd38a");
-      A.spr(S.globos(), 132, 122); A.spr(S.carrito(1), 168, 206); A.act({ tipo: "vapor", pts: A.pts([[172, 196]]) }); A.spr(S.obleas(), 120, 206);
-      A.gato(A.spr(S.arbolGrande(1), 68, 166), "#f1ece4");
-      A.perro(126, 196, 20, "#d9a520", { dueno: true });
-      A.spr(S.estacionCable(), 68, 216);
-      A.act({ tipo: "palomas", pts: A.pts([[100, 196], [118, 200], [130, 186], [150, 182], [92, 168], [140, 172], [160, 200], [124, 174], [110, 166], [134, 160]]) });
-      A.act({ tipo: "pajaros", y: A.Y(20), n: 3, v: 7, off: 90 });
-      A.gente(64, 136, 128, 3); A.gente(64, 206, 128, 3);
+      A.suelo(0, 0, 1, 12, "anden"); A.suelo(0, 0, 11, 0, "anden"); A.suelo(10, 0, 11, 2, "anden");
+      A.suelo(0, 13, 11, 13, "anden"); A.suelo(0, 14, 11, 14, "viaA"); A.suelo(0, 15, 11, 15, "viaB");
+      // Edificios de soportales en el costado y al fondo.
+      [[-1, 50, 0], [-1, 92, 1], [-1, 134, 2], [-1, 176, 3], [162, 44, 1]].forEach(([x, y, v]) => A.spr(S.soportal(v), x, y - 40));
+      A.spr(S.gobernacion(), 66, 44); const cat = A.spr(S.catedralGrande(), 126, 36);
+      A.act({ tipo: "polaco", x: cat.x + 27, y: cat.y + 13, w: 9, n: 3 });
+      // Media torta: escalinatas en semicírculo que bajan hacia un pequeño escenario.
+      A.dibuja((g, M) => { const cx = 132, cy = M(160);
+        for (let dy = -22; dy <= 0; dy++) for (let dx = -32; dx <= 32; dx++) { const r = Math.hypot(dx / 1.45, dy); if (r > 22) continue;
+          const paso = Math.floor(r / 3); g.fillStyle = r < 8 ? "#cfc4ae" : r > 21 ? "#8a7f70" : (r % 3) < 1 ? "#9d927f" : paso & 1 ? "#d8cfc0" : "#e4dccd"; g.fillRect(cx + dx, cy + dy, 1, 1); }
+        g.fillStyle = "#8a7f70"; g.fillRect(cx - 32, cy + 1, 65, 1); });
+      A.act({ tipo: "mirones", pts: A.pts([[108, 150], [116, 145], [150, 146], [158, 152], [124, 143], [142, 142]]) });
+      A.spr(S.bolivarGrande(), 70, 128);
+      A.spr(S.fuente(), 166, 150); A.act({ tipo: "brillos", pts: A.pts([[172, 140], [178, 142], [184, 139]]) });
+      A.act({ tipo: "dorado", x: A.X(128), y: A.Y(166) });
+      A.act({ tipo: "mirones", pts: A.pts([[118, 174], [138, 174], [142, 170]]) });
+      // Paseo de faroles y bancas en hilera: uno bajo la Gobernación y la Catedral, otro en el borde de abajo.
+      for (let k = 0; k < 6; k++) { const x = 70 + k * 24; A.luzEn(A.spr(S.farol(), x - 2, 108), 2, 2, 14, "#ffd38a"); if (k < 5) A.spr(S.banca(), x + 6, 118); }
+      for (let k = 0; k < 4; k++) { const x = 110 + k * 24; A.luzEn(A.spr(S.farol(), x - 2, 188), 2, 2, 14, "#ffd38a"); if (k < 3) A.spr(S.banca(), x + 6, 198); }
+      A.act({ tipo: "mirones", pts: A.pts([[82, 120], [130, 120], [134, 120], [178, 120], [122, 200], [170, 200]]) });
+      A.spr(S.globos(), 104, 164); A.spr(S.carrito(1), 150, 170); A.spr(S.obleas(), 172, 168); A.act({ tipo: "vapor", pts: A.pts([[154, 164]]) });
+      A.perro(96, 182, 26, "#d9a520", { dueno: true });
+      A.gato(A.spr(S.estacionCable(), 66, 186), "#f1ece4");
+      A.act({ tipo: "palomas", pts: A.pts([[96, 136], [108, 170], [122, 182], [146, 184], [160, 176], [112, 132], [150, 134], [134, 180], [88, 172], [166, 186], [128, 132]]) });
+      A.act({ tipo: "pajaros", y: A.Y(30), n: 3, v: 7, off: 90 });
+      A.gente(64, 98, 128, 3); A.gente(64, 208, 128, 3);
+      A.act({ tipo: "autosH", x: A.X(0), y0: A.Y(227), y1: A.Y(243), w: 192, n: 4 });
     } },
-  // Café La Terraza, piso 23: terraza de madera con la barra de café, mesitas con tazas humeando, matas, bombillos
-  // y al frente el atardecer con la catedral y el nevado.
-  atardecer: { base: "madera", camino: "baldosa", luz: "tarde", relleno: [],
+  // Café La Terraza, en lo alto de un edificio del centro: terraza de madera con baranda de vidrio sobre la ciudad que ya prende sus luces,
+  // barra de café con su letrero, pizarra, mesas con sombrilla, bultos de café, bombillos; al frente el atardecer con las nubes de Chipre
+  // y la silueta de la catedral en el horizonte.
+  atardecer: { base: "ciudadAbajo", camino: "baldosa", luz: "ocaso", relleno: [],
     poner(A) {
-      A.suelo(0, 0, 1, 15, "barrio"); cieloConBaranda(A, { ciudad: true });
-      A.spr(S.catedral(), 132, 150);
-      A.spr(S.barra(), 66, 54); A.spr(S.cafetera(), 70, 50); A.spr(S.cafetera(), 88, 50);
-      A.act({ tipo: "vapor", pts: A.pts([[74, 48], [92, 48]]) });
-      A.act({ tipo: "barra2", ...A.rect(66, 34, 36, 20), gente: [{ x: 18, pelo: "#2a1d16", piel: "#c99a6e", mujer: true }] });
-      [[66, 96, 0], [84, 132, 1], [66, 176, 2], [86, 214, 0]].forEach(([x, y, v]) => A.spr(S.mesa(v), x, y));
-      A.act({ tipo: "vapor", pts: A.pts([[74, 98], [92, 134], [74, 178], [94, 216]]) });
-      A.act({ tipo: "mirones", pts: A.pts([[70, 116], [80, 116], [88, 152], [98, 152], [70, 196], [90, 234], [100, 234]]) });
-      A.parejas(100, 90, 150, 2);
-      for (const [x, y] of [[98, 58], [96, 238], [98, 160], [66, 74], [66, 150], [66, 250], [98, 110], [98, 200]]) A.spr(S.maceta(), x, y);
-      const l = A.linea(104, 50, 104, 250, "#2a2420", 0); A.act({ tipo: "focos", l, n: 22, cols: ["#ffe9a8", "#ffd27a", "#ffb3c8"] });
-      const l2 = A.linea(64, 80, 104, 80, "#2a2420", 4); A.act({ tipo: "focos", l: l2, n: 7, cols: ["#ffe9a8", "#ffd27a"] });
+      A.suelo(1, 2, 6, 15, "madera");
+      cieloConBaranda(A, { ciudad: true });
+      A.dibuja((g, M, H) => { const sh = H - 256;
+        g.fillStyle = "rgba(170,205,235,.35)"; g.fillRect(15, 31, 2, H - 30);
+        g.fillStyle = "#c9d6e0"; g.fillRect(14, 30, 1, H - 28); g.fillRect(14, 30, 18, 1); g.fillRect(64, 30, 46, 1);
+        g.fillStyle = "rgba(170,205,235,.35)"; g.fillRect(14, H - 4, 18, 3); g.fillRect(64, H - 4, 46, 3); g.fillStyle = "#c9d6e0"; g.fillRect(14, H - 5, 18, 1); g.fillRect(64, H - 5, 46, 1);
+        // Silueta de la catedral en el horizonte, con el rosetón encendido.
+        const bx = 152, by = 251 + sh; g.fillStyle = "#2e2040";
+        g.fillRect(bx - 7, by - 14, 15, 16); g.fillRect(bx - 2, by - 27, 5, 13); g.fillRect(bx - 1, by - 32, 3, 5); g.fillRect(bx, by - 37, 1, 5); g.fillRect(bx - 7, by - 20, 2, 6); g.fillRect(bx + 6, by - 20, 2, 6);
+        g.fillStyle = "#ffcf7a"; g.fillRect(bx - 1, by - 11, 3, 3); g.fillRect(bx - 1, by - 29, 1, 1); g.fillRect(bx + 1, by - 29, 1, 1); });
+      // Nubes como en Chipre: lejanas lila, medias rosadas, cercanas durazno; y las primeras estrellas.
+      const cieloClip = A.rect(112, 48, 80, 208);
+      A.act({ tipo: "nubes", ...A.rect(112, 54, 80, 30), n: 7, v: 1.1, off: 10, tam: .55, col: "#c98fb4", al: .45, clip: cieloClip });
+      A.act({ tipo: "nubes", ...A.rect(112, 84, 80, 46), n: 6, v: 2.2, off: 35, tam: .8, col: "#f2b3c4", al: .55, clip: cieloClip });
+      A.act({ tipo: "nubes", ...A.rect(112, 134, 80, 40), n: 4, v: 3.6, off: 80, tam: 1.15, col: "#ffc4a8", al: .7, clip: cieloClip });
+      A.act({ tipo: "titilan", ...A.rect(114, 52, 76, 70), n: 9, clip: cieloClip });
+      // Barra con la barista y la máquina humeando; pizarra con el menú.
+      const bar = A.spr(S.barraCafe(), 66, 46);
+      A.act({ tipo: "barista", x: bar.x, y: bar.y + 13 + 8, w: 40, y0: bar.y - 10, y1: bar.y + 40 });
+      A.act({ tipo: "vapor", pts: [[bar.x + 8, bar.y + 12]] });
+      A.spr(S.pizarraCafe(), 98, 74);
+      // Mesas con sombrilla y gente tomando café.
+      const sillas = [];
+      [[66, 92, 0, [1, 1]], [66, 132, 1, [0, 1]], [66, 172, 2, [1, 1]], [66, 212, 0, [1, 0]]].forEach(([x, y, v, ocup]) => { const o = A.spr(S.mesaCafe(v), x, y);
+        A.luzEn(o, 13, 13, 9, "#ffcf8a");
+        if (ocup[0]) sillas.push([o.x + 3, o.y + 12, 1]); if (ocup[1]) sillas.push([o.x + 23, o.y + 12, -1]); });
+      A.act({ tipo: "sentados", lista: sillas, y0: sillas[0][1] - 20, y1: sillas[sillas.length - 1][1] + 20 });
+      // Al lado de la baranda de vidrio: matas y bultos de café.
+      for (const y of [44, 96, 150, 204, 246]) A.spr(S.maceta(), 19, y);
+      A.spr(S.sacosCafe(), 17, 120); A.spr(S.sacosCafe(), 17, 176);
+      // Bombillos en zigzag sobre la terraza y en los postes de la baranda.
+      // Techo de luces: hileras de bombillos colgantes que se mecen y, entre ellas, dos guirnaldas suaves.
+      [76, 126, 176, 226].forEach(y => { const l = A.linea(16, y, 108, y, "#2a2420", 3); A.act({ tipo: "colgantes", l, n: 7 }); });
+      [101, 201].forEach((y, i) => { const l = A.linea(16, y + (i ? 0 : 6), 108, y + (i ? 6 : 0), "#2a2420", 5); A.act({ tipo: "focos", l, n: 14, cols: ["#ffe9a8", "#ffd27a", "#ffb3c8"] }); });
+      A.act({ tipo: "bombillos", ...A.rect(108, 0, 3, 256), desde: 96, paso: 16 });
+      A.parejas(95, 100, 140, 2);
+      A.spr(S.ascensorCafe(), 66, 228);
     } },
-  paramo: { base: "pastoSeco", camino: "tierra", luz: "dia", relleno: [[() => S.frailejon(), .24], [() => S.paja(), .22], [() => S.roca(0), .04]],
+  // Vía a Murillo: carretera pavimentada negra con línea amarilla entre el pajonal, cientos de frailejones, una carretera
+  // que se ve serpenteando a lo lejos, cascada con su arroyo, neblina que pasa baja, águilas, un cóndor, un puma, venados y conejos.
+  paramo: { base: "pajonal", camino: "viaNegra", luz: "frio", relleno: [[r => S.frailejon(r() * 3 | 0), .34], [() => S.paja(), .14], [() => S.roca(0), .025]],
     poner(A) {
-      A.suelo(6, 9, 10, 12, "agua"); A.suelo(6, 9, 6, 10, "pastoSeco"); A.suelo(10, 12, 10, 12, "pastoSeco"); A.suelo(5, 6, 7, 7, "agua");
-      A.spr(S.montana(false), 128, 56); A.spr(S.montana(false), 96, 64);
-      A.act({ tipo: "brillos", pts: A.puntosDe("agua", 14) });
-      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 4, v: 4, off: 50, col: "#ffffff", al: .5 });
-      A.act({ tipo: "pajaros", y: A.Y(40), n: 2, v: 6, off: 80 });
-      A.act({ tipo: "patos", x: A.X(136), y: A.Y(176), rx: 22, ry: 12, n: 3 });
+      const ARROYO = [[166, 170], [156, 184], [160, 198], [146, 212], [150, 228], [136, 242], [140, 258]];
+      A.dibuja((g, M) => {
+        // Carretera que sube en curvas por la ladera, a lo lejos.
+        const ruta = [[188, 54], [150, 60], [118, 66], [104, 74], [118, 82], [160, 88], [174, 96], [160, 104], [112, 110], [94, 118]];
+        const traza = (ancho, col) => { g.fillStyle = col; for (let i = 1; i < ruta.length; i++) { const [x0, y0] = ruta[i - 1], [x1, y1] = ruta[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0));
+          for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; g.fillRect(Math.round(x - ancho / 2), M(y) - (ancho >> 1), ancho, ancho); } } };
+        traza(6, "#4f5132"); traza(4, "#1e1e22");
+        g.fillStyle = "#e0b040"; for (let i = 1; i < ruta.length; i++) { const [x0, y0] = ruta[i - 1], [x1, y1] = ruta[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k < n; k += 4) g.fillRect(Math.round(x0 + (x1 - x0) * k / n), M(y0 + (y1 - y0) * k / n), 1, 1); }
+        // Peña oscura y la cascada que baja en dos saltos.
+        for (let y = 146; y < 176; y++) { const Y = M(y), Y2 = M(y + 1), w = 30 - Math.abs(y - 160) * .7 + (hash(0, y >> 2, 81) * 4 | 0);
+          for (let x = Math.round(192 - w); x < 192; x++) { const v = ruidoPx(x, y, 3, 84);
+            g.fillStyle = y < 149 + (hash(x, 0, 82) * 3 | 0) ? (x & 1 ? "#6e7240" : "#878350") : x < 192 - w + 2 ? "#3a3832" : v < .3 ? "#45423b" : v < .55 ? "#5a564d" : v < .8 ? "#6c675c" : "#5b6136"; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        for (let y = 148; y < 172; y++) { const Y = M(y), Y2 = M(y + 1), x0 = y < 160 ? 172 : 168; for (let x = x0; x < x0 + 6; x++) { const k = (x * 7 + y) % 5; g.fillStyle = x === x0 || x === x0 + 5 ? "#e8f0f4" : k === 0 ? "#ffffff" : k < 3 ? "#b8cfdc" : "#dce8ee"; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        // Arroyo de agua clara y fría que baja entre la turbera.
+        const pts = ARROYO.map(([x, y]) => [x, M(y)]);
+        const pinta = (rad, col) => { g.fillStyle = col; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n;
+          for (let dy = -rad; dy <= rad; dy++) { const m = Math.round(Math.sqrt(rad * rad - dy * dy)); g.fillRect(Math.round(x) - m, Math.round(y) + dy, 2 * m + 1, 1); } } } };
+        pinta(5, "#6a675e"); pinta(3, "#3f6a80"); pinta(2, "#55849a"); pinta(0, "#8fb6c8");
+        const px = 168, py = M(174); for (let dy = -3; dy <= 3; dy++) { const m = Math.round(8 * Math.sqrt(1 - (dy / 3.5) ** 2)); g.fillStyle = "#6a675e"; g.fillRect(px - m - 1, py + dy, 2 * m + 3, 1); g.fillStyle = "#4a7a90"; g.fillRect(px - m, py + dy, 2 * m + 1, 1); }
+        // Afloramientos de roca para el puma.
+        for (const [cx, cy, rx, ry] of [[96, 156, 12, 5], [20, 214, 9, 4]]) { const Y = M(cy); for (let dy = -ry; dy <= ry; dy++) { const m = Math.round(rx * Math.sqrt(1 - (dy / (ry + .5)) ** 2)); g.fillStyle = dy < -ry + 2 ? "#8a857a" : dy > ry - 2 ? "#4a473f" : "#6e6a60"; g.fillRect(cx - m, Y + dy, 2 * m + 1, 1); } }
+      });
+      for (let y = 56; y < 250; y += 26) { A.spr(S.delineador(), 28, y); A.spr(S.delineador(), 65, y + 13); }
+      A.spr(S.senalCurva(false), 66, 34); A.spr(S.senalCurva(true), 20, 120);
+      A.act({ tipo: "rutaAuto", pts: A.pts([[94, 118], [112, 110], [160, 104], [174, 96], [160, 88], [118, 82], [104, 74], [118, 66], [150, 60], [188, 54]]), vel: 6, n: 2 });
+      A.act({ tipo: "rio", ...A.rect(169, 150, 6, 22), vel: 40, n: 10 });
+      A.act({ tipo: "corriente", pts: A.pts(ARROYO), vel: 12, n: 12 });
+      A.act({ tipo: "brillos", pts: A.pts([[166, 174], [158, 186], [148, 214], [138, 240]]) });
+      A.act({ tipo: "puma", x: A.X(88), y: A.Y(154), r: 14, o: 3 });
+      A.act({ tipo: "venado", lista: [[A.X(118), A.Y(206), 1], [A.X(104), A.Y(236), -1]].map(([x, y, d]) => [x, y, A.X(1) > A.X(0) ? d : -d]) });
+      A.act({ tipo: "conejo", lista: [[A.X(14), A.Y(150)], [A.X(84), A.Y(196)]] });
+      A.act({ tipo: "aguilas", x: A.X(130), y: A.Y(120), r: 34, n: 2 });
+      A.act({ tipo: "condor", ...A.rect(0, 36, 192, 10), o: 40 });
+      A.act({ tipo: "neblina", ...A.rect(0, 40, 192, 210), n: 4, al: .32 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 3, off: 50, col: "#ffffff", al: .3 });
+    } },
+  // Laguna Negra: el espejo de agua oscura donde nace el río Chinchiná, a unos 3.600 m. Orilla de turbera, muelle de madera,
+  // letrero, frailejones alrededor, patos andinos, gente tomando fotos, el arroyo que sale de la laguna y mucha neblina.
+  lagunaNegra: { base: "pajonal", camino: "tierra", luz: "frio", relleno: [[r => S.frailejon(r() * 3 | 0), .3], [() => S.paja(), .14], [() => S.roca(0), .02]],
+    poner(A) {
+      // Contorno irregular de la laguna: radio que cambia con el ángulo.
+      const LX = 140, LY = 136, borde = (an, k) => k * (1 + .12 * Math.sin(an * 3 + 1) + .07 * Math.sin(an * 5 + 2));
+      const dentro = (x, y, k) => { const dx = (x - LX) / 48, dy = (y - LY) / 62, d = Math.hypot(dx, dy); return d < borde(Math.atan2(dy, dx), k); };
+      // Las baldosas que toca el agua no llevan frailejones encima.
+      for (let r = 3; r < 14; r++) for (let c = 5; c < 12; c++) { let toca = false; for (let y = r * 16; y < r * 16 + 16 && !toca; y += 3) for (let x = c * 16; x < c * 16 + 16; x += 3) if (dentro(x, y, 1.15)) { toca = true; break; } if (toca) A.suelo(c, r, c, r, "pajonalLibre"); }
+      const SALE = [[140, 200], [132, 214], [140, 228], [128, 244], [134, 260]];
+      A.dibuja((g, M) => { const pts = SALE.map(([x, y]) => [x, M(y)]);
+        const pinta = (rad, col) => { g.fillStyle = col; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n;
+          for (let dy = -rad; dy <= rad; dy++) { const m = Math.round(Math.sqrt(rad * rad - dy * dy)); g.fillRect(Math.round(x) - m, Math.round(y) + dy, 2 * m + 1, 1); } } } };
+        pinta(4, "#4a5532"); pinta(2, "#2c4250"); pinta(0, "#55849a");
+        for (let y = 64; y < 210; y++) { const Y = M(y), Y2 = M(y + 1); for (let x = 84; x < 192; x++) {
+          if (dentro(x, y, 1)) { const v = ruidoPx(x, y, 6, 65); g.fillStyle = (x * 3 + y * 7) % 41 === 0 ? "#3e5664" : y % 6 === 0 && hash(x >> 3, y, 67) < .3 ? "#26343c" : v < .4 ? "#141c22" : v < .7 ? "#1a242b" : "#1f2b33"; }
+          else if (dentro(x, y, 1.12)) g.fillStyle = hash(x, y, 68) < .3 ? "#3d4a2e" : hash(x, y, 69) < .5 ? "#4a5532" : "#5a5f36";
+          else continue; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        // Muelle de madera que entra al agua, con sus pilotes.
+        for (let y = 130; y < 140; y++) { const Y = M(y); for (let x = 64; x < 108; x++) { g.fillStyle = y === 139 ? "#4a3220" : (x - 64) % 6 === 5 ? "#5e3c20" : (y & 1) ? "#9a6a3e" : "#a8784a"; g.fillRect(x, Y, 1, Math.max(1, M(y + 1) - Y)); } }
+        g.fillStyle = "#3a2616"; for (const x of [90, 104]) g.fillRect(x, M(140), 2, 2);
+      });
+      const agua = []; for (let k = 0; k < 14; k++) { const x = 100 + hash(k, 0, 70) * 80, y = 84 + hash(k, 1, 70) * 110; if (dentro(x, y, .9)) agua.push([x | 0, y | 0]); }
+      A.spr(S.letreroLaguna(), 66, 104);
+      A.act({ tipo: "patos", x: A.X(150), y: A.Y(140), rx: 18, ry: 10, n: 3 });
+      A.act({ tipo: "brillos", pts: A.pts(agua), col: "#9fb8c8" });
+      A.act({ tipo: "corriente", pts: A.pts(SALE), vel: 10, n: 8 });
+      A.act({ tipo: "fotos", pts: A.pts([[86, 132, 1], [112, 206, 1]]) });
+      A.parejas(72, 160, 80, 1);
+      A.act({ tipo: "venado", lista: [[A.X(176), A.Y(226), -1]].map(([x, y, d]) => [x, y, A.X(1) > A.X(0) ? d : -d]) });
+      A.act({ tipo: "conejo", lista: [[A.X(18), A.Y(170)], [A.X(160), A.Y(232)]] });
+      A.act({ tipo: "aguilas", x: A.X(120), y: A.Y(70), r: 30, n: 1 });
+      A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 5, al: .4 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 2, off: 20, col: "#ffffff", al: .3 });
     } },
   pueblo: { base: "pasto", camino: "tierra", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .08], [r => S.arbol(r() * 3 | 0), .05]],
     poner(A) {
@@ -1855,7 +2038,10 @@ function pintaPlano(p) {
       if (bordillo === 0 || bordillo === 3) col = dk(col, .72); else if (bordillo === 1) col = mezclaCol(col, 0xd8d2c8, .7); else if (bordillo === 2) col = dk(col, .8);
       const cam = (rr, c2) => p.camino[rr][c2] && !p.aereo[rr][c2];
       if (esCam && t !== "tierra" && ((lx === 0 && cc > 0 && !cam(r, cc - 1)) || (lx === 15 && cc < COLS - 1 && !cam(r, cc + 1)) ||
-                    (ly === 0 && r > 0 && !cam(r - 1, cc)) || (ly === 15 && r < p.filas - 1 && !cam(r + 1, cc)))) col = dk(col, .7);
+                    (ly === 0 && r > 0 && !cam(r - 1, cc)) || (ly === 15 && r < p.filas - 1 && !cam(r + 1, cc)))) col = t === "viaNegra" ? 0x55524a : dk(col, .7);
+      // La carretera del páramo lleva una línea blanca de borde a dos pixeles de la orilla.
+      if (esCam && t === "viaNegra" && ((lx === 2 && cc > 0 && !cam(r, cc - 1)) || (lx === 13 && cc < COLS - 1 && !cam(r, cc + 1)) ||
+                    (ly === 2 && r > 0 && !cam(r - 1, cc)) || (ly === 13 && r < p.filas - 1 && !cam(r + 1, cc)))) col = 0xd6d4cc;
       if (t === "ciudadAbajo") { const L = luzCiudad(x, y); if (L) { col = L; luzSuelo.push(x, y, L); } }
       const o = (y * ANCHO + x) * 4; D[o] = col >> 16 & 255; D[o + 1] = col >> 8 & 255; D[o + 2] = col & 255; D[o + 3] = 255;
     }
@@ -1867,7 +2053,7 @@ function pintaPlano(p) {
     const a = p.pl.pts[i - 1], b = p.pl.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), horiz = a[1] === b[1];
     for (let s = 0; s < L; s++) {
       const x = Math.round(a[0] + (b[0] - a[0]) * s / L), y = Math.round(a[1] + (b[1] - a[1]) * s / L);
-      if (y < 0 || y >= p.alto || p.zonas[p.zonaDeFila(y >> 4)].esc.camino !== "via" || (p.pl.ac[i - 1] + s) % 10 >= 5) continue;
+      if (y < 0 || y >= p.alto || !["via", "viaNegra"].includes(p.zonas[p.zonaDeFila(y >> 4)].esc.camino) || (p.pl.ac[i - 1] + s) % 10 >= 5) continue;
       if (horiz) g.fillRect(x, y - 1, 1, 2); else g.fillRect(x - 1, y, 2, 1);
     }
   }
@@ -1923,6 +2109,7 @@ function tinta(col, y) {
 }
 // Una persona vista de frente (cx = centro, y = pies). Mujer: pelo largo sobre los hombros y vestido con falda.
 // paso: 0/1 alterna las piernas al caminar; b sube la cabeza un píxel (respira o mira).
+function P2(F, x, y, c) { F.px(x, y, 1, 1, c); }
 function persona(F, cx, y, o) { const { pelo, piel, ropa, mujer, paso = 0, b = 0 } = o;
   F.px(cx - 1, y - 10 + b, 3, 2, pelo); F.px(cx - 1, y - 8 + b, 3, 2, piel);
   if (mujer) {
@@ -2122,6 +2309,82 @@ Object.assign(ACT, {
     for (let i = 0; i < a.n; i++) { const u = ((t * a.vel + i / a.n) % 1), x = l.x0 + (l.x1 - l.x0) * u, y = l.y0 + (l.y1 - l.y0) * u + l.comba * 4 * u * (1 - u);
       F.pxA(x + 3, y + 18, 5, 2, "#2e1a54", .14); F.px(x - 1, y, 3, 1, "#5d6272"); F.px(x, y + 1, 1, 3, "#2a2a2a");
       F.px(x - 1, y + 4, 3, 2, "#2a1d16"); F.px(x - 1, y + 6, 3, 3, ROPA[i % 5]); F.px(x - 2, y + 6, 1, 2, "#f2c14e"); F.px(x - 1, y + 9, 1, 2, "#2b2b33"); F.px(x + 1, y + 9, 1, 2, "#2b2b33"); } },
+  // Carros en una calle horizontal: un carril va a la derecha y el otro a la izquierda.
+  autosH(a, t, F) { const C = ["#c8463c", "#3b6fb0", "#f2c14e", "#f1ece4", "#4d8b31", "#2a2a33"];
+    for (let i = 0; i < a.n; i++) { const der = i % 2 === 0, v = 12 + (i % 3) * 4, L = a.w + 24, x = a.x - 12 + (((der ? 1 : -1) * t * v + i * L / a.n) % L + L) % L, y = der ? a.y1 : a.y0;
+      F.pxA(x + 1, y + 5, 9, 1, "#2e1a54", .25); F.px(x, y, 9, 5, C[i % 6]); F.px(x + (der ? 5 : 1), y + 1, 3, 3, "#9ec4e0"); F.px(x + (der ? 1 : 6), y + 1, 2, 3, "#9ec4e0");
+      if (der) F.luz(x + 9, y + 1, 1, 3, "#fff6c8", .9); else F.luz(x - 1, y + 1, 1, 3, "#fff6c8", .9); } },
+  // Estatua viviente dorada: quieta, y cada tanto cambia de pose como un robot; sombrero en el piso donde caen monedas.
+  dorado(a, t, F) { const pose = Math.floor(t / 2.6) % 4, x = a.x, y = a.y, G = "#d9a520", G2 = "#b07f18", G3 = "#f4d35e";
+    F.px(x - 3, y + 9, 8, 2, "#6f6a62"); F.px(x - 3, y + 9, 8, 1, "#8a857d");
+    F.px(x - 1, y - 2, 3, 1, G2); F.px(x - 2, y - 1, 5, 1, G2); F.px(x - 1, y, 3, 2, G); F.px(x - 1, y + 2, 3, 4, G); F.px(x + 1, y + 2, 1, 4, G2); F.px(x - 1, y + 6, 1, 3, G2); F.px(x + 1, y + 6, 1, 3, G2);
+    const br = [[[-2, 2], [3, 2]], [[-2, 0], [3, 2]], [[-2, 2], [3, -1]], [[-3, 2], [4, 2]]][pose];
+    for (const [dx, dy] of br) F.px(x + dx, y + dy, 1, 3, G3);
+    const hx = x + 6, hy = y + 9; F.px(hx - 1, hy, 5, 1, "#2a2420"); F.px(hx, hy - 1, 3, 1, "#2a2420");
+    if (Math.floor(t * 1.3) % 5 === 0) F.luz(hx + 1, hy - 1, 1, 1, "#fff3b0", 1); },
+  // Gente diminuta asomada en el Corredor Polaco, arriba de la torre de la catedral.
+  polaco(a, t, F) { for (let i = 0; i < a.n; i++) { const x = a.x + ((t * (1.2 + i * .4) + i * 4) % (a.w * 2)), xx = x > a.w ? a.x + 2 * a.w - (x - a.x) : x; F.px(Math.round(xx), a.y, 1, 1, ["#c8463c", "#3b6fb0", "#f1ece4"][i % 3]); } },
+  // Barista detrás del mostrador: va de la máquina a la vitrina y a veces deja una taza humeando; el mostrador va delante de ella.
+  barista(a, t, F) { const top = a.y, ciclo = (t * .12) % 1, x = a.x + 22 + Math.round((1 - Math.cos(ciclo * Math.PI * 2)) * 7.5);
+    persona(F, x, top + 1, { pelo: "#2a1d16", piel: "#c99a6e", ropa: "#f1ece4", mujer: true });
+    F.px(x - 1, top - 4, 3, 4, "#2f6f6a"); F.px(x - 2, top - 5, 5, 1, "#2f6f6a");
+    F.px(a.x + 3, top - 7, 11, 7, "#c0c4c8"); F.px(a.x + 3, top - 8, 11, 1, "#8c2f39"); F.px(a.x + 3, top - 7, 11, 1, "#e0e4e8"); F.luz(a.x + 5, top - 5, 1, 1, "#7fe08a", 1);
+    F.px(a.x + 5, top - 3, 5, 1, "#2a2a2e"); F.px(a.x + 7, top - 2, 1, 1, "#3a3a3a"); F.px(a.x + 6, top - 1, 3, 1, "#ffffff"); F.px(a.x + 11, top - 6, 2, 1, "#2a2a2e");
+    F.px(a.x + 16, top - 5, 3, 5, "#2a2a2e"); F.px(a.x + 16, top - 7, 3, 2, "#6b4a2b");
+    F.pxA(a.x + 26, top - 5, 8, 4, "#cfe7f2", .75); F.px(a.x + 27, top - 3, 6, 2, "#f2a7c3"); F.px(a.x + 27, top - 1, 6, 1, "#e8d2a8"); F.px(a.x + 30, top - 4, 1, 1, "#c8463c");
+    if (ciclo > .55 && ciclo < .95) { F.px(a.x + 21, top - 2, 2, 2, "#ffffff"); F.px(a.x + 22, top - 2, 1, 1, "#5a3a22"); }
+    F.px(a.x, top, a.w, 2, "#a8784a"); F.px(a.x, top + 2, a.w, 7, "#6b4a2b"); for (let k = 4; k < a.w; k += 6) F.px(a.x + k, top + 2, 1, 7, "#5a3a22"); F.luz(a.x, top + 8, a.w, 1, "#ffb35a", .9); },
+  // Gente sentada en las sillas de las mesas: cuerpo sobre el asiento, piernas hacia la mesa y de vez en cuando un sorbo de café.
+  sentados(a, t, F) { const ROPA = ["#3b6fb0", "#c8463c", "#d9a520", "#4d8b31", "#8a5a9e", "#ef7fa6", "#2f6f6a", "#e07a2a"], PIEL = ["#c99a6e", "#f0c49a", "#9a6a44", "#e0b48a"], PELO = ["#2a1d16", "#4a2a1a", "#7a5a3a", "#1e1510", "#d9b46a"];
+    a.lista.forEach(([x, y, d], i) => { const pelo = PELO[(i * 3) % 5], piel = PIEL[i % 4], ropa = ROPA[(i * 5 + 1) % 8], sorbo = (t * .35 + i * .41) % 1 < .18, mujer = i % 2 === 0;
+      F.px(x - 1, y - 9, 3, 2, pelo); if (mujer) { F.px(x - 1 - (d > 0 ? 1 : -3), y - 8, 1, 4, pelo); }
+      F.px(x - 1, y - 7, 3, 2, piel); F.px(x - 1, y - 5, 3, 5, ropa);
+      F.px(d > 0 ? x + 2 : x - 3, y - 1, 2, 1, "#2b2b33"); F.px(d > 0 ? x + 3 : x - 3, y, 1, 3, "#2b2b33");
+      if (sorbo) { F.px(x + d * 2, y - 7, 1, 2, piel); F.px(x + d * 2, y - 8, 1, 1, "#ffffff"); } else F.px(x + d * 2, y - 4, 1, 2, piel); }); },
+  // Bombillos colgantes: cuelgan de un cordón a distintas alturas, se mecen y dan un halo cálido.
+  colgantes(a, t, F) { const l = a.l; for (let i = 1; i < a.n; i++) { const u = i / a.n, x0 = l.x0 + (l.x1 - l.x0) * u, y0 = l.y0 + (l.y1 - l.y0) * u + l.comba * 4 * u * (1 - u), largo = 4 + (i * 7) % 6,
+      sw = Math.sin(t * .9 + i * 1.3) * .8, x = Math.round(x0 + sw), y = Math.round(y0 + largo), b = .75 + .25 * Math.sin(t * 1.7 + i * 2.1);
+      for (let k = 1; k < largo; k++) F.px(Math.round(x0 + sw * k / largo), Math.round(y0 + k), 1, 1, "#2a2420");
+      F.luz(x - 3, y - 2, 7, 7, "#ffb35a", .16 * b); F.luz(x - 2, y - 1, 5, 5, "#ffcf7a", .22 * b); F.luz(x - 1, y, 2, 2, "#fff0c0", .9 * b); F.px(x - 1, y - 1, 2, 1, "#3a2a1e"); } },
+  // Bandas de neblina que pasan despacio; con bordes ondulados y huecos para que no tapen todo.
+  neblina(a, t, F) { for (let i = 0; i < a.n; i++) { const y = a.y + (i + .5) * a.h / a.n + Math.sin(t * .2 + i) * 4, L = a.w + 160, x0 = a.x - 80 + ((t * (2 + i % 3) + i * 57) % L);
+      for (let k = 0; k < 4; k++) { if (hash(i, k, 181) < .3) continue; const cx = x0 + k * 30 - 60, rx = 12 + ((i * 13 + k * 7) % 10), ry = 3 + ((i + k) % 3), al = a.al * (.7 + .3 * Math.sin(t * .3 + k));
+        for (let dy = -ry; dy <= ry; dy++) { const m = Math.round(rx * Math.sqrt(1 - (dy / (ry + 1)) ** 2)); F.pxA(cx - m, y + dy, 2 * m, 1, "#eef2f4", al * (1 - Math.abs(dy) / (ry + 1)) * .8); F.pxA(cx - m * .6, y + dy, m * 1.2, 1, "#ffffff", al * .35); } } } },
+  // Águilas de páramo dando vueltas en el aire, con su sombra en el suelo.
+  aguilas(a, t, F) { for (let i = 0; i < a.n; i++) { const an = t * (.25 + i * .07) + i * 2.4, x = a.x + Math.cos(an) * a.r * (1 - i * .2), y = a.y + Math.sin(an) * a.r * .55 * (1 - i * .2), al = Math.floor(t * 2.2 + i) % 5 === 0 ? 1 : 0;
+      F.pxA(x + 6, y + 26, 7, 2, "#2e2a20", .18);
+      F.px(x - 4, y - al, 3, 1, "#3a2e26"); F.px(x + 2, y - al, 3, 1, "#3a2e26"); F.px(x - 2, y, 5, 1, "#3a2e26"); F.px(x - 1, y + 1, 3, 1, "#e8e2d4"); F.px(x, y - 1, 1, 1, "#e8e2d4"); F.px(x - 6, y + 1 - al * 2, 2, 1, "#3a2e26"); F.px(x + 5, y + 1 - al * 2, 2, 1, "#3a2e26"); } },
+  // Cóndor andino: planea despacio cruzando la escena, alas largas con las puntas abiertas y collar blanco.
+  condor(a, t, F) { const L = a.w + 60, x = a.x - 30 + ((t * 5 + a.o) % L), y = a.y + Math.sin(t * .3) * 6;
+    F.pxA(x - 4, y + 30, 18, 2, "#2e2a20", .15);
+    F.px(x - 9, y, 20, 1, "#1e1a1e"); F.px(x - 7, y + 1, 16, 1, "#1e1a1e"); F.px(x - 5, y - 1, 5, 1, "#e8e2d4"); F.px(x + 3, y - 1, 5, 1, "#e8e2d4");
+    F.px(x - 11, y + 1, 1, 1, "#1e1a1e"); F.px(x - 11, y - 1, 1, 1, "#1e1a1e"); F.px(x + 12, y + 1, 1, 1, "#1e1a1e"); F.px(x + 12, y - 1, 1, 1, "#1e1a1e");
+    F.px(x, y - 1, 2, 1, "#f1ece4"); F.px(x, y - 2, 2, 1, "#c8463c"); },
+  // Puma: camina por su roca, se sienta a mirar y mueve la cola.
+  puma(a, t, F) { const per = 22, ph = (t + a.o) % per, anda = ph < 8 || (ph > 13 && ph < 21), ida = ph < 11, u = ph < 8 ? ph / 8 : ph < 13 ? 1 : ph < 21 ? 1 - (ph - 13) / 8 : 0;
+    const x = Math.round(a.x + u * a.r), y = a.y, d = ida ? 1 : -1, paso = anda ? Math.floor(t * 5) % 2 : 0, cola = Math.round(Math.sin(t * 2.5)), C = "#b8905c", C2 = "#8a6a42";
+    F.pxA(x - 5, y + 1, 12, 1, "#2e2a20", .25);
+    if (anda) { F.px(x - 5, y - 5, 10, 3, C); F.px(x - 5, y - 5, 10, 1, C2); F.px(x - 4, y - 2, 1, 2 - paso, C2); F.px(x - 2, y - 2, 1, 1 + paso, C); F.px(x + 2, y - 2, 1, 2 - paso, C2); F.px(x + 4, y - 2, 1, 1 + paso, C); }
+    else { F.px(x - 3, y - 6, 6, 5, C); F.px(x - 3, y - 6, 6, 1, C2); F.px(x - 4, y - 1, 8, 1, C); }
+    const hx = x + d * (anda ? 5 : 3); F.px(hx - 1, y - (anda ? 7 : 9), 3, 3, C); P2(F, hx + d, y - (anda ? 6 : 8), "#f1ece4"); F.px(hx - 1, y - (anda ? 8 : 10), 1, 1, C2); F.px(hx + 1, y - (anda ? 8 : 10), 1, 1, C2);
+    const tx = x - d * (anda ? 6 : 4); F.px(tx - (d > 0 ? 3 : 0), y - 4 + cola, 4, 1, C2); F.px(tx - d * 3, y - 5 + cola * 2, 1, 1, "#3a2a1e"); },
+  // Venado cola blanca pastando: baja y sube la cabeza, a ratos da unos pasos.
+  venado(a, t, F) { a.lista.forEach(([x0, y, d], i) => { const ph = (t * .2 + i * .43) % 1, come = ph < .6, x = Math.round(x0 + (ph > .8 ? (ph - .8) * 20 * d : 0)), C = "#9a6a3e", C2 = "#7a5030";
+      F.pxA(x - 5, y + 1, 11, 1, "#2e2a20", .22); F.px(x - 4, y - 6, 9, 3, C); F.px(x - 4, y - 6, 9, 1, C2); F.px(x - 4 * d - (d < 0 ? 0 : 1), y - 6, 1, 2, "#f1ece4");
+      for (const lx of [-3, -1, 2, 4]) F.px(x + lx, y - 3, 1, 3, C2);
+      const hx = x + d * 5, hy = come ? y - 3 : y - 9; F.px(hx - (d > 0 ? 1 : 1), hy, 3, 2, C); F.px(hx + d, hy + 1, 1, 1, "#2a2220"); F.px(x + d * 4, Math.min(hy, y - 6), 1, Math.abs(hy - (y - 6)) + 1, C);
+      if (i % 2 === 0) { F.px(hx - 1, hy - 2, 1, 2, "#d8c9a8"); F.px(hx + 1, hy - 2, 1, 2, "#d8c9a8"); } }); },
+  // Conejos del páramo: saltitos cortos y pausas.
+  conejo(a, t, F) { a.lista.forEach(([x0, y0], i) => { const ph = (t * .5 + i * .37) % 1, salto = ph > .7 ? Math.sin((ph - .7) / .3 * Math.PI) * 3 : 0, x = Math.round(x0 + Math.sin(t * .1 + i) * 8), y = Math.round(y0 - salto);
+      F.pxA(x - 2, y0 + 1, 5, 1, "#2e2a20", .2); F.px(x - 2, y - 3, 4, 3, "#8a7a62"); F.px(x + 1, y - 5, 2, 2, "#8a7a62"); F.px(x + 1, y - 7, 1, 2, "#6e604c"); F.px(x - 3, y - 2, 1, 1, "#e8e2d4"); }); },
+  // Carro que sube por las curvas de la carretera lejana.
+  rutaAuto(a, t, F) { const P_ = a.pts, L = [0]; for (let i = 1; i < P_.length; i++) L.push(L[i - 1] + Math.hypot(P_[i][0] - P_[i - 1][0], P_[i][1] - P_[i - 1][1]));
+    for (let k = 0; k < a.n; k++) { const tot = L[L.length - 1], d = (t * a.vel + k * tot / a.n) % tot; let j = 1; while (j < L.length - 1 && L[j] < d) j++;
+      const u = (d - L[j - 1]) / (L[j] - L[j - 1]), x = P_[j - 1][0] + (P_[j][0] - P_[j - 1][0]) * u, y = P_[j - 1][1] + (P_[j][1] - P_[j - 1][1]) * u;
+      F.px(x - 2, y - 2, 4, 3, ["#c8463c", "#f1ece4", "#3b6fb0"][k % 3]); F.px(x - 1, y - 2, 2, 1, "#9ec4e0"); F.luz(x - 2, y + 1, 1, 1, "#fff6c8", .8); F.luz(x + 1, y + 1, 1, 1, "#fff6c8", .8); } },
+  // Estrellitas que empiezan a titilar en el cielo del anochecer.
+  titilan(a, t, F) { for (let i = 0; i < a.n; i++) { const x = a.x + hash(i, 1, 171) * a.w, y = a.y + hash(i, 2, 171) * a.h, b = .35 + .65 * Math.max(0, Math.sin(t * (1 + hash(i, 3, 171)) + i * 2.3));
+    F.luz(x, y, 1, 1, "#fff6d6", b); if (b > .9) { F.luz(x - 1, y, 3, 1, "#fff6d6", .35); F.luz(x, y - 1, 1, 3, "#fff6d6", .35); } } },
   // Escalador que sube por el muro y baja de nuevo, con la cuerda desde arriba.
   escalador(a, t, F) { const q = (t * .08 + a.o) % 1, sube = q < .7, f = sube ? q / .7 : 1 - (q - .7) / .3, y = a.y1 - (a.y1 - a.y0) * f, paso = Math.floor(t * 3) % 2;
     F.px(a.x, a.y0 - 4, 1, Math.max(0, y - a.y0 + 2), "#f2c14e");
@@ -2199,7 +2462,7 @@ const lienzo = $("#lienzo"), part = $("#particulas"), mundoEl = $("#mundo");
 function chip() { const d = est.dia; $("#chipDia").innerHTML = `${esc(DATOS.dias[d].nombre)} <small>${porDia[d].filter(completa).length}/${porDia[d].length}</small>`; }
 const zonaActual = () => { const d = est.dia; return diaCompleto(d) ? porDia[d].length - 1 : porDia[d].indexOf(activaDelDia(d)); };
 const objetivoNiebla = () => diaCompleto(est.dia) ? -400 : plano.zonas[zonaActual()].top * TL - 4;
-const objetivoPareja = () => diaCompleto(est.dia) ? plano.pl.total - 6 : plano.pl.ac[plano.zonas[zonaActual()].idx] - 26;
+const objetivoPareja = () => diaCompleto(est.dia) ? plano.pl.total - 6 : plano.pl.ac[plano.zonas[zonaActual()].idx] - 31;
 function ajustaOculto(mantener) {
   const margen = mundoEl.clientHeight / escala - ZH * TL + 12;
   const nuevo = Math.max(0, Math.round((nieblaObj - margen) * escala)), delta = oculto - nuevo;
@@ -2254,16 +2517,119 @@ function pintaNodos(nuevo) {
 
 // Después de poner una foto: se levanta la niebla y la pareja camina al siguiente candado.
 function revelar() {
+  if (viajando) viajando = 2;
   nieblaObj = objetivoNiebla(); ajustaOculto(true);
   pareja.obj = objetivoPareja();
   pareja.modo = diaCompleto(est.dia) ? "moto" : plano.zonas[zonaActual()].llegada;
-  if (sinMovimiento()) { niebla = nieblaObj; pareja.s = pareja.obj; zonaVisible = zonaActual(); pintaNodos(true); mundoEl.scrollTop = vistaZona(); dibujaCapa(0, true); setTimeout(revisaFiesta, 600); setTimeout(revisaFiesta, 1600); return; }
+  if (sinMovimiento()) { if (viajando) { viajando = 0; pintaAbajo(); } niebla = nieblaObj; pareja.s = pareja.obj; zonaVisible = zonaActual(); pintaNodos(true); mundoEl.scrollTop = vistaZona(); dibujaCapa(0, true); setTimeout(revisaFiesta, 600); setTimeout(revisaFiesta, 1600); return; }
   camara = true;
   setTimeout(() => { zonaVisible = zonaActual(); pintaNodos(true); }, 900);
+  if (pareja.modo === "cable") vueloCable();
 }
 
+// ---------- Viaje en cable: entre nubes, Manizales desde arriba con el Nevado al fondo, y de nuevo nubes hasta bajar en la plaza ----------
+async function vueloCable() {
+  const destino = pareja.obj; vueloActivo = true;
+  await espera(1300);   // la cabina sale de la estación
+  const cv = document.createElement("canvas"); cv.id = "vuelo";
+  cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:70;image-rendering:pixelated;pointer-events:auto;touch-action:none";
+  const W = 160, H = Math.round(W * innerHeight / innerWidth); cv.width = W; cv.height = H; document.body.appendChild(cv);
+  const g = cv.getContext("2d"), img = g.createImageData(W, H), fondo = panoramaCable(W, H);
+  // Ruido suave para las nubes que tapan la pantalla.
+  const vr = (i, j) => hash(i, j, 131), suave = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, a = vr(i, j), b = vr(i + 1, j), c = vr(i, j + 1), d = vr(i + 1, j + 1), sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; };
+  const nube = (x, y, t) => suave(x / 22 + t * .25, y / 16) * .6 + suave(x / 9 - t * .4, y / 7 + 9) * .4;
+  const NUBES = Array.from({ length: 9 }, (_, k) => ({ x: hash(k, 1, 141) * W, y: H * (.18 + hash(k, 2, 141) * .7), r: 9 + hash(k, 3, 141) * 14, v: 4 + hash(k, 4, 141) * 8, z: k % 3 }));
+  const T_IN = .9, T_VISTA = 4.6, T_OUT = .9, T_TOT = T_IN + T_VISTA + T_OUT + .9;
+  try { if (audio && SON.on) { const t0 = audio.currentTime; soplo(SON.bus.amb, t0, T_TOT, { tipo: "lowpass", f: 380, a: 500, q: .6, vol: .1, at: 1, sost: true }); } } catch (_) {}
+  let t0 = 0, saltado = false;
+  await new Promise(fin => {
+    const cuadro = ms => {
+      if (!t0) t0 = ms; const t = (ms - t0) / 1000;
+      // Tapado de nubes: 0 = se ve todo, 1 = todo blanco.
+      const tapa = t < T_IN ? t / T_IN : t < T_IN + T_VISTA ? Math.max(0, 1 - (t - T_IN) / .7) + Math.max(0, (t - T_IN - T_VISTA + T_OUT) / T_OUT) : t < T_IN + T_VISTA + .25 ? 1 : Math.max(0, 1 - (t - T_IN - T_VISTA - .25) / .9);
+      const verVista = t >= T_IN * .85 && t < T_IN + T_VISTA + .1;
+      if (!saltado && t >= T_IN) {   // bajo las nubes: la cabina queda casi llegando a la plaza
+        saltado = true; pareja.obj = pareja.s = Math.max(pareja.s, destino - 70); camara = false;
+        mundoEl.scrollTop = centraEn(enLinea(plano.pl, pareja.s).y - 20);
+      }
+      if (verVista) {
+        g.drawImage(fondo, 0, 0);
+        const u = Math.min(1, Math.max(0, (t - T_IN * .85) / T_VISTA));
+        for (const n of NUBES) if (n.z < 2) nubePx(g, (n.x + t * n.v) % (W + 60) - 30, n.y, n.r, n.z ? .85 : .7);
+        // Cable con su comba y torres, y la cabina que lo recorre.
+        const cx0 = -10, cy0 = H * .22, cx1 = W + 10, cy1 = H * .36, cy = x => cy0 + (cy1 - cy0) * (x - cx0) / (cx1 - cx0) + Math.sin(Math.PI * (x - cx0) / (cx1 - cx0)) * 10;
+        g.fillStyle = "#2a2a2e"; for (let x = cx0; x <= cx1; x++) { g.fillRect(x, Math.round(cy(x)), 1, 1); g.fillRect(x, Math.round(cy(x)) + 3, 1, 1); }
+        const bx = W * (.12 + u * .76), by = Math.round(cy(bx)), bal = Math.round(Math.sin(t * 2.2) * 1);
+        g.fillStyle = "#3a3a40"; g.fillRect(Math.round(bx), by, 1, 7); g.fillRect(Math.round(bx) - 2, by + 1, 5, 1);
+        cabinaPx(g, Math.round(bx) - 9 + bal, by + 7, t);
+        for (const n of NUBES) if (n.z === 2) nubePx(g, (n.x + t * n.v * 1.6) % (W + 60) - 30, n.y + 20, n.r * 1.2, .92);
+        g.fillStyle = "#2a2a33"; for (let k = 0; k < 3; k++) { const x = (W * .7 + k * 9 - t * 6) % W, y = H * .12 + k * 4, a = Math.floor(t * 4 + k) % 2; g.fillRect(x, y, 1, 1); g.fillRect(x + 1, y - 1 + a, 1, 1); g.fillRect(x - 1, y - 1 + a, 1, 1); }
+      } else { g.clearRect(0, 0, W, H); }
+      if (tapa > 0) {
+        if (!verVista) g.clearRect(0, 0, W, H);
+        const D = g.getImageData(0, 0, W, H), d = D.data, th = tapa * 1.25 - .12;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const n = nube(x, y, t), o = (y * W + x) * 4;
+          if (n < th) { const borde = th - n < .05, c = borde ? [214, 226, 238] : n < th - .25 ? [255, 255, 255] : [240, 246, 252]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; } }
+        g.putImageData(D, 0, 0);
+      }
+      if (t < T_TOT) requestAnimationFrame(cuadro); else fin();
+    };
+    requestAnimationFrame(cuadro);
+  });
+  cv.remove(); pareja.obj = destino; camara = true; vueloActivo = false;
+}
+// Nube de píxeles: tres bolas blancas con sombra azulada abajo.
+function nubePx(g, x, y, r, al) {
+  g.globalAlpha = al;
+  for (const [dx, dy, k] of [[0, 0, 1], [-r * .8, r * .25, .7], [r * .8, r * .2, .75]]) { const R = r * k, Ry = Math.max(2, Math.round(R * .6));
+    for (let j = -Ry; j <= Ry; j++) { const m = Math.round(Math.sqrt(Math.max(0, 1 - (j / (Ry + .5)) ** 2)) * R * 1.5); g.fillStyle = j > Ry * .45 ? "#d4e1ee" : "#ffffff"; g.fillRect(Math.round(x + dx - m), Math.round(y + dy) + j, 2 * m + 1, 1); } }
+  g.globalAlpha = 1;
+}
+// Cabina naranja con los dos adentro mirando por la ventana.
+function cabinaPx(g, x, y, t) {
+  const R = (a, b, w, h, c) => { g.fillStyle = c; g.fillRect(x + a, y + b, w, h); };
+  R(1, 0, 16, 1, "#b8551c"); R(0, 1, 18, 13, "#e07a2a"); R(0, 13, 18, 1, "#b8551c"); R(16, 1, 2, 13, "#c4661f");
+  R(2, 3, 14, 6, "#bfe0f2"); R(2, 3, 14, 1, "#e6f4fb"); R(8, 3, 1, 6, "#c4661f");
+  R(4, 5, 3, 2, "#1e1510"); R(4, 7, 3, 2, "#9a6a44"); R(10, 4, 4, 3, "#4a2a1a"); R(11, 6, 3, 2, "#f0c49a"); R(10, 7, 1, 2, "#4a2a1a");
+  if ((t % 3) < 1.2) { const hy = Math.round(1 - (t % 3) * 2); R(8, hy, 1, 1, "#ff6f91"); R(10, hy, 1, 1, "#ff6f91"); R(8, hy + 1, 3, 1, "#ff6f91"); R(9, hy + 2, 1, 1, "#ff6f91"); }
+  R(2, 10, 14, 1, "#f2c14e");
+}
+// Manizales desde el cable: cielo, el Nevado del Ruiz al fondo, montañas verdes y la ciudad sobre la cuchilla con la catedral.
+function panoramaCable(W, H) {
+  const c = lienzoN(W, H), g = c.getContext("2d");
+  const cielo = ["#8ec9f0", "#9fd2f2", "#b2dbf4", "#c6e4f6", "#d8edf8"];
+  for (let y = 0; y < H * .55; y++) for (let x = 0; x < W; x++) { const f = y / (H * .55) * 4, k = Math.floor(f), r = f - k; g.fillStyle = cielo[Math.min(4, k + (hash(x, y, 151) < r ? 1 : 0))]; g.fillRect(x, y, 1, 1); }
+  // Nevado: cono ancho con nieve arriba y grietas.
+  const nx = W * .66, ny = H * .34;
+  for (let y = Math.round(ny); y < H * .55; y++) { const top = y - ny, m = top * 1.9 + 7;
+    for (let x = Math.round(nx - m); x <= nx + m; x++) { const nieve = top < 9 + hash(x >> 1, 0, 152) * 7 + (Math.abs(x - nx) < 4 ? 3 : 0), sombra = x > nx + m * .3;
+      g.fillStyle = nieve ? (sombra ? "#dbe6f1" : ((x * 3 + top) % 11 === 0 ? "#cbd9e8" : "#ffffff")) : sombra ? "#9aabc0" : "#aebdd0"; g.fillRect(x, y, 1, 1); } }
+  // Montañas en capas (lejos azuladas, cerca verdes).
+  const capa = (base, amp, fr, sem, col, col2) => { for (let x = 0; x < W; x++) { const h = base + Math.sin(x / fr + sem) * amp + Math.sin(x / (fr * .37) + sem * 2) * amp * .4;
+    for (let y = Math.round(H * h); y < H; y++) { g.fillStyle = (x + y) % 5 === 0 ? col2 : col; g.fillRect(x, y, 1, 1); } } };
+  capa(.5, .025, 14, 1, "#6f8fa0", "#7a99aa"); capa(.56, .03, 11, 4, "#4f8a5a", "#5a9663"); capa(.64, .035, 9, 2, "#3f7d3a", "#4a8a42");
+  // Ciudad sobre la cuchilla: casitas apretadas con techos rojos y la catedral sobresaliendo.
+  const cuchilla = x => H * (.6 - Math.exp(-(((x - W * .45) / (W * .3)) ** 2)) * .07);
+  for (let x = 0; x < W; x += 3) { const yb = cuchilla(x), h = 3 + (hash(x, 0, 153) * 5 | 0), col = ["#e8e2d4", "#efe3c8", "#d9c9a8", "#f4f0e8"][hash(x, 1, 153) * 4 | 0];
+    g.fillStyle = col; g.fillRect(x, Math.round(yb - h), 3, h + 4); g.fillStyle = ["#a5503b", "#b4603f", "#9a5a44"][hash(x, 2, 153) * 3 | 0]; g.fillRect(x, Math.round(yb - h - 1), 3, 1);
+    if (hash(x, 3, 153) < .4) { g.fillStyle = "#6e7f96"; g.fillRect(x + 1, Math.round(yb - h + 1), 1, 1); } }
+  const kx = Math.round(W * .42), ky = Math.round(cuchilla(W * .42));
+  g.fillStyle = "#b3aea6"; g.fillRect(kx - 4, ky - 10, 9, 10); g.fillRect(kx - 1, ky - 20, 3, 10); g.fillRect(kx, ky - 24, 1, 4); g.fillRect(kx - 4, ky - 14, 1, 4); g.fillRect(kx + 4, ky - 14, 1, 4);
+  g.fillStyle = "#d9a520"; g.fillRect(kx, ky - 25, 1, 1);
+  // Valle verde abajo con guaduales y caminitos.
+  for (let y = Math.round(H * .66); y < H; y++) for (let x = 0; x < W; x++) { const v = hash(x >> 2, y >> 2, 154); g.fillStyle = v < .2 ? "#2f6a2a" : v < .55 ? "#3f7d3a" : v < .85 ? "#4a8a42" : "#5ea03c"; g.fillRect(x, y, 1, 1); }
+  for (let k = 0; k < 40; k++) { const x = hash(k, 5, 155) * W | 0, y = H * (.68 + hash(k, 6, 155) * .3) | 0; g.fillStyle = "#24502a"; g.fillRect(x - 2, y, 5, 3); g.fillStyle = "#5ea03c"; g.fillRect(x - 1, y - 1, 3, 1); }
+  g.fillStyle = "#c9a878"; for (let y = Math.round(H * .7); y < H; y++) g.fillRect(Math.round(W * .3 + Math.sin(y / 9) * 8), y, 1, 1);
+  return c;
+}
+
+// Mientras la pareja viaja al siguiente candado no se muestra la pista de abajo (sería spoiler del próximo lugar).
+// 0 = normal, 1 = foto puesta y esperando que arranquen, 2 = viajando.
+let viajando = 0, vueloActivo = false;
 function pintaAbajo() {
   const d = est.dia, ab = $("#abajo"), act = activaDelDia(d);
+  if (viajando && !diaCompleto(d)) { ab.innerHTML = ""; return; }
   // Día recién terminado: nada abajo hasta que ella cierre la celebración de la pieza (ahí aparece el botón, subiendo).
   if (diaCompleto(d) && !est.fin && (fiestaAbierta || !est.piezas[d])) { ab.innerHTML = ""; return; }
   if (diaCompleto(d)) {
@@ -2328,6 +2694,7 @@ function dibujaCapa(t, quieto) {
   }
   const pp = enLinea(plano.pl, pareja.s);
   const andando = pareja.s !== pareja.obj, zq = plano.zonas[zonaVisible];
+  if (viajando === 2 && !andando && !vueloActivo && !quieto) { viajando = 0; setTimeout(() => { pintaAbajo(); $("#abajo").firstElementChild?.classList.add("sube"); }, 500); }
   if (andando && pareja.modo === "moto") dibujaMoto(F, pp.x, pp.y + 4, tt, pp.dy === 0, pp.dx < 0 ? -1 : 1, true);
   else if (andando && pareja.modo === "cable") F.spr(S.cabina(true), pp.x - 6, pp.y - 14, false);
   else if (!andando && diaCompleto(est.dia)) dibujaMoto(F, pp.x, pp.y + 4, tt, false, 1, false);
@@ -2577,6 +2944,7 @@ $("#archivo").addEventListener("change", async e => {
   await fotoPut(i, blob); await cargaImagen(i);
   est.fotos[i] = true; delete est.rescatadas[i]; guarda();
   if (est.fin) { pintaPremio(false); hojaRecuerdo(i, false); return; }
+  if (primera && !diaCompleto(est.dia)) viajando = 1;
   pintaNodos(); pintaAbajo(); chip();
   hojaRecuerdo(i, primera, primera ? revelar : null);
 });
@@ -2788,7 +3156,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
+const CANCION_DE = { paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -2805,6 +3173,10 @@ const CANCIONES = {
   // Día 2, el Eje Cafetero: flauta de caña, tiple rasgueado a lo bambuco (3 + 3 + 2), bajo y guacharaca. Sol mayor.
   cafetero: { bpm: 96, swing: 0, mel: "D5 - G5 - B5 A5 G5 -|E5 - G5 - A5 - - .|D5 - G5 - B5 C6 D6 -|B5 - A5 - G5 - - .|E6 - D6 B5 C6 - A5 -|B5 - G5 E5 D5 - - .|E5 G5 A5 B5 D6 - B5 A5|G5 - - - - - . .",
     acordes: ["G3 B3 D4", "C3 E3 G3", "G3 B3 D4", "D3 F#3 A3", "C3 E3 G3", "G3 B3 D4", "D3 F#3 A3", "G3 B3 D4"], estilo: "andino" },
+  // Día 3, el páramo: lenta y contemplativa en la menor. Quena suave, colchón de cuerdas que entra despacio, arpa en arpegio,
+  // bordón grave, viento que sopla de vez en cuando y una campana lejana.
+  paramo: { bpm: 60, swing: 0, mel: "A4 - - - C5 - E5 -|D5 - - - C5 - A4 -|G4 - - - E4 - G4 -|A4 - - - - - . .|E5 - - - D5 - C5 -|B4 - - - G4 - E4 -|F4 - A4 - C5 - D5 -|E5 - - - - - . .",
+    acordes: ["A2 E3 A3 C4", "F2 C3 F3 A3", "C3 G3 C4 E4", "G2 D3 G3 B3", "A2 E3 A3 C4", "E2 B2 E3 G3", "F2 C3 F3 A3", "E2 B2 E3 G#3"], estilo: "frio" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
 };
@@ -2823,6 +3195,10 @@ function tocaPaso(c, bus, paso, t, dur8) {
     else if (c.estilo === "japon") {   // koto: la cuerda arranca un pelo alta y cae a su nota; un cuadrado suave la canta encima (lo "arcade")
       tono(bus, f * 1.03, t, 1.1, { tipo: "triangle", a: f, glide: .04, vol: .13, at: .002 }); tono(bus, f * 2, t, .25, { tipo: "sine", vol: .035, at: .002 });
       tono(bus, f, t, d * .9, { tipo: "square", vol: .022, filtro: 1900, sost: true, rel: .06, vib: 5.5, vibP: .005 }); }
+    else if (c.estilo === "frio") {   // quena suave: soplo con aire y vibrato lento
+      tono(bus, f, t, d + .25, { tipo: "sine", vol: .12, at: .09, vib: 4.2, vibP: .006, sost: true, rel: .25 });
+      tono(bus, f * 2, t, d, { tipo: "sine", vol: .012, at: .1, sost: true, rel: .2 });
+      soplo(bus, t, .18, { tipo: "bandpass", f: f * 2, q: 2, vol: .018, at: .05 }); }
     else if (c.estilo === "andino") {   // flauta de caña: seno con soplo al empezar y vibrato que llega tarde
       tono(bus, f, t, d * .95 + .08, { tipo: "sine", vol: .17, at: .035, vib: 5, vibP: .008, sost: true, rel: .08 });
       tono(bus, f * 2, t, d * .9, { tipo: "sine", vol: .02, at: .04, sost: true, rel: .06 });
@@ -2852,6 +3228,11 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 3 || i === 7) soplo(bus, t, .03, { f: 2000, q: 4, vol: .06 });                                                    // borde del taiko "ka"
     if (i === 6) { soplo(bus, t, .025, { f: 2600, q: 12, vol: .07 }); soplo(bus, t + tc / 2, .025, { f: 2600, q: 12, vol: .05 }); } // hyoshigi (palitos)
     if (i === 0 && compas % 4 === 3) tono(bus, 2093, t, 1.2, { tipo: "sine", vol: .02, at: .002 });                             // campanita
+  } else if (c.estilo === "frio") {
+    if (i === 0) ac.forEach((m, k) => tono(bus, hz(m), t, tc * 8.4, { tipo: k ? "triangle" : "sine", vol: k ? .022 : .09, at: 1.2, sost: true, rel: 1.5, filtro: 900 }));   // colchón y bordón
+    if (i % 2 === 0) tono(bus, hz(ac[1 + (i / 2) % 3] + 12), t, 1.6, { tipo: "triangle", vol: .035, at: .003, pan: (i / 2 - 1.5) * .3 });   // arpa
+    if (i === 4 && compas % 2) soplo(bus, t, tc * 6, { f: 500, a: 900, q: .6, vol: .03, at: 1, sost: true });                            // viento
+    if (i === 0 && compas % 4 === 0) tono(bus, 784, t, 3, { tipo: "sine", vol: .015, at: .002 });                                       // campana lejana
   } else if (c.estilo === "andino") {
     // tiple: acorde rasgueado (cuerdas una tras otra) en 1, 4 y 7 — el golpe del bambuco
     if (i === 0 || i === 3 || i === 6) { const baja = i === 3; ac.concat(ac[0] + 12).forEach((m, k) => { const j = baja ? ac.length - k : k;
