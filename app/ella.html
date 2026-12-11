@@ -190,11 +190,9 @@
   .fiesta-c h2 { font: 800 30px/1.1 var(--mono); margin: 8px 0 10px; text-shadow: 3px 3px 0 rgba(0,0,0,.45); }
   .fiesta-c p { font-size: 16.5px; line-height: 1.5; margin: 0 0 22px; color: #f3ead9; }
   .fiesta-c .bloque { max-width: 280px; margin: 0 auto; }
-  #fiesta.on .nivel { animation: aparece .7s .9s both; }
-  #fiesta.on .pieza-caja { animation: llega 1s 1.1s cubic-bezier(.2,1.4,.4,1) both; }
-  #fiesta.on h2 { animation: aparece .7s 1.8s both; }
-  #fiesta.on p { animation: aparece .7s 2s both; }
-  #fiesta.on .bloque { animation: aparece .6s 2.7s both; }
+  /* Todo el contenido entra junto, con la misma animación, cuando el fondo ya oscureció. */
+  #fiesta.on .fiesta-c { animation: fiestaEntra .8s 1s cubic-bezier(.2,1.25,.4,1) both; }
+  @keyframes fiestaEntra { from { opacity: 0; transform: translateY(16px) scale(.86); } }
   @keyframes flota { to { transform: translateY(-9px); } }
   @keyframes titila { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
   @keyframes llega { from { opacity: 0; transform: scale(.3); } }
