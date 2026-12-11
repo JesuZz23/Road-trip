@@ -1019,6 +1019,40 @@ const S = {
     R(42, 0, 12, 1, "#4a4048"); R(40, 1, 16, 1, "#5a5058"); R(43, 1, 10, 1, "#3a3238");
   }),
   refugio: () => hazSprite("refugio", 24, 18, ({ R, E }) => { R(1, 0, 22, 6, "#f4f7fb"); R(0, 5, 24, 2, "#8a5a32"); R(2, 7, 20, 10, "#a5703f"); for (let y = 8; y < 17; y += 3) R(2, y, 20, 1, "#8a5a32"); R(10, 10, 5, 7, "#5e3c20"); E(4, 9, 4, 3, "#ffd98a"); E(17, 9, 4, 3, "#ffd98a"); R(0, 17, 24, 1, "#d6dde6"); }),
+  // Casa de tabla parada (Murillo): tablas verticales pintadas en pastel, marcos y líneas de otro color, techo de zinc con alero ancho,
+  // ventanas con postigos y, en algunas, balcón de madera con flores. v elige la pareja de colores; v >= 6 lleva bandera (alcaldía).
+  casaTabla: v => hazSprite("casaTabla" + v, 22, 28, ({ R, P, E }) => { const [F, T] = [["#f1e6c8", "#3f7d4e"], ["#a9cde6", "#d0607a"], ["#f2d27a", "#b8473a"], ["#bfe3cf", "#3b6fb0"], ["#f3c6cf", "#2f5f9e"], ["#f4efe6", "#b8473a"], ["#f1e6c8", "#3b6fb0"]][v % 7];
+    for (let y = 0; y < 7; y++) { const m = 7 - y; R(-1 + m - 7 + 7 - m + 0, y + 2, 22, 1, y % 2 ? "#8e959c" : "#a7aeb5"); } for (let x = 1; x < 22; x += 3) R(x, 2, 1, 7, "#7d848b");
+    R(0, 9, 22, 1, "#5e646a"); R(1, 10, 20, 16, F); for (let x = 2; x < 21; x += 2) R(x, 10, 1, 16, "rgba(0,0,0,.07)");
+    R(1, 10, 1, 16, T); R(20, 10, 1, 16, T); R(1, 10, 20, 1, T); R(1, 17, 20, 1, T);
+    R(9, 18, 5, 8, "#6b4426"); R(9, 18, 5, 1, T); P(13, 22, "#e2b04a");
+    for (const x of [3, 15]) { R(x, 19, 4, 4, "#3e3a36"); E(x + 1, 20, 2, 2, "#ffd38a"); R(x - 1, 19, 1, 4, T); R(x + 4, 19, 1, 4, T); }
+    for (const x of [3, 15]) { R(x, 12, 4, 4, "#3e3a36"); E(x + 1, 13, 2, 2, "#ffd38a"); R(x - 1, 12, 1, 4, T); R(x + 4, 12, 1, 4, T); }
+    if (v % 2) { R(2, 16, 18, 1, "#6b4426"); for (let x = 2; x < 20; x += 2) P(x, 15, "#6b4426"); for (let x = 3; x < 19; x += 3) { P(x, 14, ["#ef6f8f", "#f4d35e", "#e0403a"][x % 3]); P(x + 1, 15, "#4d8b31"); } }
+    if (v >= 6) { R(19, -0, 1, 6, "#3a3a3a"); R(14, 0, 5, 1, "#f2c14e"); R(14, 1, 5, 1, "#3b6fb0"); R(14, 2, 5, 1, "#c8463c"); }
+    R(0, 26, 22, 2, "#a39e98"); }),
+  // Iglesia blanca del pueblo con torre central, reloj y techo de teja.
+  iglesiaPueblo: () => hazSprite("iglesiaPueblo", 36, 50, ({ R, E, P }) => {
+    R(17, 0, 2, 4, "#d9a520"); R(15, 1, 6, 1, "#d9a520"); for (let y = 4; y < 10; y++) R(18 - (y - 3), y, 2 * (y - 3), 1, y % 2 ? "#9a3c2f" : "#b5493a");
+    R(12, 10, 12, 18, "#f7f3ea"); R(21, 10, 3, 18, "#e2dccf"); E(15, 12, 6, 5, "#3e3a36"); R(17, 12, 2, 5, "#7a5a3a"); R(14, 19, 8, 6, "#ffffff"); R(17, 20, 2, 4, "#2a2a2e"); P(18, 22, "#2a2a2e");
+    R(0, 26, 36, 5, "#b5493a"); for (let x = 1; x < 36; x += 3) R(x, 26, 1, 5, "#9a3c2f");
+    R(1, 31, 34, 17, "#f7f3ea"); R(29, 31, 6, 17, "#e2dccf"); R(1, 31, 34, 1, "#7aa0c8");
+    R(14, 36, 8, 12, "#5e3c20"); R(14, 35, 8, 1, "#7aa0c8"); R(18, 36, 1, 12, "#4a2e18");
+    for (const x of [4, 27]) { E(x, 34, 4, 7, "#9fc4ea"); R(x, 34, 4, 1, "#7aa0c8"); }
+    R(0, 48, 36, 2, "#a39e98"); }),
+  // Árbol del parque podado en bola, con el tronco pintado de blanco abajo.
+  arbolPodado: v => hazSprite("arbolPodado" + v, 14, 20, ({ R, O, P }) => { const c = [["#2f6b2e", "#3f8236", "#5aa04a"], ["#2a5e34", "#3a7a42", "#56984e"]][v % 2];
+    O(7, 18, 5, 1, "rgba(0,0,0,.2)"); R(6, 11, 2, 7, "#6b4a2e"); R(6, 15, 2, 3, "#f4efe6"); O(7, 7, 6, 6, c[0]); O(6, 6, 5, 5, c[1]); O(5, 4, 3, 2, c[2]);
+    for (const [x, y] of [[3, 7], [9, 5], [8, 10], [4, 10]]) P(x, y, c[2]); }),
+  // Farol de parque de hierro negro con su lámpara de cuatro vidrios.
+  farolPueblo: () => hazSprite("farolPueblo", 7, 20, ({ R, E, P }) => { R(3, 6, 1, 13, "#22252a"); R(1, 19, 5, 1, "#22252a"); R(2, 18, 3, 1, "#22252a"); R(1, 1, 5, 1, "#22252a"); P(3, 0, "#22252a"); E(1, 2, 5, 3, "#ffe3a0"); R(3, 2, 1, 3, "#22252a"); R(1, 5, 5, 1, "#22252a"); }),
+  // Banca de parque de madera verde con patas de hierro.
+  bancaVerde: () => hazSprite("bancaVerde", 12, 7, ({ R }) => { R(0, 0, 12, 1, "#2f6b3e"); R(0, 2, 12, 2, "#3f8a50"); R(0, 4, 12, 1, "#2f6b3e"); R(1, 5, 1, 2, "#22252a"); R(10, 5, 1, 2, "#22252a"); }),
+  // Busto en su pedestal en el centro del parque.
+  busto: () => hazSprite("busto", 12, 18, ({ R, P }) => { R(0, 15, 12, 3, "#b9b4ac"); R(2, 8, 8, 7, "#d8d2c8"); R(2, 8, 8, 1, "#ece7de"); R(3, 11, 6, 1, "#b9b4ac"); R(3, 4, 6, 4, "#7a5a32"); R(4, 0, 4, 4, "#8a6a3c"); P(5, 1, "#a8824a"); }),
+  // Willys cargado con cantinas de leche, el carro del campo.
+  willys: () => hazSprite("willys", 20, 12, ({ R, P }) => { R(1, 11, 18, 1, "rgba(0,0,0,.25)"); R(1, 5, 18, 4, "#3f7d4e"); R(1, 5, 18, 1, "#559a64"); R(12, 1, 1, 4, "#2a2a2e"); R(13, 1, 5, 1, "#2a2a2e"); R(14, 2, 4, 3, "#9fc4ea");
+    for (const x of [2, 5, 8]) { R(x, 1, 2, 4, "#cfd4d8"); P(x, 1, "#8e959c"); } R(18, 6, 2, 2, "#f4efe6"); for (const x of [3, 14]) { R(x, 8, 4, 4, "#1e1e22"); P(x + 1, 9, "#8e959c"); } }),
   iglesia: () => hazSprite("iglesia", 28, 40, ({ R, E, P }) => {
     R(13, 0, 2, 5, "#d9a520"); R(11, 2, 6, 1, "#d9a520"); R(10, 5, 8, 14, "#f4efe6"); R(16, 5, 2, 14, "#ddd6c9"); R(9, 4, 10, 2, "#b5493a"); E(12, 8, 4, 4, "#9fc4ea");
     R(0, 18, 28, 5, "#b5493a"); for (let x = 1; x < 28; x += 3) R(x, 18, 1, 5, "#9a3c2f"); R(1, 23, 26, 15, "#f4efe6"); R(23, 23, 4, 15, "#ddd6c9");
@@ -1817,15 +1851,41 @@ const ESCENAS = {
       A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 5, al: .4 });
       A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 2, off: 20, col: "#ffffff", al: .3 });
     } },
-  pueblo: { base: "pasto", camino: "tierra", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .08], [r => S.arbol(r() * 3 | 0), .05]],
+  // Murillo (Tolima): Plaza de Bolívar grande y plana con el parque de árboles podados, busto en el centro, bancas verdes y faroles;
+  // alrededor casas de tabla parada de colores con techo de zinc, la iglesia blanca y la alcaldía con bandera; el Nevado del Ruiz atrás.
+  pueblo: { base: "pasto", camino: "adoquin", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .06]],
     poner(A) {
-      A.spr(S.volcan(), 96, 30); A.act({ tipo: "humo", x: A.X(144), y: A.Y(30), col: "#e6e3de" });
-      A.suelo(4, 11, 11, 11, "tierra"); A.suelo(4, 15, 11, 15, "tierra");
-      [66, 88, 110, 132, 154].forEach((x, i) => A.spr(S.casaColonial(i + 1), x, 152 + (i % 2) * 2));
-      A.spr(S.iglesia(), 72, 196); [104, 128, 152].forEach((x, i) => A.spr(S.casaColonial(i + 3), x, 212));
-      A.gato(A.spr(S.arbol(0), 6, 60), "#9a9a9a"); A.perro(120, 186, 30, "#a5703f", { manchas: true }); A.perro(110, 240, 16, "#2a2a2a"); A.spr(S.arbol(1), 6, 160); A.spr(S.pino(), 176, 100); A.vacas([{ esp: "caballo", x: 178, y: 142, modo: "come", col: 3, mancha: true }]);
-      A.act({ tipo: "pajaros", y: A.Y(110), n: 4, v: 9, off: 5 });
-      A.gente(64, 190, 128, 3); A.act({ tipo: "palomas", pts: A.pts([[90, 236], [104, 240], [150, 238]]), col: "#f1ece4", cabeza: "#f1ece4", cresta: true });
+      A.suelo(4, 8, 11, 8, "adoquin"); A.suelo(4, 13, 11, 13, "adoquin"); A.suelo(4, 9, 4, 12, "adoquin"); A.suelo(5, 9, 11, 12, "prado");
+      A.suelo(4, 6, 11, 7, "anden"); A.suelo(4, 14, 11, 15, "anden");
+      A.dibuja((g, M) => {
+        // Andenes alrededor del parque y senderos de baldosa en cruz y en diagonal hacia el busto.
+        const P_ = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, M(y), w, Math.max(1, M(y + h) - M(y))); };
+        P_(80, 144, 112, 4, "#d8cfc0"); P_(80, 204, 112, 4, "#d8cfc0"); P_(80, 144, 4, 64, "#d8cfc0"); P_(188, 144, 4, 64, "#d8cfc0");
+        P_(132, 148, 6, 56, "#cfc5b2"); P_(84, 173, 104, 6, "#cfc5b2");
+        for (let k = 0; k < 28; k++) for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) P_(135 + sx * (k * 1.8) - 2, 176 + sy * k - 1, 4, 2, "#cfc5b2");
+        for (let a = 0; a < 64; a++) { const an = a / 64 * Math.PI * 2; P_(Math.round(135 + Math.cos(an) * 12) - 1, 176 + Math.sin(an) * 9 - 1, 3, 2, "#d8cfc0"); }
+        // Matas de flores en los bordes de los prados.
+        for (let i = 0; i < 12; i++) { const x = 88 + (i * 37) % 96, y = 152 + (i * 23) % 50; if (Math.abs(x - 135) < 6 || Math.abs(y - 176) < 5) continue; P_(x, y, 1, 1, ["#ef6f8f", "#f4d35e", "#e0403a", "#f1ece4"][i % 4]); }
+      });
+      A.spr(S.volcan(), 96, 40); A.act({ tipo: "humo", x: A.X(144), y: A.Y(40), col: "#e6e3de" });
+      // Casas que suben por la loma detrás de la plaza, con pinos y un potrero.
+      A.spr(S.casaTabla(4), 70, 52); A.spr(S.casaTabla(2), 92, 62); A.spr(S.casaTabla(5), 74, 74); A.spr(S.pino(), 98, 40); A.spr(S.pino(), 66, 40);
+      A.spr(S.arbolPodado(0), 104, 84);
+      A.spr(S.casaTabla(0), 66, 100); A.spr(S.casaTabla(1), 88, 100); A.spr(S.iglesiaPueblo(), 112, 78); A.spr(S.casaTabla(6), 148, 100); A.spr(S.casaTabla(3), 170, 100);
+      [66, 87, 108, 129, 150, 171].forEach((x, i) => A.spr(S.casaTabla([2, 5, 4, 1, 0, 3][i]), x, 228));
+      // Parque: árboles podados en las esquinas de cada prado, busto en el centro, bancas y faroles en el andén.
+      for (const [x, y] of [[88, 146], [114, 146], [150, 146], [88, 184], [114, 186], [152, 186], [172, 184]]) A.spr(S.arbolPodado((x + y) % 2), x, y);
+      A.spr(S.busto(), 130, 164);
+      for (const x of [92, 116, 150, 174]) { A.spr(S.bancaVerde(), x, 139); A.spr(S.bancaVerde(), x, 209); }
+      for (const [x, y] of [[82, 126], [110, 126], [160, 126], [186, 126], [82, 196], [110, 196], [160, 196], [186, 196]]) { const f = A.spr(S.farolPueblo(), x, y); A.luz(x + 3, y + 3, 12, "#ffd38a"); }
+      A.spr(S.willys(), 66, 212);
+      A.gente(84, 176, 100, 4); A.parejas(96, 214, 80, 1);
+      A.act({ tipo: "palomas", pts: A.pts([[124, 196], [140, 198], [128, 158], [146, 160]]), col: "#9a9aa2" });
+      A.perro(160, 222, 20, "#a5703f", { manchas: true }); A.gato(A.spr(S.arbolPodado(1), 172, 146), "#e0a050");
+      // Las vaquitas en el potrero junto a la entrada del pueblo.
+      A.vacas([{ x: 14, y: 132, modo: "come", col: 0, ubre: true }, { esp: "caballo", x: 16, y: 176, modo: "come", col: 1 }, { x: 16, y: 214, modo: "echada", col: 2 }]);
+      A.act({ tipo: "pajaros", y: A.Y(70), n: 3, v: 7, off: 5 });
+      A.act({ tipo: "neblina", ...A.rect(0, 40, 192, 200), n: 2, al: .16 });
     } },
   termales: { base: "pasto", camino: "tierra", luz: "tarde", relleno: [[() => S.helecho(), .1], [() => S.roca(0), .05], [r => S.arbol(r() * 3 | 0), .06]],
     poner(A) {
