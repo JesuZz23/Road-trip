@@ -50,6 +50,7 @@
   .menu { width: 40px; height: 36px; justify-content: center; font-size: 18px; }
   .icoSon { width: 26px; height: 20px; shape-rendering: crispEdges; display: block; }
   .bloque.conIco { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .bloque.conIco svg { width: 22px; height: auto; max-height: 22px; shape-rendering: crispEdges; flex: none; }
 
   .nodo { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 10px; display: grid; place-items: center;
           background: #3b332c; color: #fff; box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), inset 3px 3px 0 rgba(255,255,255,.18), 0 3px 0 rgba(0,0,0,.45);
@@ -63,7 +64,9 @@
   /* Medidas explícitas: Safari no resuelve bien height:100% de una imagen dentro de un botón. */
   .nodo.completo img { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none;
                        object-fit: cover; border-radius: 7px; display: block; }
-  .nodo.completo .corazon { font-size: 22px; }
+  .nodo.completo .corazon { position: absolute; inset: 0; display: grid; place-items: center; }
+  .nodo.completo .corazon svg { width: 27px; height: 24px; display: block; shape-rendering: crispEdges; }
+  .nodo.completo .corazon.chico svg { width: 18px; height: 16px; position: static; }
   .nodo .num { position: absolute; right: -8px; top: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: #1d1a17; color: #fff;
                font: 700 11px/20px var(--mono); text-align: center; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
   .nodo.aparece { animation: aparece .6s cubic-bezier(.2,1.4,.4,1) both; }
@@ -208,6 +211,13 @@
   .nocheTxt { font: 700 17px/1.35 var(--mono); color: var(--ink); margin: 0 0 6px; }
   .nocheSub { font: 500 13px/1.35 var(--mono); color: var(--muted); margin: 0 0 16px; }
   .codigo-dia { margin-top: 14px; }
+  .casillas { gap: 10px; padding: 3px; }
+  .casilla { border-radius: 0; border: 0; background: #fffaf2;
+                         box-shadow: 0 -3px 0 #c9b59b, 0 3px 0 #c9b59b, -3px 0 0 #c9b59b, 3px 0 0 #c9b59b, inset 0 -4px 0 #ece1d0; }
+  .casilla.llena { box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, inset 0 -4px 0 #ece1d0; }
+  .casilla.actual { box-shadow: 0 -3px 0 var(--vino), 0 3px 0 var(--vino), -3px 0 0 var(--vino), 3px 0 0 var(--vino), inset 0 -4px 0 #ece1d0; }
+  .casilla.actual::after { width: 3px; border-radius: 0; }
+  .codigo-dia .pxOp { margin-top: 6px; }
   /* Menú en pixel art: botones con esquinas escalonadas (el borde se arma con cuatro sombras sin difuminar). */
   .pxTitulo { display: block; margin: 4px auto 20px; height: auto; shape-rendering: crispEdges; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .pxMenu { display: grid; gap: 16px; padding: 3px; }
@@ -218,6 +228,41 @@
   .pxOp svg { width: 24px; height: 24px; shape-rendering: crispEdges; flex: none; }
   .pxOp .icoSon { width: 26px; height: 20px; }
   .pxOp.verde { background: #4d8b31; color: #fff; justify-content: center; box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 -4px 0 #356b20, 0 7px 0 rgba(43,33,28,.25); }
+  .pxOp.centro { justify-content: center; }
+  /* Botón de avanzar de día: verde con biselado de cuadritos (luz arriba, sombra abajo), trama, moto, letras pixel y flechitas que corren. */
+  .pxAvanza { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: calc(100% - 6px); margin: 3px; padding: 14px 10px 16px;
+              border-radius: 0; color: #fff; cursor: pointer;
+              background-color: #4d8b31;
+              background-image: linear-gradient(45deg, rgba(255,255,255,.06) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.06) 75%),
+                                linear-gradient(45deg, rgba(255,255,255,.06) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.06) 75%);
+              background-size: 6px 6px; background-position: 0 0, 3px 3px;
+              box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14,
+                          inset 0 3px 0 #7cc04f, inset 3px 0 0 #6aa944, inset 0 -6px 0 #356b20, inset -3px 0 0 #3f7a28, 0 9px 0 rgba(43,33,28,.28); }
+  .pxAvanza:active { transform: translateY(3px); box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 3px 0 #356b20, inset 0 -3px 0 #356b20; }
+  .pxAvanza .pxTitulo { margin: 0; flex: none; }
+  .pxAvanza > svg:first-child { shape-rendering: crispEdges; flex: none; }
+  .pxAvanza .chev { display: flex; gap: 1px; flex: none; }
+  .pxAvanza .chev svg { width: 8px; height: 14px; shape-rendering: crispEdges; opacity: .25; animation: chevCorre 1.2s steps(1) infinite; }
+  .pxAvanza .chev svg:nth-child(2) { animation-delay: .2s; }
+  .pxAvanza .chev svg:nth-child(3) { animation-delay: .4s; }
+  .pxAvanza.oro { background-color: #f0b93a; padding-left: 8px; padding-right: 8px;
+                  background-image: linear-gradient(45deg, rgba(255,255,255,.14) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.14) 75%),
+                                    linear-gradient(45deg, rgba(255,255,255,.14) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.14) 75%);
+                  box-shadow: 0 -3px 0 #4a2c03, 0 3px 0 #4a2c03, -3px 0 0 #4a2c03, 3px 0 0 #4a2c03,
+                              inset 0 3px 0 #fff0a8, inset 3px 0 0 #ffdc6a, inset 0 -6px 0 #c4861c, inset -3px 0 0 #d99a26, 0 9px 0 rgba(43,33,28,.28); }
+  .pxAvanza.oro:active { box-shadow: 0 -3px 0 #4a2c03, 0 3px 0 #4a2c03, -3px 0 0 #4a2c03, 3px 0 0 #4a2c03, inset 0 3px 0 #c4861c, inset 0 -3px 0 #c4861c; }
+  .pxAvanza.oro > svg:first-child { width: 33px; height: 33px; margin: -6px 0 -4px; animation: regaloSalta 1.6s steps(1) infinite; }
+  .pxAvanza.oro .pxTitulo { max-width: calc(100% - 50px); }
+  /* destellos en cruz de cuadritos que se prenden por turnos */
+  .pxAvanza .brillo { position: absolute; width: 9px; height: 9px; pointer-events: none; opacity: 0; animation: brilla 1.8s steps(1) infinite;
+                      background: linear-gradient(#fff, #fff) center / 3px 9px no-repeat, linear-gradient(#fff, #fff) center / 9px 3px no-repeat; }
+  .pxAvanza .b1 { top: 5px; left: 14%; } .pxAvanza .b2 { bottom: 9px; right: 9%; animation-delay: .6s; } .pxAvanza .b3 { top: 4px; right: 30%; animation-delay: 1.2s; }
+  @keyframes brilla { 0% { opacity: 1; transform: scale(1); } 10% { opacity: 1; transform: scale(.34); } 20%, 100% { opacity: 0; } }
+  @keyframes regaloSalta { 0%, 60% { transform: none; } 70% { transform: translateY(-3px); } 80% { transform: translateY(0); } 88% { transform: translateY(-1.5px); } }
+  @keyframes chevCorre { 0%, 45% { opacity: 1; } 50%, 100% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .pxAvanza > svg:first-child, .pxAvanza .chev svg { animation: none; opacity: 1; } .pxAvanza .brillo { display: none; } }
+  .pxOp.verde svg { width: 20px; height: 18px; }
+  .pxOp.centro svg { width: 20px; height: 18px; }
   .pxOp.rojo { background: #a3342c; color: #fff; justify-content: center; }
   .pxTexto { font: 500 15.5px/1.6 var(--mono); color: var(--ink); margin: 0 0 18px; }
   .pxCaja { display: flex; gap: 12px; align-items: flex-start; background: #fffaf2; font: 500 13.5px/1.5 var(--mono); color: var(--ink); padding: 12px 14px; margin: 0 3px 22px;
@@ -241,6 +286,65 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   }
+
+  /* =========== Pixel art general =========== */
+  /* Borde de cuadritos: cuatro sombras sin difuminar dejan las esquinas vacías, como un borde escalonado. */
+  .bloque { border-radius: 0; font: 700 16px/1.15 var(--mono); letter-spacing: .01em; width: calc(100% - 6px); margin: 3px auto; padding: 15px 12px 17px;
+            --b: #1f3a14; --luz: #7cc04f; --som: #356b20;
+            box-shadow: 0 -3px 0 var(--b), 0 3px 0 var(--b), -3px 0 0 var(--b), 3px 0 0 var(--b), inset 0 3px 0 var(--luz), inset 0 -5px 0 var(--som), 0 8px 0 rgba(43,33,28,.25);
+            transition: none; }
+  .bloque:active { transform: translateY(3px); box-shadow: 0 -3px 0 var(--b), 0 3px 0 var(--b), -3px 0 0 var(--b), 3px 0 0 var(--b), inset 0 3px 0 var(--som); }
+  .bloque.vino { --b: #3e0f1c; --luz: #b2475e; --som: #5a1828; }
+  .bloque.oro { background: #f0b93a; color: #4a2c03; --b: #4a2c03; --luz: #fff0a8; --som: #c4861c; }
+  .bloque.claro { background: #fffaf2; --b: #2b211c; --luz: #ffffff; --som: #e3d6c5; }
+  #bSi { --b: #4a120e; --luz: #d0564c; --som: #7a2018; }
+  .botones { gap: 14px; }
+  /* Hoja: esquinas rectas, borde de cuadritos arriba y asa pixel */
+  .hoja, .hoja.con-teclado { border-radius: 0; box-shadow: 0 -3px 0 #2b211c, inset 0 3px 0 #fffaf2, 0 -9px 0 rgba(0,0,0,.18); }
+  .asa { width: 36px; height: 6px; border-radius: 0; background: #d4c4ae; box-shadow: 0 3px 0 #bfae96; }
+  .hoja .sub, .texto, .bienvenida p { font-family: var(--mono); font-size: 14.5px; line-height: 1.55; }
+  .texto { font-size: 15px; }
+  .pista-hoja { font: 500 16.5px/1.5 var(--mono); color: var(--vino); text-align: center; }
+  .eyebrow { display: table; margin: 6px auto 12px; padding: 5px 8px 4px; background: #2b211c; color: #ffd36a; font: 700 11px/1 var(--mono); letter-spacing: .16em;
+             box-shadow: 0 -2px 0 #2b211c, 0 2px 0 #2b211c; }
+  .pxTit { margin: 2px 0 14px; } .pxTit .pxTitulo { margin: 0 auto 7px; }
+  .msg { font: 500 15px/1.6 var(--mono); border-radius: 0; border-left: 0; background: #fffaf2; padding: 14px 16px 14px 22px; position: relative; margin: 16px 3px 0;
+         box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c; }
+  .msg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--vino); box-shadow: 3px 0 0 #b2475e; }
+  .foto, .previa .foto { border-radius: 0; margin-left: 3px; margin-right: 3px; box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, 0 9px 0 rgba(43,33,28,.2); }
+  .foto { margin-top: 18px; margin-bottom: 10px; }
+  .miniatura { font: 500 11.5px/1.3 var(--mono); }
+  .miniatura span { border-radius: 0; box-shadow: 0 -3px 0 #e8a93a, 0 3px 0 #e8a93a, -3px 0 0 #e8a93a, 3px 0 0 #e8a93a; }
+  .miniatura img { border-radius: 0; }
+  .rescate-link { font: 500 13px/1.3 var(--mono); text-decoration-style: dotted; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .error { font: 600 13.5px/1.4 var(--mono); }
+  /* Barra de arriba */
+  .chip { border-radius: 0; background: rgba(20,16,12,.8); box-shadow: 0 -2px 0 rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.55), -2px 0 0 rgba(0,0,0,.55), 2px 0 0 rgba(0,0,0,.55),
+          inset 0 2px 0 rgba(255,255,255,.16), inset 0 -3px 0 rgba(0,0,0,.35); }
+  .chip.menu svg.puntos { width: 18px; height: 6px; shape-rendering: crispEdges; display: block; }
+  .chip.menu:active { transform: translateY(2px); }
+  /* Pista flotante */
+  .pista-flotante { border-radius: 0; font: 500 13.5px/1.5 var(--mono); padding: 10px 14px 11px;
+                    box-shadow: 0 -3px 0 rgba(0,0,0,.6), 0 3px 0 rgba(0,0,0,.6), -3px 0 0 rgba(0,0,0,.6), 3px 0 0 rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12); }
+  .pista-flotante i { font: italic 600 13.5px/1.5 var(--mono); }
+  /* Candados del mapa: esquinas rectas con borde escalonado */
+  .nodo { border-radius: 0; box-shadow: 0 -3px 0 #1d1a17, 0 3px 0 #1d1a17, -3px 0 0 #1d1a17, 3px 0 0 #1d1a17, inset 0 3px 0 rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.3), 0 7px 0 rgba(0,0,0,.35);
+          transition: none; }
+  .nodo:active { transform: translateY(2px); }
+  .nodo.activo { box-shadow: 0 -3px 0 #1d1a17, 0 3px 0 #1d1a17, -3px 0 0 #1d1a17, 3px 0 0 #1d1a17, inset 0 3px 0 #fff, inset 0 -4px 0 #d9ccb8, 0 7px 0 rgba(0,0,0,.35); }
+  .nodo.foto-pendiente { box-shadow: 0 -3px 0 #4a2c03, 0 3px 0 #4a2c03, -3px 0 0 #4a2c03, 3px 0 0 #4a2c03, inset 0 3px 0 #fff0a8, inset 0 -4px 0 #c4861c, 0 7px 0 rgba(0,0,0,.35); }
+  .nodo.activo::after, .nodo.foto-pendiente::after { border-radius: 0; inset: -9px; animation: latido 1.6s steps(5) infinite; }
+  .nodo.completo { box-shadow: 0 -3px 0 #e8a93a, 0 3px 0 #e8a93a, -3px 0 0 #e8a93a, 3px 0 0 #e8a93a, 0 -6px 0 #4a2c03, 0 6px 0 #4a2c03, -6px 0 0 #4a2c03, 6px 0 0 #4a2c03, 0 10px 0 rgba(0,0,0,.35); }
+  .nodo.completo img, .escena .nodo.completo img { border-radius: 0; image-rendering: auto; }
+  .nodo .num { border-radius: 0; box-shadow: 0 -2px 0 #fff6d6, 0 2px 0 #fff6d6, -2px 0 0 #fff6d6, 2px 0 0 #fff6d6; }
+  .escena .nodo { border-radius: 0; }
+  /* Celebración y recompensa */
+  .fiesta-c p, .pie-premio p { font-family: var(--mono); font-size: 14.5px; line-height: 1.55; }
+  .fiesta-c .pxTit { margin: 10px 0 12px; }
+  .fiesta-c .nivel .pxTitulo { margin: 0 auto; }
+  .pie-premio .pxTit { margin: 16px 0 8px; }
+  .pie-premio .fila { gap: 14px; }
+  .pie-premio .bloque { font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -271,7 +375,7 @@
 <input type="file" accept="image/*" class="file" id="archivo">
 
 <script>
-const DATOS = {"titulo":"RoadTrip","fechas":"12 – 16 de diciembre de 2026","bienvenidaTitulo":"Juguemos un juego","bienvenida":"Hola mi amor, espero estés emocionada por nuestro viaje de aniversario, este es un juego interactivo que estará activo durante todo el recorrido. Las reglas son sencillas, pregúntamelas, si hiciste todo bien, al final del viaje tendrás una recompensa, ¡buena suerte!","recompensa":{"titulo":"Feliz segundo aniversario","texto":"Cada foto es un lugar donde estuvimos juntos. Juntas forman nuestro 2."},"dias":[{"id":"sab","nombre":"Día 1"},{"id":"dom","nombre":"Día 2","abre":"2026-12-13T05:00","sal":"6asa7l6cJIvZF4Mw","huella":"DUslw3Vx88yz6H8MZIjuIWlw7d6vlA54axBJzF5JY6o="},{"id":"lun","nombre":"Día 3","abre":"2026-12-14T05:00","sal":"HyvGAL/7yE4iVM8S","huella":"QdSL1jVq0UW6h6pGHUCD1A+Q+D9p6RxeZfRriPDbCWQ="},{"id":"mar","nombre":"Día 4","abre":"2026-12-15T05:00","sal":"2HcqHYjF8i+R1zcY","huella":"hpL5InIF8NRI6ACVjAe+exjH2lF9Nz+65ac0mcAIQ1U="},{"id":"mie","nombre":"Día 5","abre":"2026-12-16T04:00","sal":"LwBsCV/ZANsZNyHX","huella":"hZGHcMM5L+L5b6oiEmq+UEBjY9VV0q5v/jJxefQSu0Y="}],"iteraciones":60000,"paradas":[{"dia":"sab","pista":"Lo que más disfrutas hacer...","escena":"ciudad","llegada":"pie","letras":6,"sal":"zQNuT+6NFn/p2xjv21H8Hg==","iv":"t+02DPr0mp9GTLn7","datos":"k17uB3qwPPMs6r4IwTWgO3ka2fcO1iieaHA496qzvTc+uRz/noSRMjQwMmYRc5cMwwK/gtmRm0H7TSKFVB3RFbofeYYhiYGGUtxfi2hl2wUXctaOYb6dHfNS35WJPX4HgAnYK75QjXyWsLdB8h8/AV9LNQ6XViz9CsiQCMzF4UqqpBgq0Q1Wjyew5VMLSq2WZaAsXvquA/H/OTejn+6alxQHV62A4C0vpF769PQSUcbMVHs8uta47OBjur9cw1i79/7teAvA6W8GkWGf9XwMm800Lkmcmfx1ltkJZTod9RX30fPaY3zpUH4+jYwr5iqS/GTkXuOLOUVIGAIT5jSiYfEsn4QF08Rfmp8="},{"dia":"sab","pista":"Ya casi, pero en chué","escena":"carretera","llegada":"moto","letras":8,"sal":"Ryd0P/f++mQDMqc9soufew==","iv":"c8oM+UBd4ddtp5Ps","datos":"L9byUuF2vPScdBV2NzzEAFElpXq7Darcf4bI53Mz39EK3B0uKkKOdwPUgp5qDDBH6ih2f23tPfuHs0KbEcJqknJvF8lIxIXmJtOk4Nnh4/D9R9rPqYGVRpeg+9qJfUJrFeqDKP+K1CnFfhRDuUwOlWFktpaaJwwou6WVKMWBsrBo0QqWlPCWEQVwAGnUmHwTAjlYEao3YtJAzdESFu60mxnv6rdbWKNPGmTKotB+HvsEpubvhC93iSf8KCJqjOYDMRGM4kVKGatgOtcMnSAuir4oY1VkbyW/5f42YGFGS2BH2JM82hyt85QvQohZHZj4MViujqTaNrp8mhB3788K4dGE9ZKKJ2fJtvhrCxEoh2sOH1oWerOqlS/SqqAfOgNzV+rMOw=="},{"dia":"sab","pista":"El escenario que comparten el Sol y la Luna","escena":"mirador","llegada":"moto","letras":5,"sal":"w8FtbTJ1ae9psJ7q0rosDw==","iv":"PXPeIM7frhGrbwXm","datos":"eCE4bTaY7XcBmNkbVpm4pGfGxuXyYsb+iNEh7qFK8zX9F7c1c3zH8K+kfwXTR/7XkDHL+CSUporhPSNcoz25Wqosupmcwof7NiXYBH12vdqOPjB2Mf5+MxYwt8RGkA1fxChCnIzMDYBtj7cvje9wplcLUHSFBz1TYy5xAKWqNhFbgTXz2dZeE2NJCf7uLsucaFOkhVI3FYgDBfNBUu9O26N+EdINHEeNSL+XirlSzG32okRcsZ2gc63PeTnz0h+L6u7PVzfKF3Fkxv6iec6XHsERc8+CT0kkc7etI35wuQ3Mz4Dqs16Z9Sec8vazjmM+bh/Q65XxHZreQd8MEPn8LeJnLqpumGHWCIoSxSLgWyNFIvpToPdN6i0WR5e+9dvCdzT9rQ=="},{"dia":"sab","pista":"Qué hambre, aguanta un...","escena":"oriental","llegada":"moto","letras":5,"sal":"EeRATJT5b7Rx6k0DZY2cmA==","iv":"oUkStaH7hATDzpSG","datos":"RkXpz/l1rxnQqXUk4ZYKxxEjDCoIeRket7M5kjzCug2BbwjwwY+sEOITNoCM1RQkS3l2y9YC6YYZueIyeM0HOqRgFHvzmiJWKQdJAqKm942AfNRuTXBVTYyTn0yipNXZFfyIJKsFU0I5R3G9VhfzUudsSKa54OyT4TgBiVO62kc3nyfn9ba+IdHFTj3+CrAH7WEaIS2FB9kHpDakpYFBTEWU6NqZrrun5vh8dru4oQ=="},{"dia":"sab","pista":"La ciudad de noche, desde arriba","escena":"torre","llegada":"pie","letras":5,"sal":"+Ne3W48kreJMspgEkQkscQ==","iv":"XvPvG17TDeeVXntD","datos":"FYf7GgLs/qD/QJPxvyemVgbnBkGlevStdYGwoAbILjfA7nGIykK3KqKfDUzbK36XKQ8jroasgkww2WkWuFzkoPEk6FjDMfj5oD7oJYLjDSmgSz0l0QnwGeV4NDxz4izC7T9hd+SYroRB2K1YS2yfGXDgJ+DMhuqWur/5HfPdsY7Dlq5W0aof2f7vo7N0sNE4uMJZbs+cGwbYx/0t07DVmjxzAS9xhZKJ1N1yNdwxnFILklYe/jn+NnE3DpkbnkMen6qfrIjaXaMeVAPrLXJ/8TY0HgbvOby0eiBMqFK0tq8iQdh052fSsMZt0Y9Ffg=="},{"dia":"sab","pista":"Pidamos solo uno...","escena":"terraza","llegada":"pie","letras":6,"sal":"cWiZO5P+bBjfeSqb73dbfw==","iv":"ndK8rrd8gzRrER92","datos":"79vnaC//+ETVFZiubskMAvvu8yU6vgCxoxH4qycEnezH/jM80m4vO31sbbkYycBhegrayuxJtF2lobWkUleXy5107VY9oX3y/LCQtS35NYhTpvn3pSDVuvPsdUCEpE9d0XFxoOSxjc+LNA023qENAXflnPXT01rk0MkBbWvxEX64SQ9MqhI4oFkQIL3DGHEXZGd/YfGGJ/W4eLLYLcDEQaj3tgVthvHDqzotS23WU0vWbIWYu9WYpC/QMvz/vVNzNme3yghTwcs2S8US7dG3Iu/OLqLJkUW1G7w4bMW0jXXxOZ+DHjo1mEwuMRD1keqLyl9SfnsoQPoBfS/AjED9776aBxrvsNqVzmQZQuB0Xi04zb912mNOAm+TsdFxt4xLnDj40PvB"},{"dia":"dom","pista":"Mariposas y orquídeas","escena":"orquideas","llegada":"moto","letras":8,"sal":"LXd9CkSCK49hXYLEyPBhjw==","iv":"3ue1fIsjxTWB5ggl","datos":"xPw3Xy9RfWZ1BNHMQ/VRsNNOkjP9E6zfnLhcpsGzWxzlqhPo6ARWvkSR7YU/9X16c1wB5cBg2vj7Nm/PsqaTwhiJPJDBs+eaMPEB+2v4l1mKvPkmU2P8CR0vDdDten86whXq19JpcBarL1Y+c4S3Jqo/io71YCfIJ1TpXKKmcqAWZ82zbBX7KaJEBzVJmzyFxObfBEaHeZDltorStRj7Ag27D4TyF4t0aaMBm1HV62FKnRSt/BpOSDYensErmlZdCFGNi9oh"},{"dia":"dom","pista":"Un bosque dentro de la ciudad","escena":"bosque","llegada":"moto","letras":5,"sal":"G74e+OjPqH/T1vWpyYKCfw==","iv":"s/Yt0KRDFb4WJMuP","datos":"5Tx2/VsQ5zRR+s21SURQRlJ3Ealanlbl9kWIu6pbCXaPUHVsNLvjxdHGuWhJrYzHDIlbwPwAnUjQTJczTOgxN5OKWJwbLgM/5gVoiEe/Xqzd3XKke/dY4W+yjllcGARTODv9ysyMf12mrWfpUq51Fj9EMS3JtSx1q1c4YpHTCX3qZidbPqUIQgo06K66bcCVYWsjjHiaP1HWHKp3ligW6FJWqh64FBizx4qQCeNs2pby7mPsTrIpKRrGvo9Txujt3XV1bQ1f3wfsm37Vn8v+Res6xadiWnnr/u4q0laPGeE2hq08pUnsvcbyBe4="},{"dia":"dom","pista":"Ir al centro por el aire","escena":"cable","llegada":"moto","letras":5,"sal":"loze0PaDFd7o1YywUZPTIg==","iv":"dCBrylVbG6p4xCaz","datos":"+amDLHAMezgBIYGy0ks2/jj7U4baxoYopeGRlLNMfqrA0trqlVFrj32eFS3SU/SttzPgq7k7KAohGO5S5Tso2pj6Qz3TbsfMng2OKlU+7snoLXuR564Bd1nppajoTsrCA6xK2zn2jrbUjFlwSxpAvP0nuVRF/6njd1KNkpLNu9T4bWFTzabPQ5rFSKDj8dFLVMP7+3Jc4qrV+INKQlV9MuWP9eHxsxBu3ZPY3wNKPMq2E7NysIFQH0PYcOPAdxdUeiNddUb+apfIYgSqwYMykwT+89yvj6Y80bcd3O+HrMm1+6SPRl0wPtSNg8a9jp2HSs1No6AQxfvmkIDAB6XROjYL5m/1Mw=="},{"dia":"dom","pista":"Almuerzo junto a la catedral","escena":"plaza","llegada":"cable","letras":5,"sal":"JL7cvWTHH8BsUm8B/q9Rgg==","iv":"zJXnWGhO2+l0+jGZ","datos":"56NtXaE4zxd03SP6W2bNBopiItO7ArLYapin7oVw9OnBT0dCbXiceaBGR/kqS8IqDvgXyv8pRh0NK835bwsb1G7ITFYO2oBNRxWcc8bLxljHU/1qUM8KjnM8vJsNBgVTj9TmwcD3wigNKz3G3e0YpG9Lw4YcAtxepsYygCd3InP0fRhIkiq1yzUfxVZRp/sWib6ybc3A/4ZUTdf269Gg89HXJ+b7jEo6gqT9ncWc2w5dsrr/jH7oOuTRSiU8x+AsskIWcp2jmFg/r0ITJUufTH4/7Aq8Pd1Q3cl495wQzGzgk5cBQd1ZCSWhwiKzL9sq0mCf72VynV1ZguSgGapTQBSZMCtZp+3PSxnJh3LR04q1pybVsItS9K/X"},{"dia":"dom","pista":"Otro atardecer, ahora en un piso 23","escena":"atardecer","llegada":"pie","letras":5,"sal":"u4G831B6WXQJOWCUvFJ8Mg==","iv":"o3pc1FW8ow6Uxb1+","datos":"ydoFXDXyvvEqIDRPTErYzo9BVUBZtfnm2gMJgZa+W4t375ytaMojiv+YkFuxWaDb3eJMLUBZUXdBYirltOdLTwtKvrtzZ0ejMoTTy88kPyQOaajLS5bwZhFRq3o0nHfox1NbPWR1rAjgIn7NYrwfbRrb0OfmFeBzpKUWhxfomfD20iRNr+PExH0A9zvMH1uooknGa4noHPeUMcLAwWG/zWGuGZSRIfXIBmRROugm9YRv1yKoF0AbSgz7OkNlo5Esk7DbxYovSVP4gZTaY6rJejQ7NSq6PsmxmZznMl+t18JGFkUC/6/OCOnvAJw/cAG+3iQl/kX3nxTIHg=="},{"dia":"lun","pista":"Todo lo que alcances con tu mirada te pertenece","escena":"paramo","llegada":"moto","letras":5,"sal":"/caUHvbUV01WRQZkn34Rjw==","iv":"Za4q2CG9RGycd5MU","datos":"Wbl1YgNzP9UqswylQleZmIrcyz3qIb7Hr0KMksSAGYiz2W5KLt/j4EvcXNoQHJsHGTZiUJrBORmvsGLCjRvNugu0KIet3bssE0NMpExAk6K1Rd/jKJNxyQyTvE7oZYH9EzU+NQKfBq7TArH1X/3TAp3GWckHn839u0ILuRKHB6DA+5Y9s7D+93sqTr2wXEQSVMYGGce2ZU24v16cjAUbc7RSzSrTcUvhJNr7dJ0zxHFVjZ2PO/ceBexrstPi0LOoqZhmr/F/0sfZd+rb6bHkYfEZ"},{"dia":"lun","pista":"Un pueblo al otro lado de la montaña","escena":"pueblo","llegada":"moto","letras":5,"sal":"9uVJWdaRuTfjdygZog+uHw==","iv":"+STjQpaiZXY4+20I","datos":"8ok9xqNVw1fS6eoUw25cgP4c2kLWc54LRC4gUEm/2GLyE8jRmy6uVF5PvD8i8fC8a3+S8nCddbWot+cIP/q6Frsqyp6orZBNj/1o9lNVs+ygmWNnDBu996Z42WKm63m9lHPbkFT5KgQG/JP0H1z7p8W8dYV7wykJy5dM1ya/HaF062hSdFLiP8bWKQUnH5wQPDAfNdiwisl+HjCUOI2KyMMWXwmAEjfIzDMP9Nh4D6Bug4b95EvhFO3wPkkpHQYwMbyKIwCKqTmc1Sl5EWiCIAdypF5CPCCNSxR0D10TkDKuUuNMvVJJY4I="},{"dia":"lun","pista":"Calor después del frío, esto parece terapia.","escena":"termales","llegada":"moto","letras":5,"sal":"4uO+oD4nW5INz1UfiakHyA==","iv":"wQuj0zGoU9L7Iv3I","datos":"zY5IJ0v8ipjG8Wi15hvWYR8efo2D/xb2NiH2ciyNdxlZbkzF1sYmI6oRCELoVnv9mi/NbO622CcKpi3vx2+wIB8GmhdvLDkJsMqjTSqBt+EGo+9Mc9BmQ1yS/xghLvue4Ro3/jaAYKY1F2a1+4b6UxCjk6/JkAezEuULmRJliouTlnqI+ThEytoi/BUxNQr8gvmITvMI0J36i3Y36E7aafC135gXimrWd67vKrpPB6l7JXA2trP6NICuqhefJUd66n1p4Z6RfN6xaalL6QDOXV54n4y7Ma6HrTKU5zYEjC+g2nox22N70kzecJOdwStsRwJFCYrNARMyCcqvneoj16Ccf9PAfML4VXYMIQ7nEoZjwcqlmYM3zotehKeJ6Zw6b1KAiCHNHgz99tcJAoRqGwezMReAFGPJ6zHenfGvWKcn32qo+jpW3IguKr0+Aukipq6DZ238qp+7mm9LOtwO0NRc/fp/ORlEPIKk3DBXzyOGyjaB2JgtHRjP9zIAmAB/iwvft0Bm"},{"dia":"lun","pista":"Si tienes hambre, este es tu momento, nuestro momento","escena":"velas","llegada":"pie","letras":5,"sal":"MnWrNofxro2HNSL2iQGyxQ==","iv":"ZNgGxmfI4Ik8ZPjD","datos":"f4ryvDm0ueMxlphdO/OmA4KkTOhMC65f5uTi9eCBPl/M2A/iPZpqjcbiXHYQ8zR4Nq4sjYWBrJ2KRwR7tiQd7lrqwvLae0z53TslaXwbKMY2+UZbToqoHWWQa1M49a4+9J2zSJ7dOrdmUzygtIYM/aof07+62EFnpYOHkjgkWakqRiMhhVSgaL6hEO5g+p8NFU5SvNw0JGkCUp5jkCH7/Xrjrzf+WbJNr3HJ/6mYsOtWQFYoSRQxpzgpLF2zSxLTJ8nO1G39RHVEwrtKXrryR7Ikb6i125ebBhKwW1mTdn+vgjYXUA6hcHjC"},{"dia":"mar","pista":"El punto más alto del viaje","escena":"nevado","llegada":"moto","letras":5,"sal":"3Qv8L/lPHwsQBdGJIg2BmA==","iv":"YAX300EPcfKy6iSN","datos":"KOdQWwGmPSyi3GSwVR0JbjynFb01TtVpRelixHe+p6QmsotLDhWKiqJ9QB6UnYXHWaNhEcaZYo0JRQ6sM7vH+vZ+UNYlOwrdOmN9OhnLPzdZYzldqTMRt7IsT7Yg8CCjfiZGPuK8dWeysmw95UYioCuBagir3gr1PAZtSQyHpsUvhabSCrMehEYdqXBjdMBjuHmVgJchPJXibQ/Sb5vdAYIQG0mb1YNiJmtQuAt47fX7t/WFQLQRh3SEYc2QSSPKXrVmokV3Jwi4wcr2WBK3/eYvshlk4OvqyZk8bi+Ymx8HU3g9kW9yaLUOR7DJtHlaRfsxyjomLhhRiVhuRntEXEBRvSdfSh3L47tLcX7OcJDTTH+7vbQFvL+MVwGtgTqeLfCKutp66TuC9Baa3V2JNVcpSvobR4MLDrnkMB5yL1aOMLwAvTNYfouEqWUebovFteUUOk4RYAwrRtG1AQRjBJ+5F+ZshTgNIx430VSmwlxW5lH50jzcsonJFV4RwsqDyDASH6HibDtoDzEy5LSyqO4HJ2tYR8BhBT+TQaw2amnl10k1Ws/X9SSIwXN1G/9fZBChsMcbtz1APJtXSw/w1YowKGgJ1SFMDeJ25B39QUlT"},{"dia":"mar","pista":"Una casa en la montaña","escena":"hacienda","llegada":"moto","letras":5,"sal":"n0IvvfdafxkoHIZb5NYi0g==","iv":"CXgdfKGRIPP3GfXI","datos":"ssrTixk/YeAZavZkQQUfb8IgO9TVvVsGmY7Dn4+lbC5yMNvSqSYK5FfCUmY5gfqnMvX/895p72FpIdsTsM4ehZfCCf2pueeeD0fLzSDComLV2OgnYuJF2jDNgEiBFR10Rvb4vYjWxGePtXLmIYRCsgS7P6nDPGKdY4/nPFlk1z4c9N7UP+UJO1aLHX10xarrlvJbC2Qho5jBDgyYwWm1V7EsvEzz3zOnEwGrncuUjD6jRvIrRZhCFb7m8MoQRWkeGePzXxK12gG5VYOzAWCzlywAWdZp9CaIl7x4BvnmgB4mDAL4o/rKbXo/G/9cXKV+7OIwv1Bco9tqhcI+9nzxJKPcGc1mryTQvqiQqReYk7d8ZBzQSJ6R+FzOzGC6770yP5rr76RzVpGkkxsM/sBnl1t1Gg=="},{"dia":"mie","pista":"De vuelta","escena":"hogar","llegada":"moto","letras":5,"sal":"1emK1/QHt3DIqaw+5RG+Nw==","iv":"8d2Q4M4ZkOQr8Rxc","datos":"JmOBT9InxcnSZ7q2ehxqcuDsAUURwQdu74XF44l51zxGhNP+Ugr2I2EdyDOdCwEaiXb6TGsyDbnp2CXwewM7Qs5r6jQaSWkUaV1rS5HpD8u4rvGqLd75Y5Z6aTbZlYE1SJFADzuYWf0jWZXqzD8A//a9FcOMtBlNe8c+JadEFgyzzXnUq6TQwNxoj1HNwzfpXErVpjieQ+3MxIAdLI6voMR4EhDiorGXujMn7FhOFlocmBqlh2Qq4KJTu201G8VHeBmNytqwY3+P10JuGRq+GUptyJducTYtG7tZMEyeE8FQ5N01Nt59J+anJU24lrBIryQT5mJyAmfXJ4VaUhTe6rX+ChX+n+8/u/tkbtfX1o+qF5+qKoGUxO3h/cK5b6v9OHUBpLjU/307F/EHELduuT4zdL4vTGTfhw71ovjRAfSMjtumBlZW3iEKFxPmEccQDhVSF27l3h4aTjDs3zDzwlP6SoG92B4ZcXP8CJpp/koFSSaT/h058OeOgBDLcYnFoVl1XBwXOYDZCu/S2k4f77pzwEl9WyHz5ijEeL2UVKNTzMs="}],"rescates":[{"sal":"lrAvnrG7CBVIO93a3BXW7Q==","iv":"c0Eq51tenUU0X1w/","datos":"LAz5KWF8ASIDPU52Sn0oHhKiFjgRDuxNXeAmE5OjNQClkQrJo8/rcC9xaB5jiM/p"},{"sal":"mW3RYxgM1hGEQ0l2Q6wuwg==","iv":"ziBZlCQKQIPn5FNW","datos":"oKNjaG5X5V37WFw+OymWSHjtUHDpFvYBrNR9RYzTJA8gMa+FQ9bMhRY5Yj3daR/4HcpVapc5PZ7XOCg="},{"sal":"WXMYvgK32BeD1cVwyGXZLA==","iv":"YX4zhaWe/E35uL+Z","datos":"gxSfQUOo8vn78ub79VXAZQU0KZIhjxLBYDCYv9OJGgD49mRleOm6suZaCi/Gw0nbJiET1zwcbZlP9116tlK40nzIsw=="},{"sal":"+uIzBmodPvfU9NT/sIKQ4A==","iv":"f0+W/j2zLL1KclwZ","datos":"wzjYmfJqzy6d0aS+cxF/W9yeJErYcMpYvcV7UKM1hZ4dZEEFQ9B/KBLb1mB/oZ89X+U7l06ct0apSt1dxwjkMJXPK+ml0D9tyPFp"},{"sal":"5m95ZsbgfQoTh7bZ9KKSSA==","iv":"1OhDfrP3ov3FnaKk","datos":"Bt1Bmi4QY4NpZepPI2WBK/1yQ2YX7/NENTTBIIVhS8SvemRgB+SHC8eWlvcJsdQFdMpcFsFFhPzdTrZeTfk7Ejw7DoLhZ+RQndqyksvUXeyxCfY="},{"sal":"Cd5BLvMjZYI7oHNNG2a/Xg==","iv":"uljsuuFv7ZTIYPsP","datos":"okT6H9nKK7txRiJ/QZPDERFVSHldsJIN9k1raM5u2fLj06o/4L5QfGBHsiKvmssSdhl6G+Ogh7XkDZuGEOpdW463PjXIBVxyrEFP87qBSyTnJVyadPvH2eFGSRw="},{"sal":"1wuqBBEh1XtU/2WxqSxiOw==","iv":"cKy8bt4PRkwDvM8I","datos":"J8Ki0trbXt8C1GineefMxoMjLpiNGAp3r4VNNmjUzFCpWZS9AVlcvplqZxd2wGmZ7mNsUpRk+iH9ZFpVo/2425eZklorLaP7RwI1YPFHnM3EbPhukhSFlCnX7y+WeeIcpMSeRKmFQQ=="},{"sal":"sXsgdycVajt8UMph9iI58w==","iv":"KxxoxEzxLm8CG6yb","datos":"qyQEayTjrRiYGe5QW098jDdS3LRFV/7PNPl3xfSQ2DdyGiyMbmOjwYeug9qodbKBW5i80OttWm9GCdKimmxRI4rFdrKmk1UKFgEs9mm52impsujWM0PspSdAC7kHgxJuPqo4N45FJD8S+fkpwqob"},{"sal":"fqq5vWyIxtZ6u+1XEWmsYw==","iv":"+YyF3g03OdIijSWx","datos":"E0717XUTHnnqBqqO8pzJIQcfeXNaz3b0aL5k9F92ZDAmsGDelElZF4XbqJTaHciEej+y6/zfoEhJsm71LEMYS4qkYeBI8WGvjCFJSPtpFtFXItA2loXkZX1kqlaWJec+XrGH+0UlvgUC0Y1AJ1J/hVWH80/MI9A="},{"sal":"q4GuLAAMVwRjba8hzplCgA==","iv":"3/dSvQk3V3zA9lvS","datos":"w5a1hldSinUqKMgH0AVuxY/qCm5znmj70WEXsiRySKLjaGMR0hY7ru0DX9/rV+d6j1B/9B6hgQ1m1FtMc6QtyVsAsxGFyhaqpImIiG5LpAqvsB5J6zZQIXK1GJVxxg3w/bZEgVAyi7Yz824cUl/gbeS6Zs/CN9trLLugLPmnRJw="},{"sal":"YI3AStLXIZP07pjJzypjnA==","iv":"DBMWXQXHAlfDpq4b","datos":"1Eq+zvEfLzH/HynL4cxQIxuxQB4drtEuQhwBvw7mqlvk/idcTOP5vTwPRXq3iRp9Wrh5Jrd3nGYKnLBGsP2uffRcmHFkm8Rx4NrLYoOOst5/O0xIXOTe0m4ZTnDJpaCes9eqqZjtb2KrPVBVQ1tMqcMfqzY5aDchMMd7gdJkPrlrsxFwB7uUNQ=="},{"sal":"hKl0CRD51RM6Vdss2qvO9A==","iv":"mid+w4HcSLmP/bTH","datos":"G6pJND9Cfk9M7qFSzu4CZEXhtdVpCtavemOlm0KV/PC+YOlLwLyrSuUXklJap/FshM4FjQSQBYBqU0qBxA9M7QE4OPzb6ySRPN9M5UiYZusND1CAQryoEgVMFKbtveXA9lln/Eg1dF+9frKScKAyOZDI1cPzrviDbst/aGUAXn2Jgo3khOP9FRjB82p2xEGG"},{"sal":"8bPFvWlIxpFYLjfETyaWLw==","iv":"BVszip+UfeN6B1d8","datos":"KcRZuYs399APxZGRpyNwTqTC9yC8Xd8nGy3KtSuaGPfG+eKi0x5tKz4829+yTMY9slCWczsxyakcOu0ntxu4RDlFzGZeA80VZA2kVbkcKkQwv6mmV191N3bHvEhMI4yTTtUwAxGX+8TzK0NY24lt4ORodPO60a0Zwm6yl6My11d8GpsPt3pD4mOhpDpZQEXJ7wIZvMxtnZg="},{"sal":"LoW8qDRjFpSMal+v2Y+GIw==","iv":"BXBajOQ9qmUxvs1c","datos":"LV3tfdvNKMzjoZ/1t50Jo7P6K1xIwKVF43+t7SMTTT8+9cS1HlmhHcRWaH9eukAv6fI1tS5MA1MCQv8XA6bbhpDnn/F3zvDqoMorD9qeWRR3fGlNBzmKdwAXQR1JmNMveOdNs/jB36ePD4WeE8L4HZ81b1ljwYlRAQxtj0861vTlapEf/ZZBSGJ1Cs+qHUqixZzDAQ6AKMP4hU6EwdA9WA=="},{"sal":"NaktQLorXlnrJp2gyOFFvA==","iv":"0n7LMctANrrPeqq9","datos":"yx7bcGqvtKGw0m+dJcNTK8w2+zyY/+uGrxi5RGB/UOVkvUED7cmgeMcn0stGw7SgH9GtV2f8RPTixKMRbSp8gypN4WMKB52cTwRXt7YFjGUTeuxu8IxBrIZdne02zIrxd0S3KABAT5w4T+uXFg+ORCn40uTrHsZMvVYuAMjuKNWpbbifvejucxg+7tHGG2QYYEM+yFnV6hIBi1Kg6YJyVHn8Gg1AvESb"},{"sal":"BTUEF6095bJE/O0LHiYuEA==","iv":"6+3iaXScx2ylyO95","datos":"gm5scnuPNZtQEqM74WU1rh6Mf6zfn75/sjqd5M72Oedj1tfZTa5Z6PRn7RCR+s4GUjurVyxy3VnnZ61KtsX95cAie4j+3ANz3w0WV7ntVVY4cXywiO2vZpJ4Q4klaCHyVBmWTaZvNqS7OvznosoxAKEX3+gNTpfUAprZTTkxChVQ4ZLyyrHjHF2mQD5XOvqkg0ASxxvOCPpGBMTbQ38K2obD3nTVkZnzHozkL4bSarU="},{"sal":"JDR4+05RE5k/v3i3k4kWaA==","iv":"wARhGazZDxVx+tEw","datos":"06oIxjgPjBHyOChLIKJcGL6QEyhtkGZR72nVwvjVjdGLx88jV54hPKdwZOXM5uAvo66fpmFtjorUcITE9pX5pmQ7mKQk0r7s2GJcgHD2BA9mNEwuvxpgHCT1dcaIJuwEBrANeZ2hPEG1Q5SQeS8HlfDymHJfc7mhuyeMuSwdaWhIl8FYXFvWjJ6zr83CZu/fcUqfNUnNKT78LL2l6E44uXA4pb7m6yKUWbgTizUU37dfErCColKo2g=="},{"sal":"pewXRa4fIucflw1DuylgaQ==","iv":"dsBvAD6hFuCQMN3W","datos":"bRNCJjqzeojl0qmtnCT8buVxWxwvq09rmSZvOvWxIGLNaPOwO90zo3VkhQTp8Xr1JJmEVNUKA80aBgkH4Xw5RSi1L7tOvBnRvMs+btSxFRVXo4nfX2HIJYDMppx/BfzpxYg/NHPExYwsFvt9bR7WCZnnef42LS2puJD/aeW90D7vlwONyyMNSjV51rLU44ZgXW3Fz7pN6RQ36BYK99IvXvVG+gOXwGLnEgjDWfD9iFISxDPeVCjPwfJ3HpJZHQAm"}]};
+const DATOS = {"titulo":"RoadTrip","fechas":"12 – 16 de diciembre de 2026","bienvenidaTitulo":"Juguemos un juego","bienvenida":"Hola mi amor, espero estés emocionada por nuestro viaje de aniversario, este es un juego interactivo que estará activo durante todo el recorrido. Las reglas son sencillas, pregúntamelas, si hiciste todo bien, al final del viaje tendrás una recompensa, ¡buena suerte!","recompensa":{"titulo":"Feliz segundo aniversario","texto":"Cada foto es un lugar donde estuvimos juntos. Juntas forman nuestro 2."},"dias":[{"id":"sab","nombre":"Día 1"},{"id":"dom","nombre":"Día 2","abre":"2026-12-13T05:00","sal":"qGrJvNPdb5HIunU5","huella":"U/1mKsCHQB53N1gN3DSRv2lVsONitiPI7xWiS2Z6Mpc="},{"id":"lun","nombre":"Día 3","abre":"2026-12-14T05:00","sal":"/eTolaIsn8w1SD7o","huella":"wnUCTCubSUWSRz64/tLaGtAM8kZpaHWHbMkvgVfwtMc="},{"id":"mar","nombre":"Día 4","abre":"2026-12-15T05:00","sal":"4aSE+CdZQFKuSiqx","huella":"D7VFuG2xRI8bEq5duG9XLc+2k83kY/vgl7/OwOKb10E="},{"id":"mie","nombre":"Día 5","abre":"2026-12-16T04:00","sal":"b35cG5sAbJmMYOiM","huella":"NXaLflo0Y5bBkTNufKj/LK4k8iHG8iYdjZGKHI7DjQs="}],"iteraciones":60000,"paradas":[{"dia":"sab","pista":"Lo que más disfrutas hacer...","escena":"ciudad","llegada":"pie","letras":6,"sal":"JHJogsRsew1nsEj2ZEvWFg==","iv":"ne/7FhXRinSSjDRc","datos":"HiUSrPGyE16o8ATM9UR5UhTCv81/O84BQUrNZoMUyn+tMnJu6reGkiilB48l3l9RLHUojy97EOIssVW2hOdNdJlydSCELOEgKhii/Me4EQexMD0vr5XouorwO/xi1iiQztPvY37vhoCJg65O5VGsqatICNEy2lN4M7/5BJAlFeb9LC/R76GoHnLa2pRBGyKcPc08Q7BuXo6YUQ1OPZtuwnMYz2NLFNmN9vwcnFHbee2JoWekSNWrGCkpRg70cg2niRt0NgbOyDTMVWy7oRDGGgpozkObbDiT0aOUPpj5uMlKXWMBSy1QyRAd/jNGU8ckFbcGxQDFoLvBcacglqa2uvrw2ujXrsIeb7Q="},{"dia":"sab","pista":"Ya casi, pero en chué","escena":"carretera","llegada":"moto","letras":8,"sal":"CFpygyxYq4PGc3Z1rNpL+g==","iv":"RyqddGqleAtPhGyU","datos":"ptrG5TBLgieca/YuQkOQOdgxkgmGSbIQk8fKe3wYjtoVFBMQdyTWlq3zKRkDzSwuenst/sCjOM2oOI3eqnS8UYnjy4i/W5itXqSdIJQii9T8yq+K5BIbfDCsBmI3L+QkYJJAa8wKM8AoiyiE1gDp7UjGk44lGMUmNYrORojsAAZFW3lcRLhntXr9tU7VWIVqFe/uRV1A71D3jZQer992SEo4iDVGPvw66AblBiwPy7st7hqXIkGc4HrTTDFd4ijSegRAWG9+uYfVcX5Yon1rliHN7XjZ9kXQ0pObnwnjyr27t77Veay1m5k+0K2GBWSY06t6o3Nb7ObznQwMB0oTfnyRzlm6tgi6ZiuENdW8PSMFe9U7QuQ8Xyoxh6zg24rhRk/4wA=="},{"dia":"sab","pista":"El escenario que comparten el Sol y la Luna","escena":"mirador","llegada":"moto","letras":5,"sal":"1Tk4z09s++NbB1E0Kv1//Q==","iv":"lW+TeNss18tyqhjl","datos":"f818cehaobHIlrF/3XeJ9bSnODfJntKP+sgxlfyGz2eko+xpzzil3RKQYUUxDO8Gn95HItDSal26lr7yOqvinHLEMCXEF/IxQ9musw1HPBPkgW6FO2cpecc6/AayJJidOYvva3rWA1cqMsBZ0UGrmAusmJcjpHBt/ppcuKaY/oYU+6PVaWooaaU8fYF8+JC5aSPkRDfbThjC1nZe73TAoGN6GK3FDFYaWgXJrxf/PwtWqrobCyJKz+XjXZKYVdFrxqmtF+NPxURQDbS7QpsF26A+CuiMCMBKjH6K+kpDZ5WorwudWz3sofVj90KyA/roHyma9wIfHsX4jtv4VVZXIiA3k2td+56Ym2oDzLl3F44UJV1/VTmZt69x+jD7hE02kFbZSQ=="},{"dia":"sab","pista":"Qué hambre, aguanta un...","escena":"oriental","llegada":"moto","letras":5,"sal":"tZ5wn9eLB/TmnzhqQ8SPsQ==","iv":"YYu210LMk6/TxTBb","datos":"R7aWjnl4a/QgHyf7X7JIVuxPvDW/U/fv3GYKIW6ueHZiF2yLnUGo4SRjmbr1hfUNEHVql6v/paI1zldqOMivdm/sloHi7bLaWup1wdVgnlT/3XnX7gslpt8Mt3ynE827nuURIugBQsA4mqSEA7KFbk1Ae5BTRLv9ZsUwIiX/8mO/0uT4VTJ06aGDLgSpV4oFq6t4mGuze7oboFrnzLMPkTgL6g2uPZuJvc5O1bWBiA=="},{"dia":"sab","pista":"La ciudad de noche, desde arriba","escena":"torre","llegada":"pie","letras":5,"sal":"fpJn2WlV8MwXAleY2D4INw==","iv":"inYknAzxxD0ga/d4","datos":"DFCpRnDRVK+l8BwQ5ubFRivCnETAyyi4GsBjmwrkkHENnuSH/MuIHHk6trNkKzj1I5zwKiR7IE74TyQ8oIyKFfZjulSaCrPp3A56Hb82Q1iJnK9H38esilnIJUWvji1VR+xEzJKgIdFVOzYyO1maESoMzZ79Vjxi2ClYshrqvJx7ZzxLQU//7rcyJaTx9p4siWZVcOGHVTmn265tM2spC49bZElX9Z6ld/rSmT076GNaIORcamnok9IX7JsAwYALQU6PJDLR1f0w/AYPGPmBjgfJGuAByho1j1S9s99FVV0NdmRPMXvtz57GVXHpAg=="},{"dia":"sab","pista":"Pidamos solo uno...","escena":"terraza","llegada":"pie","letras":6,"sal":"8kF738A/I5fuwdgUFCylpA==","iv":"WjRCchorfOvm+C5V","datos":"+RtlF3vaQRJ+/896YNY60EWtO9BsyArJ2/Rkd6DZIfpvGuYZObMFoySRiUeguuXPZbqzOwtzzQ5WRvdbC2Kpki5R60+z/fQjYh0kRFSs+pVJ06+y241IyjzbHcd77SzYRXMhUbb7XfKmZ0bumUDsJUHN0r8wZ4z0i1b/d7mGOppA8pOT6aPPKsgRDTQ/cYuYxAAlDNH5ArJf5j/YEYnoPY9f25dW12g4pqBQ4CYT8CF/4UQfwXYUzxB6dAQrtsNQtz0FGQry8rtQYEw6cyLwoHKPmTFkABij3NQkaFhUI8/jZqOdFKKKo9sKSbToYwP6bcFzsoDjUa2MZybvTdPxjRQh2CEqIbWNI7KprGJ0e51y1RFDRwzIK7AHC1H6Zdb3V4Z4ZMhA"},{"dia":"dom","pista":"Una flor tan bonita como tú","escena":"orquideas","llegada":"moto","letras":8,"sal":"7DxDvCU2grR6uXEMJFyLEA==","iv":"jWIqtQQ4QvLWI7rK","datos":"EElWo2Kg1GRjMhU7s2YD+lbsXbBU/cmEO/eyhxqyIXkFE6jOsjeWZvklpKP/IznqUfT6zxT2PalXbXIktzIYMJqnXGV1p29/3UX8qKSpJ3urOLvavJx3AoAEaTblmGMLEmpZ4BgQQ4LUGUvFfOT0cV8wXbdz25QYzaqdgkNhEjW6SbYOVhPBpjnZxEgJfGSBquzJYcGY14FBCy5ObjhwxPqnAJQ6rW7iWBD3nECFWCmc4dO3mibFJWB6aYAcQJkrw6U+2fuq"},{"dia":"dom","pista":"Un bosque dentro de la ciudad","escena":"bosque","llegada":"moto","letras":5,"sal":"PJWYHESin0MtCZsbpHIcwg==","iv":"OqF3Y6TXuma5xNpM","datos":"P4dQM1U6zq3+yIWgIulrREu8TQcX1jb+zDQ0HXgUevCNPyztVwtWBMZ1GLfD7KXVTSGKyjuEa4DMTjECXyaQZI1q1XnZ/jmBE+vae4rI5Gk9+Xy5csrgJ4WWDo/XgGwYfel3R6n+JOeD1OqUTgTI4skm6l84hQkvyu1TxCEuT8GZyWMxzrNeucZaGzbwlMoHMOF2ai5YOxF/4bbDhvJpJbIT+qKOMmGFlV4LFn6w45Dr1TuC754NxP08YA5oVeM4Ok5CZBicZVPQMFO7h4xEJK+yq/Bxn0ylmfMenfUS6x+KULKkNHx0imEqzqw="},{"dia":"dom","pista":"Ir al centro por el aire","escena":"cable","llegada":"moto","letras":5,"sal":"UOFRQcnZaJusQi1yhqLb0w==","iv":"8RZjgNm96l49Ao3b","datos":"BMW59aqLWYs3KYFD7Dv9geItJSxFJ4X91T0/OFlBYcoohM+YoDnS8DfWbEC8bsoPrCK8TULd3Esfy1U4t/0MDHLjc9hNyXU1YfZx7nO1qIwqFvdJ8huHvihm+ZKnkCVaEcsB72LIwElj0clQThnn6dE7p/rt4SVMOb8QhfFtI9kNIPk5bcoKiqXd0g5RX+Mh9r+1EtQagNeb4bKzeLGuxGGZf6qlKTtF0nD5+PM1zi5XtyHjqA+XXIr2SL6tF4oIVBFQ+PEZpdS/o21smeeG8GusJfDjcEXvxI8SE/PFYFbpHddsjjz/igJ6oliATCuJzqs+Wtmn7Oz7CO+erKO+r2CWbNP7Bg=="},{"dia":"dom","pista":"Almuerzo junto a la catedral","escena":"plaza","llegada":"cable","letras":5,"sal":"WBW813V+wBihY7mzRIA3Nw==","iv":"JuTmxL31k09tH9vf","datos":"PAcXGDG3twYTuX2VYYulE8DL1PEHz6OYSR9QtRt5ARYmnu2YpvX088KZE+3ASvd6PI8bGsLFJwHLoBPvYM56x6ZRgZzFb4kS8Vr+b6vjs5sC0MQakuGM+2w151SS0Fb57F0oMH/ZgNdtWkoepFgLe0bIFLoV2dk/XsOD3GmwLWveym4gkMjZq+bxKu+mPry4axbyIylRA+gFhRhdZvntUWrkCrYANA7bd39d4rw8Yf/Ul4RwLyqj0yePcWrNr9fQ+EJyCFhMy5llD33DauYzjfVRUO51MlfuC8HF3/zt+c8JW6xo5hHA24hctKR2ItigVNowXFBwEVjNRaMw0teSnig+OmZy7aXt6JM7Eh/5FQeGrNcRkpcbfSF8"},{"dia":"dom","pista":"Otro atardecer, ahora en un piso 23","escena":"atardecer","llegada":"pie","letras":5,"sal":"YHtaap6sMuwYRetCuxDxKw==","iv":"lDRE6QXcjVLBa4AH","datos":"xUGCF6fVNyubX6nImMkW5HljjZGUITX2/0Zw+LmldpVnzR1osQ8VV51wULmPEMuEa6GDAt7gcvIYGxDTrzXUXg8pgCtW2TMCe+rtIxy/UjhH8M4fbDnd79X5LHIGwl3ZtCFNLtoGerdCj6VtaVVjdXWPM4iPSnE2pBp1zd+x5triM1jR0sL8TKmaVGA/YcH2G0YHa836mtpkxToC1Wl4IrEKnLsWwv8OIDV+nuL+ECyKcvOv88S0+qnntbmgDA3OHdtrn7woEx50h75IkEgeWdZNZ7A+qVMgMS8SMq2h7kjPscgB1S+mHcsl2ULIZOZwxaWfnZmkwQScag=="},{"dia":"lun","pista":"Todo lo que alcances con tu mirada te pertenece","escena":"paramo","llegada":"moto","letras":5,"sal":"qurTP53C+zZWfl2649vtTg==","iv":"qQFi8GwzJ6pFxQAN","datos":"MCN5Q59CVoGx9iNgdUwuKrXsuShcv3dmpa4omaPCRsgqmv0XCbgLOLTHIn1KCKXa5PnQP+AR7SMtnNwRF8tWTC0F8hn4FMkhF7i5qK1HM0b1DO9a6wIXPG7Gal2Aj8/Monow7qqvWvhWF3OyzXCAg7uiE1im3mc7rfZ3i1FddypP2kCvFPdpRV9Up7oSmxMMrW1GmpBw/ZUryVwKamXp/PsLiLH/cpoevk4aYSN9NRtt3JvZ9zPKRlICnoQ6jF1ebwXtc4XeNYO4uKGPUNjtP/b9"},{"dia":"lun","pista":"Un pueblo al otro lado de la montaña","escena":"pueblo","llegada":"moto","letras":5,"sal":"zXLSaudNazO671FFXA07Rw==","iv":"9v1Uezc7H5BnkrYP","datos":"Axp6cxgPHnmQoQhFERC6CkzHebZ/Wel+CDW3aaXewB8gOPQH3bW67pRNdG948Rix51oo4lngZ8UK/c+pg/75RZgK2JCxzAPPSDqegHToZM6sj07KKktiqTDflnmPeh9kMQRYUlsKDGpbiwffb2LhJLilkobyBaANpyXjvRqaX8GTzoXYx2PNKvSzAG5L10qMahpGNr9D/jv9qAHN8sHG5e9pZ7tx5tVbGou4+YBHKKYOhb0mspf1jsIlOdXmx7YX6fso5pfSkWP5bfM+YgjQGmwHViUswOs5qieacLld5Tal7eW83S5GXRo="},{"dia":"lun","pista":"Calor después del frío, esto parece terapia.","escena":"termales","llegada":"moto","letras":5,"sal":"NoKVMTfehG1m1lbxrdXiCw==","iv":"fZUrDj+of6GydPE7","datos":"LEn8e9O24hXenaThs9rvzq5zz6owGpDBCRey6abpQwAqCM1GvIsn8canYy1J+lPSLoZHbp2EzrAW7GK8WcqGII56yXeNXGvjnDUAaQkSYklCHLB5zLPPk5WwmLqzRlYpe8WzA4Ebf+o/Fe5k6vdu2gABPEqIimAvsCWVKbDtj6KGLnqdg/ZZQY9CEcpswo2iNP/TIL90Jd/UGulCogJioLqf0tUn3bW7PHBiNrRz/KQk9VjH16Wn6V3USIeeL+jmtooT4+286i1L+kQQFHCGSQj1b005kAp6Ro+NWE8tp2RZ/Q9NVDLf3HMc97RchY0wQfJv5ID7LLwsrcvXdJeBubQaBauOt40ZNM+0ReAD7k4LBlH8aSQhkUYJ6coplCAufWrkDvyB7WdLg5DPMXs3FTRY8fQra/dTCGBvWMc7IVxo3goLA7Y9lJhGMWGrWyU7CUVp5LXazw/rEeSorLcjf0CU784f2uNgsg9kWyHSZD15H+qER3DE4iteEgYenLPsAD4jGcnu"},{"dia":"lun","pista":"Si tienes hambre, este es tu momento, nuestro momento","escena":"velas","llegada":"pie","letras":5,"sal":"vlVUHoWkjfHRTRgEeXI18w==","iv":"t+NKw6vZp+yTEZTB","datos":"g8YeXxdCcFEap3LRYKfVRr7yU0wr3PKKzgbmm8twe9rDZLesRHgu46bPCxezUKbHMd04n1H04bv7x5oXLgZjSYLo3COszNXd7zET9YIgyLQtr7Pse/SBGRJWF0agvdMN4B7MP9yg8zcXShJZ3va9Ni8DkG+ivJeL89vQtCTSOwibGI7t6ibZcTe9M0mHx60PIR5vQX7q+TRmvTtDHzGQsdlKnZTAziWXIunuXOv0lVkytAYvnHIibDjwe0VRxow8ZjIrEk1ct+xt9qmXPj2e8M1ZDafjGs9vNFvkMuuhSzh8Ez9jqcXabEX+"},{"dia":"mar","pista":"El punto más alto del viaje","escena":"nevado","llegada":"moto","letras":5,"sal":"UV+FBO18jiBSIeOY/Bbcrw==","iv":"e6RcHvQHqTq3kxcB","datos":"CT/mMS7pLyxHiu7qIhdDDE+gQjWjhMZ0XTiK34sNWL/L6o8i9qqQHXY+rBKqGAjwXCpzjTtuMcAZF2uCCVQNkVyI2NobZMWRkTZWiQ4RapOa60G7eSaQs9DlgZEEouu6ed6EKXtiPY7gTJMVIFjQv112Wo9I/5XFIKG2eN9hqYJ/jLpEVm9o9QwGfEYaCsag2slKhNEa8i8/gH6aNyHn5baxdzJ/Jda+vHaE39TYufh6AjhSq+lTBF017Zr9aZc8AH5gbKE8VZvd3MUcFOKciwtIvywdmKcl/l6GVAnRguoq75k/TXkAn1Y3MjEE0eck7pbDS4PDD/cO6P7sy3RbR5X7B8IdM9h+CdBjiFi5noHJfqLqfXcVgAKzMJaAk7Wje3jSzauYrocm4EfDn/7TTbd8cIoFRWq3NuTaua/mja0H08fABNA/Jak2RdIbepYyBFJwXehZqcOVUaUzc2SseXCP4TDNH1FqIzz/Q3SGzqk2KUowQhxOl3ZjVmnzwx5sCOu6858R66N6k3l2jCYJTqpyX2ba0RN22/0s6MSzKrPliol8KZnPdS9+bjnoM2Fn/NGiEvW6prT0enKghXPIlG/XHSYgQdizCVmwbjQf1dk3"},{"dia":"mar","pista":"Una casa en la montaña","escena":"hacienda","llegada":"moto","letras":5,"sal":"h6Bq1/uDARbG++agU3/7tg==","iv":"qFMPLb95vUhzTVib","datos":"AWmJ+3JPYjZmt+VzauvfTcC2T3JlpQWFWH9z4YxqxuoZi0qVvZWngzFIQ+Wai0BGkyVlCB5wb+faL0Dg+HhxuF+ztX3kFlA20N7Skz1zR4RW0/O1bac06K7R34L+pJRYqMsuyYY+1hOYoriIlxzPVbCVebLpPq63XovaSgmnLobyfRofcQ2xtNKN2yhq7xFMzbzKrwcwDwtG8vOTtpd6/zeLXMUO69wdhkagv9cKxHlxjqrz5E/N3hiTC7Zc+QF5kn9fXBYayEw3meEXUEVUi5PEE9Dz/49cqGHuKA1cWTRhtTcdAeIiTx/Ec4Ogh04Uk9jg4flKByz2YR5b/9tlmgw60P6g1op6E7HuLVu2TOtgvEWaNBHdjYIzEhDol8K1yy6obrMkwE7Yep//mduF8w3L+w=="},{"dia":"mie","pista":"De vuelta","escena":"hogar","llegada":"moto","letras":5,"sal":"hybrZ4/mCnb+orv5YByzLw==","iv":"wo9gTcGBE7BGdFy8","datos":"0YuFFFoPYUiJCgnLTuKX79PLLxIY0T3Legrpycbsu4PwJOr+s5rkZ2dxQglwD4ONbGfpbkYK8SFBRnlIFNM8I1g2C4NlflmwgfeXvhjp5PZc9tQPdJXUfzWEeaqZ/VApNrFcO68ZBHnxQg//NJQADm/+Jn7xXc9Yr2VrG/EurBOtaYD6GyqVnIyu7ShTBvAtQoWhDjO//5CeDwZXpMWXFGOCiGxho2IJc/qynmHFiCY0OwXufz5dnZze8j0LT2ePkZlQ5KX134qT5Uxe0WelrzspJVvmHbmlogwHkdYeph1gAnADflBXEL7abq98abbLjjGN662KgjTAhWW/qN28UXSZHhSUOiuczoAW0Q0I8hnESdEP7PEW6LvVsJd5w+338NqziuSLJrY32JoefmC20pP7mDeGzuQtuxhVGRO5PY2AgHK351yQHCYDNsiorcLig2vkXVCYj3yiQmqyDY8vZBT1ymIfxLufMK14JVRS2z0dyEGgP5W96JYsfodkzQLKpf9s1wOb9kxv6T4gz8mI7qKf3upnVl+aU6LIGqrAAMERU+k="}],"rescates":[{"sal":"610l9CvaSiUlUXgFD4UHoQ==","iv":"yIZrtSgB0DJKEZ3L","datos":"26YwdBptLApy2ihsSG37G4C/1Jq57oGS+EIK56z/uOc+ZE3/eUt3k3xW1Wrr5bND"},{"sal":"M+rDVmu6GMmK+DysI4/A8w==","iv":"YmSn5JV67e4rMfzM","datos":"lv3ESFGXa8eV8ztn5/0vRVQOMw6uS6o6dOYHRIPR/fqJ/QdZ7VkO+K5zj9a5LiSvv0IcYCgT1vjl0yo="},{"sal":"C5tpw+7MtR8j6LJhk1rOjQ==","iv":"fWWOk+5WwxvJUbz6","datos":"elzlhxbpeXN/Ym1YIpt3sVR5rc/AxJwQm/nw5qsHFEzlMGfYYLfw5fUxT4EYEYRC6NYeAttSGsPWtTtI+i2xuxc7fw=="},{"sal":"koKbi6xD1GMaapYq1xWaJQ==","iv":"QkHsJLjYuF9DG7F1","datos":"/wjl7s+YNTJ47aAFXPBXqS5cLL2zGxmEex/XCBbUSNW4BT/O0ON72CtNSDwqGoo3Lr/pyNA+bw6WUTXgYv8bhPC3vbhyx4X9xn8l"},{"sal":"pDxSwVhx/wyW75RSMjXZrw==","iv":"0K1BNGsbf9pIQS+V","datos":"aLch1O29utcadOg7KmJA5RSwwMcu+hCHD0sAz7RQESoBFgylR/xLfauwEhF16Nev2bCkjs720/Cg5gvYyF1q0XtLMEh1bcqPy+Jp0qnfpzac9oM="},{"sal":"NZP7rQyIepqw50z4isAnvg==","iv":"xqvJUW7YR3bJzRYY","datos":"Yj0g/MtRM/ZfCG297vD0CfMtLiIYSKMpueMkyZx8g20hjVw0gE2NTMznLrA7gIaEdfbCKCL8GOPA4bOeE3O3iCKIN7NpDxRPOlY+shGvET8CEDfjuw1d6CnXess="},{"sal":"J+HgRlj0OxRQAXsRuwal+g==","iv":"Dj0Sfae8lypjbTSH","datos":"eqnLzjtfBmHPhWsooO1aVos+DkCbIcBjV/HrEvd6MNMm5dU4Pg5Y+aVkz4g4FRxF/4ovr6WteIxnuOjChoszbyZhWGl3IlT1rQx6ed5Qlu1Y3vSvFrlXcqSY/PZoVTJ8Glql49xqQg=="},{"sal":"o960Dc0gkZyDNnvoU/Y4MA==","iv":"UxSeAVcHMqcuXGjt","datos":"E3aLd0uCVyvtjQJCLdzrMgy5vnSbXtQPzfOHIlnVfshDaF0NEXtKxSVdXB/nZcT6Blr6UEXHSo40y/tPMfkqmSB+IOauLYrrDJ9N4qk8uT2RYkhoXGAil4rXGj9VBScCCS/ISQy1tOXGG5aoLrVc"},{"sal":"GNPMeJ9CfnZI7jhyy/14gg==","iv":"n/O2kKlUT+4tmKqx","datos":"LgQSK5Tk6j97Sl+zo0q0cWTLbBH2ZG9FZMJLeLignsjfA/CidNHBNoADOb5vrT4Pb8I4bEA+bGPKcuYosfr7lEIWCCyFe1QRcDolekWfg+AFa8mdXD/luuCKOPNY2mKjtc1vTsSyWSihDkNRs/72UErXyWukZyE="},{"sal":"TTrJxX8KZCCsmsNYMRC1rA==","iv":"myPzb1eQB/D0SYB0","datos":"TW28RwsW3n/aWmF1yunQC+enHQ4B4dxW5S07ATFd7xnyeRYF5T2PDoHUZQ5BE9/ufXXQoBvx3BhiZ5mVF8ZouEkx+bv6DC27zNwmVPhnC4YH4FwN5OVpGul7M7x1Cpa9GxMzaCAKHoAtElMxsIZ4qtuc2G75MxGY3hs2njfpBK0="},{"sal":"SzLC0zNcJNbyxVMa2n2erg==","iv":"3NN7Sky+BukxZxDx","datos":"ijWEq3plJEaMPa1AAvVQ+DhGVq+frjHPlqAaZ0VQ+B/w+xC5u6Aq73sa7Fc/wjjsJRD5GV9BsBmrBpEKonbQTHpxtqzg9eE25ItXzR3wceazkznViZIRgUJCp/dBfrwnU1RVldIAhLO9nqYnHWVwP1d60npxWdtJUuFSlX5EQQKUyJT3yN3Ewg=="},{"sal":"A121BLjO+6kY481jdOh06g==","iv":"yUNTfiCEJraydmQo","datos":"bSl+sqFqhMGNtI8xiZuoA8Vb1LABLIwYAxnnlV7ikQ4BZmhCPut9Laj/ulAa0kRiO944RJOR5Z5+7gj3Qprr/KR3MoY+9/Mpd+br2nFZs9aRHkCkLZZo0/+weePW4PGqf9VJzjx9p7N/dOtuKqQaIAk+zWiNJIZslblUguayzlH0tNo0TA+evM1wJ2k4XuvV"},{"sal":"qKRMx4qMP+F/f6qHL7k7DA==","iv":"sDyvtvKSZJx8IHsq","datos":"vhXM1uE7XUVuttuNp2ygMmf0rRtiV1uZy0b4cXNuncvPqrhlmubmTvuXp/hR0RRpbZFlxwBReHc5IRQ1GMLI3trcHcpUQy/ijsUr+we9A3joDmp2+wZJUIx9cCm0zOZhTxgsMRipeprQa5oXz5Nnzbv5A5nrk/IdisUAhq9h/fUYEqqcZ7hDrvG3fXmlQF0v1YHMVgr/3zY="},{"sal":"dmxWbv0DCYSeoyGccrzZEA==","iv":"DlU54bPoOB5j6g0G","datos":"Ok7iyCeErWwEbYXQ2gxBbZRUlmGZ81VQXwYzro9aqnLCmVkyQYOrBJJ0VrqVNvwfocR+gFK5bsTOUWtsVKkCQMRoGR+k8nFlNzfAjsTVuFRC3IcXflc7MW0xOtpnnhkUp7gv7Y7fB6qtB18njpJsiw9KZaaq7OBQzusO1k+HRUkBn5bGcqRS4Uh48IHiGGT/a+xb0UghPpwWQY/sE8upOA=="},{"sal":"QxlpwiL/ZaxjO1N3DCaabg==","iv":"VYKrO9a2I3YORys3","datos":"pqWYdiptYRykAzOjIXTAT8Ze7uQ4FGlTjO2GnhwCFxFVG1JCPm6rmOvhl7VSmMFJh3Ho3na9My5sxwsFXuzRc8vmd79K+hUZM3w0w7tV0Dxy7jRGekVM6jOkm+s9miTripnhmt8eIkESNjjVQJjjTFqj73HKbf/nQxu/u72lKZNm0sc5tX39jmwRnPXEbLcK3vmVyUtFcBZjVrKThwpf//DeKc1agg7a"},{"sal":"86MvNwPSMzx34TIWbvbkxQ==","iv":"a7dzHHSm1WbvZSmJ","datos":"CCKIIWdHv2Mw/aqB+yWwtoYEOJJVyM7mK/XdSxIBYGETdHeqHfxoFs5Y1EajLIX1w2vAkt5MvWTMehDdB0FiapIaRrDZe9zmSb9eU3YAcO6BR524vR7HffP/GKbulVzyfvrHFUvoyIc54YJzEmL8nWV1ILINlIprj3NV89v7RNZV1MvspQhah10e8Z9ZUOO6JmESTnbzu6YoWT8BXvp3AtIqQi+5TjBNGb59xD8/cQM="},{"sal":"fGftsd7LivRCiMKKlB/l1Q==","iv":"9PqWfrPY02MecLpZ","datos":"erUyYOdLGfpQGGpPzFYsC6nRSBxTFIG/AkRnox6xO0rXQ4a3L0XuxYVf9bUQX6hzsJYDV5h0D/zT5u/l48uSEZBZ6kF5W2yOAKUpRL62/otAb5pke30nGYIL7ar1H+gdIh7OK2WLNOUb42FVNeJ4RH0hemeFmdE75QmnLrZOtirwXj6WPIeNPyQhdqLnGgEDjGmv53KI1QNJh4oUJEHB3xBiVa81QfK18dg7b++qHnwI1eP3YzFBUA=="},{"sal":"mKTinK/3E9C7tQeK8rP7Ig==","iv":"WQDNd5FYkgZnLe98","datos":"Nau1bI1+b0cua7kPZVu1LIoxqOuKmObkN+JwoIcCwUc0bSdOu6zyvil75DspkAJFm77bU9TWV0r5htoZLSlALTJd+L/YqY2Gow2XBnCwU5O36GZ4rL6MoPgT6eZa4uUft1N7PX2bkq+/Q7Q6+5ZPN0kXIcDOMOtqEir+rJ0iXoCqmiSWs+9um+tKg1mWaDA7yLmkHr72JHPuvpTKj1ahfLQaQeGrYaK5yv5nYP+0+eV7qev9apOTYBW4TMxNbRFx"}]};
 
 // =====================================================================
 // Utilidades
@@ -885,6 +989,89 @@ const S = {
     ["#f2a33c", "#3b7fd0", "#ef6f8f", "#f4d35e", "#9b5fd0"].forEach((c, i) => { P(6 + i * 7, 14 + (i % 3) * 3, c); P(7 + i * 7, 14 + (i % 3) * 3, c); });
     R(0, 26, 40, 4, "#8a7f70"); R(16, 20, 8, 6, "#6b5442");
   }),
+  // Pabellón Zeri: techo grande de guadua con linterna arriba, columnas de guadua y piso de piedra.
+  pabellon: () => hazSprite("pabellon", 60, 42, ({ R, P, L }) => {
+    R(3, 40, 56, 2, "rgba(46,26,84,.2)"); R(0, 35, 60, 5, "#8a7f70"); R(0, 35, 60, 1, "#a39a8a"); R(0, 39, 60, 1, "#6f665a");
+    R(3, 19, 54, 16, "#3a2e22"); R(3, 31, 54, 4, "#4a3c2c");
+    for (const x of [3, 10, 17, 24, 34, 41, 48, 55]) { R(x, 19, 2, 16, "#c9b46a"); R(x + 1, 19, 1, 16, "#a8923f"); for (let y = 22; y < 35; y += 5) R(x, y, 2, 1, "#8a7a34"); }
+    for (let y = 0; y < 16; y++) { const m = 12 + Math.round(y * 1.2); R(30 - m, 4 + y, 2 * m, 1, (y >> 1) & 1 ? "#9a6a3e" : "#8a5a32"); P(30 - m, 4 + y, "#6e4a2a"); P(29 + m, 4 + y, "#6e4a2a"); }
+    for (let k = -4; k <= 4; k++) L(30, 5, 30 + k * 7, 19, "#7a5236");
+    R(9, 19, 42, 1, "#5e3c20"); R(11, 4, 38, 1, "#b5844f");
+    R(24, 1, 12, 3, "#6b4a2b"); R(22, 0, 16, 1, "#8a5a32"); for (const x of [25, 29, 33]) R(x, 2, 2, 1, "#3a2e22");
+  }),
+  // Árbol grande con volumen: copa en racimos con cuatro tonos (luz arriba a la izquierda), borde oscuro, raíces y sombra.
+  arbolGrande: v => hazSprite("arbolGr" + v % 3, 30, 34, ({ R, O, P }) => {
+    const T = [["#1c3f22", "#2a5a2c", "#3a7a36", "#5aa04a", "#8cc860"], ["#1f3a2a", "#2c5a3e", "#3c7a50", "#5c9e64", "#8ec88a"], ["#3a2a1a", "#6a3a1a", "#a8552f", "#d9893a", "#f2c060"]][v % 3];
+    O(15, 32, 11, 2, "rgba(46,26,84,.25)");
+    R(13, 20, 5, 12, "#5e3c20"); R(13, 20, 2, 12, "#7a5236"); R(11, 30, 3, 2, "#5e3c20"); R(17, 30, 3, 2, "#5e3c20"); R(16, 23, 1, 3, "#3e2814");
+    const racimos = [[15, 13, 11, 9], [8, 16, 6, 5], [22, 16, 6, 5], [11, 8, 6, 5], [19, 8, 6, 5], [15, 4, 5, 4]];
+    for (const [x, y, rx, ry] of racimos) O(x, y + 1, rx + 1, ry + 1, T[0]);
+    for (const [x, y, rx, ry] of racimos) O(x, y, rx, ry, T[1]);
+    for (const [x, y, rx, ry] of racimos) O(x - 1, y - 1, rx - 2, ry - 2, T[2]);
+    for (const [x, y, rx, ry] of racimos) O(x - 2, y - 2, Math.max(1, rx - 4), Math.max(1, ry - 3), T[3]);
+    for (const [x, y] of racimos) { P(x - 3, y - 3, T[4]); P(x - 2, y - 4, T[4]); }
+    if (v % 3 === 1) for (const [x, y] of [[9, 12], [20, 10], [15, 17], [24, 15], [12, 5]]) { P(x, y, "#f4f1ea"); P(x + 1, y, "#ffc0d6"); }
+  }),
+  // Decoración del suelo: roca con musgo, tocón, tronco caído, hongos, piedritas y matas con flores.
+  roca: v => hazSprite("roca" + v % 2, 11, 8, ({ R, O }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); O(5, 4, 5, 3, "#5f5f5e"); O(5, 3, 4, 2, "#7a7a78"); O(4, 2, 2, 1, "#9a9a96");
+    if (v % 2) { O(4, 2, 3, 1, "#5a8a4a"); R(7, 3, 2, 1, "#4a7a3a"); } }),
+  tocon: () => hazSprite("tocon", 10, 8, ({ R, O, P }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); R(2, 3, 6, 4, "#6b4a2b"); R(2, 3, 2, 4, "#8a5a32"); O(5, 2, 3, 1, "#c8935a"); P(5, 2, "#8a5a32"); R(1, 6, 1, 1, "#6b4a2b"); R(8, 6, 1, 1, "#6b4a2b"); P(7, 4, "#5a8a4a"); }),
+  tronco: () => hazSprite("tronco", 18, 7, ({ R, O, P }) => { O(9, 6, 9, 1, "rgba(46,26,84,.2)"); R(2, 1, 14, 5, "#6b4a2b"); R(2, 1, 14, 1, "#8a5a32"); R(2, 5, 14, 1, "#4a3220");
+    O(16, 3, 2, 2, "#c8935a"); P(16, 3, "#8a5a32"); R(5, 1, 4, 1, "#5a8a4a"); P(11, 2, "#5a8a4a"); P(8, 0, "#3f7a35"); }),
+  hongos: () => hazSprite("hongos", 8, 6, ({ R, P }) => { R(1, 3, 1, 3, "#f1ece4"); R(0, 1, 3, 2, "#d8344a"); P(1, 1, "#ffffff"); R(5, 4, 1, 2, "#f1ece4"); R(4, 3, 3, 1, "#d8344a"); P(4, 3, "#ffffff"); P(3, 5, "#f1ece4"); }),
+  piedritas: () => hazSprite("piedritas", 7, 3, ({ P, R }) => { R(0, 1, 2, 2, "#8a8a86"); P(0, 1, "#a8a8a4"); R(4, 0, 2, 2, "#7a7a78"); P(4, 0, "#9a9a96"); P(3, 2, "#8a8a86"); }),
+  mataFlor: v => hazSprite("mataFlor" + v % 4, 12, 9, ({ O, P }) => { const c = ["#9b7fd0", "#ef6f8f", "#f4d35e", "#ffffff"][v % 4];
+    O(6, 8, 5, 1, "rgba(46,26,84,.18)"); O(6, 5, 5, 3, "#2d6a28"); O(5, 4, 4, 2, "#3f8a35"); O(4, 3, 2, 1, "#5aa847");
+    for (const [x, y] of [[2, 3], [5, 1], [8, 2], [10, 4], [4, 5], [7, 5], [3, 6]]) { P(x, y, c); P(x, y - 1, c === "#ffffff" ? "#f4d35e" : "#ffffff"); } }),
+  // Bromelia: roseta de hojas en punta con el centro rojo-naranja.
+  bromelia: v => hazSprite("bromelia" + v % 2, 9, 7, ({ L, P, O }) => { const c = v % 2 ? ["#e0573a", "#f2a33c"] : ["#d8344a", "#ff7a8a"];
+    O(4, 6, 4, 1, "rgba(46,26,84,.18)"); L(4, 6, 0, 2, "#3f7a35"); L(4, 6, 8, 2, "#3f7a35"); L(4, 6, 2, 1, "#5aa847"); L(4, 6, 6, 1, "#5aa847"); L(4, 6, 4, 0, "#2d6a28");
+    P(4, 3, c[0]); P(3, 2, c[1]); P(5, 2, c[1]); P(4, 1, c[0]); P(4, 4, c[0]); }),
+  // Muro de escalar: pared con agarres de colores y su caseta.
+  muroEscalar: () => hazSprite("muroEscalar", 22, 32, ({ R, P }) => { R(2, 31, 20, 1, "rgba(46,26,84,.25)"); R(1, 0, 20, 30, "#8a8076"); R(1, 0, 20, 1, "#a8a094"); R(19, 0, 2, 30, "#6f665c"); R(0, 28, 22, 3, "#6b4a2b");
+    const C = ["#d8344a", "#f4d35e", "#3b7fd0", "#4d8b31", "#f2a33c", "#9b5fd0"]; for (let k = 0; k < 26; k++) P(2 + (k * 7) % 17, 1 + (k * 11) % 26, C[k % 6]);
+    for (const x of [7, 14]) R(x, 0, 1, 28, "#7a7068"); }),
+  // Gobernación de Caldas: fachada republicana blanca con columnas, frontón y escalinata.
+  gobernacion: () => hazSprite("gobernacion", 54, 36, ({ R, E, P }) => { R(2, 34, 52, 2, "rgba(46,26,84,.25)");
+    R(0, 8, 54, 24, "#ece6da"); R(0, 8, 54, 2, "#d6cfc0"); R(0, 30, 54, 2, "#c9c1b0");
+    for (let k = 0; k < 7; k++) { const x = 3 + k * 7.5 | 0; R(x, 12, 3, 18, "#f8f4ec"); R(x + 2, 12, 1, 18, "#cfc7b6"); }
+    for (let k = 0; k < 6; k++) { const x = 7 + k * 7.5 | 0; E(x, 14, 3, 5, "#ffd98a"); E(x, 22, 3, 5, "#ffd98a"); R(x, 13, 3, 1, "#8a8478"); }
+    for (let y = 0; y < 8; y++) R(20 - y * 1.6 | 0, y, 14 + y * 3.2 | 0, 1, y < 2 ? "#cfc7b6" : "#e4ddd0"); R(25, 3, 4, 3, "#c9a24a");
+    R(22, 26, 10, 6, "#6b4a2b"); R(18, 32, 18, 2, "#b5ad9c"); P(27, 0, "#c8463c"); R(27, 0, 1, 1, "#f4d35e"); }),
+  // Bus intermunicipal visto de lado (blanco con franja de color).
+  bus: v => hazSprite("bus" + v % 3, 28, 11, ({ R, E, P }) => { const c = ["#2f7a4a", "#c8463c", "#3b6fb0"][v % 3]; R(1, 10, 26, 1, "rgba(46,26,84,.25)");
+    R(0, 1, 28, 7, "#f1ece4"); R(0, 0, 28, 1, "#d6cfc0"); R(0, 5, 28, 1, c); R(0, 6, 28, 1, c); for (let x = 3; x < 25; x += 4) E(x, 2, 3, 2, "#bfe0f2"); E(25, 2, 2, 3, "#bfe0f2");
+    R(4, 8, 4, 2, "#222222"); R(20, 8, 4, 2, "#222222"); P(5, 8, "#8a8a8a"); P(21, 8, "#8a8a8a"); }),
+  // Estación grande del cable: techo curvo, vidrios, tablero y una cabina entrando.
+  estacionGrande: () => hazSprite("estacionG", 58, 34, ({ R, E, P, O }) => { R(3, 32, 54, 2, "rgba(46,26,84,.25)");
+    for (let x = 0; x < 58; x++) { const a = Math.round(6 * Math.sqrt(Math.max(0, 1 - ((x - 28.5) / 29.5) ** 2))); R(x, 8 - a, 1, a + 2, "#5d6272"); P(x, 8 - a, "#8a90a0"); }
+    R(2, 10, 54, 20, "#d8d3ca"); R(2, 10, 54, 1, "#bdb7ac"); E(5, 13, 48, 9, "#bfe0f2"); for (let x = 5; x < 53; x += 8) R(x, 13, 1, 9, "#8a90a0");
+    R(22, 23, 14, 7, "#5d6272"); E(24, 24, 10, 5, "#ffe9a8"); R(1, 29, 56, 2, "#8a8580");
+    R(40, 15, 10, 7, "#c8463c"); R(41, 16, 8, 4, "#d9e4ec"); R(44, 13, 1, 2, "#2a2a2a"); R(2, 24, 16, 1, "#3b6fb0"); }),
+  // Vendedor de globos: persona con el ramo de globos de colores encima.
+  globos: () => hazSprite("globos", 13, 26, ({ R, O, P, L }) => { const C = ["#d8344a", "#f4d35e", "#3b7fd0", "#4d8b31", "#ef7fa6", "#9b5fd0"];
+    [[3, 3], [7, 2], [10, 4], [5, 6], [9, 7], [2, 8]].forEach(([x, y], k) => { O(x, y, 2, 2, C[k]); P(x - 1, y - 1, "#ffffff"); L(x, y + 2, 6, 14, "#d9d3c6"); });
+    R(5, 15, 3, 2, "#2a1d16"); R(5, 17, 3, 2, "#c99a6e"); R(4, 19, 5, 4, "#2f6f6a"); R(5, 23, 1, 3, "#2b2b33"); R(7, 23, 1, 3, "#2b2b33"); R(3, 25, 7, 1, "rgba(46,26,84,.2)"); }),
+  // Máquina de café de la barra (con luz cálida).
+  cafetera: () => hazSprite("cafetera", 10, 9, ({ R, E, P }) => { R(0, 1, 10, 7, "#b5b0a8"); R(0, 1, 10, 1, "#d8d3ca"); R(1, 8, 8, 1, "#5e5e5e"); E(2, 3, 2, 1, "#ff9a52"); R(6, 5, 1, 2, "#3a3a3a"); P(3, 6, "#6b4a2b"); P(7, 7, "#f1ece4"); R(4, 0, 2, 1, "#8a8a8a"); }),
+  // Bebedero de colibríes: poste de madera con el frasco rojo y florecitas amarillas para tomar.
+  bebedero: () => hazSprite("bebedero", 5, 14, ({ R, P }) => { R(2, 5, 1, 9, "#6b4a2b"); R(1, 13, 3, 1, "#5e3c20"); P(2, 0, "#3a2a1a"); R(1, 1, 3, 3, "#d8344a"); P(1, 1, "#ff7a8a"); R(0, 4, 5, 1, "#b02a3c"); P(0, 4, "#f4d35e"); P(4, 4, "#f4d35e"); P(2, 4, "#f4d35e"); }),
+  // Bonsái en su matera, con el tronco torcido y el follaje en almohadillas.
+  bonsai: v => hazSprite("bonsai" + v % 2, 12, 11, ({ R, O, L }) => {
+    R(2, 8, 8, 3, "#8a3a2a"); R(2, 8, 8, 1, "#b0563c"); R(3, 10, 6, 1, "#6a2a1e");
+    if (v % 2) { L(6, 8, 4, 5, "#5e4a3a"); L(4, 5, 7, 3, "#5e4a3a"); O(3, 4, 2, 1, "#2f6a3a"); O(8, 2, 3, 1, "#3f7a35"); O(6, 5, 2, 1, "#3f7a35"); }
+    else { L(5, 8, 7, 5, "#5e4a3a"); L(7, 5, 5, 2, "#5e4a3a"); O(5, 2, 3, 1, "#3f7a35"); O(9, 4, 2, 1, "#2f6a3a"); O(3, 5, 2, 1, "#2f6a3a"); }
+  }),
+  // Árbol del bosque de niebla: tronco con musgo, barbas de viejo colgando y orquídeas pegadas.
+  arbolOrq: v => hazSprite("arbolOrq" + v % 3, 22, 30, ({ R, O, P }) => {
+    R(5, 28, 13, 2, "rgba(46,26,84,.22)"); R(9, 13, 4, 16, "#5e4a3a"); R(9, 13, 1, 16, "#7a6450"); R(12, 16, 1, 4, "#6a8a3a"); R(9, 22, 1, 3, "#6a8a3a");
+    R(7, 27, 2, 2, "#5e4a3a"); R(13, 27, 2, 2, "#5e4a3a");
+    O(11, 8, 10, 7, "#24502a"); O(11, 7, 9, 6, "#2f6a30"); O(8, 5, 4, 3, "#3f8236"); O(15, 7, 3, 2, "#3f8236"); P(7, 3, "#5aa847"); P(14, 5, "#5aa847");
+    for (const [x, l] of [[3, 5], [6, 3], [16, 4], [19, 3], [12, 2]]) R(x, 12 + (x % 2), 1, l, "#b8c49a");
+    const C = [["#b45fc2", "#e7a6f0"], ["#ef6f8f", "#ffc0d6"], ["#f4f1ea", "#e3c8f0"]][v % 3];
+    for (const [x, y] of [[8, 17], [13, 20], [8, 24], [13, 14]]) { P(x, y, C[0]); P(x - 1, y, C[1]); P(x + 1, y, C[1]); P(x, y - 1, C[1]); P(x, y + 1, "#f2d14e"); }
+    P(12, 25, "#d8344a"); P(11, 25, "#3f7a35"); P(13, 25, "#3f7a35");
+  }),
   miradorMadera: () => hazSprite("miradorMad", 22, 42, ({ R, L }) => {
     R(1, 0, 20, 3, "#5e3c20"); R(2, 3, 18, 6, "#8a5a32"); R(2, 3, 18, 1, "#a5703f"); for (let x = 3; x < 20; x += 4) R(x, 4, 1, 4, "#5e3c20");
     for (const x of [4, 17]) R(x, 9, 2, 33, "#6b4a2b"); for (let y = 12; y < 40; y += 9) { L(5, y, 17, y + 8, "#8a5a32"); L(17, y, 5, y + 8, "#8a5a32"); }
@@ -936,6 +1123,42 @@ function colorSuelo(t, x, y, h) {
       if (hash(x, y >> 1, 3) < .05) return dk(PAL[t][2], .85);
       return pick(PAL[t]);
     }
+    case "prado": case "pradoOscuro": {   // pasto en manchas suaves con matas de briznas y alguna florecita (la versión oscura es el piso del bosque)
+      const v = ruidoPx(x, y, 7, 61) * .7 + ruidoPx(x, y, 2.6, 62) * .3;
+      const mx_ = x % 6, my_ = y % 5, mata = hash(Math.floor(x / 6), Math.floor(y / 5), 63) < .16;
+      const os = t === "pradoOscuro";
+      if (mata && ((my_ === 1 && (mx_ === 1 || mx_ === 3)) || (my_ === 2 && mx_ === 2))) return os ? (v < .5 ? 0x1c4628 : 0x245630) : (v < .5 ? 0x2a6a30 : 0x347a34);
+      if (mata && my_ === 0 && mx_ === 2) return os ? 0x6aa84a : 0xb4e06a;
+      if (h > .996) return os ? 0x8fd06a : [0xffffff, 0xf4d35e, 0xef6f8f, 0xb58df0][Math.floor(hash(x, y, 64) * 4)];
+      if (os) return v < .36 ? 0x285632 : v < .52 ? 0x2e6436 : v < .68 ? 0x36703a : 0x3e7c3e;
+      return v < .36 ? 0x438c3e : v < .52 ? 0x4e9a42 : v < .68 ? 0x5aa646 : 0x68b24c; }
+    case "barrio": {   // ciudad desde arriba: manzanas con casas de distinto ancho, techo de teja a dos aguas o plancha con tanque, sombra sobre la calle y patios verdes
+      const BW = 40, BH = 36, bx = x % BW, by = y % BH, ix = Math.floor(x / BW), iy = Math.floor(y / BH);
+      if (bx < 5 || by < 5) { const som = bx < 2 && by >= 6 || by < 2 && bx >= 6;   // sombra de las casas sobre la calle
+        let c = (bx === 0 || bx === 4 || by === 0 || by === 4) ? ((x + y) % 6 ? 0xb9b4ac : 0x9d978e) : hash(x, y, 92) < .5 ? 0x4a4a52 : 0x52525a;
+        return som ? dk(c, .72) : c; }
+      const u = bx - 5, v = by - 5, fila = v < 15 ? 0 : 1, hv = v % 15;
+      // Cortes de las casas a lo largo de la fila: anchos de 6 a 11 px.
+      let a = 0, k = 0, w = 0; for (;; k++) { w = 6 + (hash(ix * 13 + k, iy * 2 + fila, 95) * 6 | 0); if (a + w > u) break; a += w; }
+      const hu = u - a, id = ix * 31 + k, jd = iy * 2 + fila;
+      if (hash(id, jd, 91) < .15) { if (hv === 0 || hu === 0) return 0x9d978e; const pc = colorSuelo("prado", x, y, hash(x, y, 17));   // patio con una mata
+        return hash(id, jd, 96) < .5 && Math.hypot(hu - w / 2, hv - 7) < 2.6 ? (hu + hv) & 1 ? 0x2f6a2a : 0x3f8236 : pc; }
+      if (hu === w - 1) return 0x3a2e28;
+      const RO = [0xa5503b, 0xae5640, 0x9a5a44, 0xb4603f, 0xa04a38, 0xa5503b, 0x9a5a44, 0xb4603f, 0x8f949a, 0xcfcac0];
+      const ci = Math.floor(hash(id, jd, 93) * RO.length); let c = RO[ci];
+      if (hv === 0 || hv === 14) return dk(c, .62);
+      if (ci >= 8) {   // plancha de concreto: tanque azul y a veces ropa colgada
+        if (hu >= 1 && hu <= 3 && hv >= 2 && hv <= 4) return hu === 1 || hv === 2 ? 0x5a8ad0 : 0x2f5fa0;
+        if (hash(id, jd, 97) < .5 && hv === 9 && hu >= 1 && hu < w - 2) return [0xf1ece4, 0xd8344a, 0xf2c14e, 0x3b6fb0][(hu >> 1) & 3];
+        if (hu === w - 2 || hv === 13) return dk(c, .82);
+        return (hu + hv * 3) % 7 === 0 ? dk(c, .94) : c; }
+      if (hv === 7) return lt(c, 1.22);   // cumbrera
+      c = hv < 7 ? lt(c, 1.08) : dk(c, .86);
+      if (hv % 2 === 0) c = dk(c, .93);
+      if (hu === 0) c = lt(c, 1.06);
+      if (hash(id, jd, 94) < .25 && hu >= 2 && hu <= 3 && hv >= 3 && hv <= 4) return 0x6a6a72;   // chimenea
+      if (hash(id, jd, 98) < .12 && hu >= w - 4 && hu <= w - 3 && hv >= 10 && hv <= 11) return hv === 10 ? 0x4d8b31 : 0x6b4a2b;   // matera en el alero
+      return c; }
     case "anden": return (lx % 8 === 0 || ly % 8 === 0) ? 0x9d978e : (h < .5 ? 0xb9b4ac : 0xc2bdb5);
     case "adoquin": { const f = y >> 2, off = (f & 1) * 4; if ((y & 3) === 3 || ((x + off) & 7) === 7) return 0x6f574d; return hash((x + off) >> 3, f, 5) < .5 ? 0xa0786a : 0x8f6a5d; }
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
@@ -1217,57 +1440,190 @@ const ESCENAS = {
       A.act({ tipo: "trafico", x: 0, ...(({ y, h }) => ({ y, h }))(A.rect(0, -40, 1, 300)), w: 3, n: 5 });
       A.act({ tipo: "trafico", x: 182, ...(({ y, h }) => ({ y, h }))(A.rect(0, -40, 1, 300)), w: 3, n: 5 });
     } },
-  orquideas: { base: "pasto", camino: "tierra", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .1]],
+  // Recinto del Pensamiento (bosque de niebla): Pabellón Zeri, mariposario, mirador de colibríes junto al candado, huerto de aromas,
+  // sendero de madera, bosque de orquídeas, la Senda de Oriente (jardín japonés con bonsáis) y la telesilla subiendo por el guadual.
+  orquideas: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .04], [r => S.roca(r() * 2 | 0), .025], [() => S.piedritas(), .03], [() => S.hongos(), .015], [() => S.helecho(), .03]],
     poner(A) {
-      A.spr(S.mariposario(), 120, 52); A.spr(S.invernadero(), 68, 60);
-      A.spr(S.guadua(), 6, 10); A.spr(S.guadua(), 14, 70); A.spr(S.guadua(), 4, 128); A.spr(S.guadua(), 12, 190);
-      for (const [c0, r0] of [[5, 7], [8, 7], [5, 11], [8, 11]]) { A.suelo(c0, r0, c0 + 1, r0 + 1, "tierra");
-        for (let k = 0; k < 6; k++) A.spr(S.orquidea(k + c0), c0 * 16 + 2 + (k % 3) * 10, r0 * 16 + 4 + Math.floor(k / 3) * 13); }
-      A.spr(S.banca(), 110, 106); A.gato(A.spr(S.arbol(1), 172, 104)); A.spr(S.arbol(0), 172, 200); A.spr(S.farol(), 102, 160);
-      A.act({ tipo: "mariposas", x: A.X(124), y: A.Y(168), r: 44, n: 7, o: 0, cols: ["#f2a33c", "#3b7fd0", "#f4d35e", "#ef6f8f"] });
-      A.act({ tipo: "mariposas", x: A.X(140), y: A.Y(60), r: 14, n: 3, o: 3, cols: ["#f2a33c", "#9b5fd0"] });
-      A.act({ tipo: "pajaros", y: A.Y(30), n: 3, v: 8, off: 0 });
-      A.act({ tipo: "colibri", x: A.X(100), y: A.Y(150), r: 30, n: 2 }); A.gente(64, 112, 120, 2);
+      // Suelos: sendero de madera desde el candado hacia los jardines y otro que sube al pabellón; bosque más oscuro abajo a la izquierda y en el guadual.
+      A.suelo(4, 9, 11, 9, "madera"); A.suelo(7, 4, 7, 8, "madera");
+      A.suelo(4, 10, 6, 15, "pradoOscuro"); A.suelo(0, 0, 1, 15, "pradoOscuro");
+      A.dibuja((g, M) => {
+        // Huerto de aromas: tres camas de madera con hileras de lavanda, menta, romero y caléndula.
+        const HIER = [["#3f7a35", "#9b7fd0", "#b8a0e8"], ["#4f9a45", "#6fbf5a", "#8fd06a"], ["#3f6a4a", "#5a8a6a", "#7aa88a"], ["#4f8a3a", "#f2a33c", "#f4d35e"]];
+        [[130, 100], [130, 118], [158, 109]].forEach(([x0, y], b) => { const Y = M(y), w = b === 2 ? 30 : 24;
+          g.fillStyle = "#5e3c20"; g.fillRect(x0 - 1, Y - 1, w + 2, 12); g.fillStyle = "#6b4a2b"; g.fillRect(x0 - 1, Y - 1, w + 2, 1);
+          g.fillStyle = "#4a3222"; g.fillRect(x0, Y, w, 10);
+          for (let f = 0; f < 3; f++) { const [c0, c1, c2] = HIER[(b + f) % 4]; for (let x = x0 + 1; x < x0 + w - 1; x += 2) { g.fillStyle = c0; g.fillRect(x, Y + 2 + f * 3, 2, 2); g.fillStyle = (x + f) % 4 ? c1 : c2; g.fillRect(x, Y + 1 + f * 3, 1, 1); } }
+          g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(x0, Y + 11, w + 1, 1); });
+        // Letrero del huerto.
+        g.fillStyle = "#6b4a2b"; g.fillRect(124, M(98), 1, 8); g.fillStyle = "#c8935a"; g.fillRect(120, M(94), 9, 5); g.fillStyle = "#5e3c20"; g.fillRect(121, M(96), 7, 1);
+        // Senda de Oriente: grava rastrillada con piedras, círculos alrededor de ellas y borde de madera.
+        const gx0 = 120, gx1 = 188, gy0 = M(170), gy1 = M(246);
+        g.fillStyle = "#6e4a2a"; g.fillRect(gx0 - 2, gy0 - 2, gx1 - gx0 + 4, gy1 - gy0 + 4);
+        const piedras = [[140, M(190), 6, 4], [170, M(214), 8, 5], [146, M(232), 4, 3]];
+        for (let Y = gy0; Y < gy1; Y++) for (let X = gx0; X < gx1; X++) { let r = 99, c = null;
+          for (const [px, py, rx, ry] of piedras) r = Math.min(r, Math.hypot((X - px) / (rx + 2), (Y - py) / (ry + 2)) * (rx + 2));
+          if (r < 13) c = Math.floor(r) % 3 === 0 ? "#b9b2a4" : "#d9d3c6"; else c = Y % 3 === 0 ? "#bdb6a8" : "#dcd6ca";
+          g.fillStyle = c; g.fillRect(X, Y, 1, 1); }
+        for (const [px, py, rx, ry] of piedras) for (let dy = -ry; dy <= ry; dy++) { const m = Math.round(rx * Math.sqrt(1 - (dy / (ry + .5)) ** 2));
+          g.fillStyle = dy < -ry / 2 ? "#5a8a4a" : dy < 1 ? "#7a7a78" : "#5f5f5e"; g.fillRect(px - m, py + dy, 2 * m + 1, 1); }
+        // Cerca de guadua arriba del jardín japonés.
+        for (let X = gx0 - 2; X < gx1 + 2; X += 3) { g.fillStyle = "#a8923f"; g.fillRect(X, gy0 - 7, 2, 6); g.fillStyle = "#c9b46a"; g.fillRect(X, gy0 - 7, 1, 6); }
+        g.fillStyle = "#7a6a2a"; g.fillRect(gx0 - 2, gy0 - 5, gx1 - gx0 + 4, 1);
+      });
+      // Arriba: el Pabellón Zeri con guaduales al lado y el mariposario a la izquierda, con su nube de mariposas.
+      A.spr(S.pabellon(), 126, 52); A.spr(S.mariposario(), 70, 58);
+      for (const [x, y] of [[180, 50], [186, 70], [180, 92], [112, 48]]) A.spr(S.guadua(), x, y);
+      A.act({ tipo: "mariposas", x: A.X(90), y: A.Y(62), r: 26, n: 9, o: 0, cols: ["#f2a33c", "#3b7fd0", "#f4d35e", "#ef6f8f", "#9b5fd0", "#ffffff"] });
+      A.act({ tipo: "mariposas", x: A.X(150), y: A.Y(112), r: 22, n: 4, o: 3, cols: ["#f4d35e", "#ffffff", "#f2a33c"] });
+      A.act({ tipo: "fotos", pts: A.pts([[82, 98], [100, 100]]).map(([x, y], i) => [x, y, i ? -1 : 1]) });
+      A.act({ tipo: "mirones", pts: A.pts([[142, 90], [146, 90], [160, 89]]) });
+      // Mirador de colibríes junto al candado: bebederos rojos en postes, colibríes zumbando y una banca.
+      for (const [x, y] of [[70, 118], [86, 112], [102, 120], [78, 134]]) A.spr(S.bebedero(), x, y);
+      A.act({ tipo: "colibri", x: A.X(86), y: A.Y(110), r: 20, n: 4 });
+      A.act({ tipo: "colibri", x: A.X(150), y: A.Y(100), r: 16, n: 2 });
+      A.spr(S.banca(), 92, 136); A.act({ tipo: "mirones", pts: A.pts([[96, 138], [100, 138]]) });
+      A.spr(S.flores(1), 108, 104); A.spr(S.flores(3), 66, 104); A.spr(S.flores(6), 112, 130);
+      // Paseantes por el sendero de madera.
+      A.gente(70, 156, 116, 3);
+      // Bosque de orquídeas abajo a la izquierda, con helechos y luz que se cuela.
+      A.spr(S.arbolOrq(0), 66, 168); A.spr(S.arbolOrq(1), 86, 196); A.spr(S.arbolOrq(2), 64, 222); A.spr(S.arbolOrq(1), 90, 234);
+      A.spr(S.arbolGrande(0), 78, 160); A.spr(S.tronco(), 84, 224); A.spr(S.tocon(), 98, 184); A.spr(S.hongos(), 70, 200); A.spr(S.hongos(), 104, 244);
+      A.spr(S.roca(1), 66, 236); A.spr(S.roca(1), 100, 206);
+      // Árboles grandes en las orillas de arriba y matas con flores bordeando los senderos.
+      A.spr(S.arbolGrande(1), 162, 18); A.spr(S.arbolGrande(0), 74, 16); A.spr(S.arbolGrande(1), 104, 22);
+      for (const [x, y, v] of [[66, 142, 0], [116, 142, 1], [130, 142, 3], [150, 142, 0], [170, 142, 2], [100, 94, 1], [126, 74, 2]]) A.spr(S.mataFlor(v), x, y);
+      A.spr(S.roca(0), 118, 122); A.spr(S.piedritas(), 112, 112); A.spr(S.tocon(), 182, 136);
+      for (const [x, y] of [[96, 172], [74, 206], [100, 214], [70, 246], [104, 192], [66, 186], [98, 252]]) A.spr(S.helecho(), x, y);
+      for (const [x, y, v] of [[80, 176, 2], [104, 228, 0], [76, 232, 3], [92, 248, 1]]) A.spr(S.flores(v), x, y);
+      A.act({ tipo: "mariposas", x: A.X(84), y: A.Y(210), r: 16, n: 3, o: 5, cols: ["#3b7fd0", "#9b5fd0"] });
+      A.act({ tipo: "colibri", x: A.X(80), y: A.Y(192), r: 12, n: 1 });
+      // Senda de Oriente: bonsáis sobre la grava, linterna de piedra y alguien contemplando.
+      A.spr(S.bonsai(0), 126, 184); A.spr(S.bonsai(1), 176, 190); A.spr(S.bonsai(0), 160, 238); A.spr(S.bonsai(1), 128, 222);
+      A.spr(S.linterna(), 156, 192); A.spr(S.sakura(), 166, 158);
+      A.act({ tipo: "mirones", pts: A.pts([[150, 208], [124, 244]]) });
+      A.act({ tipo: "petalos", ...A.rect(150, 160, 40, 90), n: 5 });
+      // La telesilla sube por el guadual de la izquierda: dos cables, torres y sillas con parejas.
+      for (const [x, y] of [[1, 30], [3, 90], [0, 150], [2, 206], [1, 252]]) A.spr(S.guadua(), x, y);
+      for (const y of [40, 130, 220]) A.spr(S.torreta(), 12, y);
+      const l1 = A.linea(13, -20, 13, 280, "#2a2a2a", 0), l2 = A.linea(19, -20, 19, 280, "#2a2a2a", 0);
+      A.act({ tipo: "telesilla", l1, l2, n: 6, vel: .035, y0: A.Y(-40), y1: A.Y(300) });
+      // Neblina del bosque que pasa despacio y pajaritos arriba.
+      A.act({ tipo: "nubes", ...A.rect(0, 60, 192, 190), n: 3, v: 1.4, off: 20, tam: 1.1, col: "#ffffff", al: .16 });
+      A.act({ tipo: "pajaros", y: A.Y(24), n: 3, v: 8, off: 0 });
     } },
-  bosque: { base: "dosel", camino: "tierra", luz: "dia", relleno: [],
+  // Ecoparque Los Yarumos: bosque de niebla dentro de la ciudad. Cascada con su río, puente tibetano, canopy entre los árboles,
+  // muro de escalar, mirador de madera, sendero de bromelias y mucho bosque con los mismos árboles y pasto del Recinto.
+  bosque: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [r => S.bromelia(r() * 2 | 0), .04], [r => S.roca(r() * 2 | 0), .03], [() => S.helecho(), .05], [() => S.hongos(), .02], [() => S.piedritas(), .02]],
     poner(A) {
-      A.suelo(4, 3, 7, 7, "pastoOscuro"); A.suelo(11, 0, 11, 6, "tejados");
-      A.spr(S.miradorMadera(), 88, 50); A.spr(S.banca(), 70, 108); A.spr(S.helecho(), 112, 100); A.spr(S.pino(), 112, 62);
-      const l = A.linea(70, 60, 190, 230, "#2a2a2a", 12); A.act({ tipo: "cable", l, n: 1, vel: .06, w: 3, h: 5, col: "#d9443a" });
-      A.act({ tipo: "pajaros", y: A.Y(140), n: 5, v: 10, off: 40 });
-      A.act({ tipo: "mariposas", x: A.X(90), y: A.Y(90), r: 18, n: 3, o: 2, cols: ["#3b7fd0", "#f4d35e"] });
-      A.act({ tipo: "nubes", ...A.rect(0, 10, 192, 220), n: 3, v: 5, off: 30, col: "#ffffff", al: .7, sombra: true });
-      A.act({ tipo: "colibri", x: A.X(96), y: A.Y(110), r: 18, n: 1 }); A.act({ tipo: "mirones", pts: A.pts([[94, 60], [102, 60]]) });
+      A.suelo(0, 0, 1, 15, "pradoOscuro"); A.suelo(4, 10, 11, 15, "pradoOscuro"); A.suelo(10, 3, 11, 9, "pradoOscuro");
+      const RIO = [[168, 92], [160, 110], [164, 128], [148, 150], [128, 170], [110, 186], [96, 206], [92, 226]];
+      A.dibuja((g, M) => {
+        // Peña de la cascada: roca en capas con musgo.
+        for (let y = 46; y < 92; y++) { const Y = M(y), Y2 = M(y + 1), w = 32 - Math.abs(y - 69) * .55 + (hash(0, y >> 2, 71) * 5 | 0);
+          for (let x = Math.round(192 - w); x < 192; x++) { const bx = (x + ((y >> 3) & 1) * 4) >> 3, by = y >> 3, e = (x + ((y >> 3) & 1) * 4) % 8 === 0 || y % 8 === 0, borde = x < 192 - w + 2;
+            g.fillStyle = borde ? "#4e4a45" : y < 50 + (hash(x, 0, 72) * 4 | 0) ? (x & 1 ? "#4d8b31" : "#5ea03c") : e ? "#5c5852" : hash(bx, by, 73) < .2 ? "#5a8a4a" : hash(bx, by, 74) < .5 ? "#7d7a74" : "#8c8880"; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        for (let y = 54; y < 92; y++) { const Y = M(y), Y2 = M(y + 1); for (let x = 163; x < 173; x++) { const k = (x * 7 + y) % 5; g.fillStyle = x === 163 || x === 172 ? "#e8f3fb" : k === 0 ? "#ffffff" : k < 3 ? "#9cc7ef" : "#cfe5f7"; g.fillRect(x, Y, 1, Math.max(1, Y2 - Y)); } }
+        // Río sinuoso con orillas de piedra, y una laguna al final.
+        const pts = RIO.map(([x, y]) => [x, M(y)]);
+        const pinta = (rad, col) => { g.fillStyle = col; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n;
+          for (let dy = -rad; dy <= rad; dy++) { const m = Math.round(Math.sqrt(rad * rad - dy * dy)); g.fillRect(Math.round(x) - m, Math.round(y) + dy, 2 * m + 1, 1); } } } };
+        pinta(7, "#7d7a74"); pinta(5, "#2f6fc0"); pinta(3, "#3b7fd0"); pinta(1, "#5a96dc");
+        const lx = 92, ly = M(234); for (let dy = -10; dy <= 10; dy++) { const m = Math.round(16 * Math.sqrt(1 - (dy / 10.5) ** 2)); g.fillStyle = "#7d7a74"; g.fillRect(lx - m - 2, ly + dy, 2 * m + 5, 1); g.fillStyle = Math.abs(dy) > 7 ? "#3b7fd0" : "#2f6fc0"; g.fillRect(lx - m, ly + dy, 2 * m + 1, 1); }
+        // Puente tibetano: tablas sobre el río y cuerdas a los lados.
+        const by = M(170); g.fillStyle = "#3a2a1a"; g.fillRect(108, by - 4, 46, 1); g.fillRect(108, by + 4, 46, 1);
+        for (let x = 110; x < 152; x += 3) { g.fillStyle = (x >> 1) & 1 ? "#a5703f" : "#8a5a32"; g.fillRect(x, by - 2, 2, 5); }
+        for (const x of [108, 152]) { g.fillStyle = "#5e3c20"; g.fillRect(x, by - 7, 2, 12); }
+      });
+      // Cascada que cae de la peña y espuma en el pozo.
+      A.act({ tipo: "rio", ...A.rect(164, 56, 8, 36), vel: 60, n: 18 });
+      A.act({ tipo: "corriente", pts: A.pts(RIO), vel: 14, n: 14 });
+      A.act({ tipo: "brillos", pts: A.pts([[166, 92], [170, 94], [88, 232], [98, 236], [84, 238]]) });
+      A.act({ tipo: "patos", x: A.X(92), y: A.Y(234), rx: 10, ry: 5, n: 2 });
+      A.gente(112, 172, 38, 2);
+      // Mirador de madera arriba con gente, y el muro de escalar al lado con su escalador.
+      A.spr(S.miradorMadera(), 70, 52); A.act({ tipo: "mirones", pts: A.pts([[76, 58], [84, 58]]) });
+      A.spr(S.muroEscalar(), 100, 60); A.act({ tipo: "escalador", x: A.X(108), y0: A.Y(64), y1: A.Y(84), o: .3, ropa: "#e07a2a" });
+      A.act({ tipo: "mirones", pts: A.pts([[118, 96], [96, 96]]) });
+      // Canopy: dos cables que bajan desde el mirador por encima del bosque.
+      const c1 = A.linea(150, 40, 124, 100, "#3a3026", 4), c2 = A.linea(128, 104, 166, 156, "#3a3026", 4);
+      A.dibuja((g, M) => { for (const [x, y] of [[150, 40], [124, 100], [128, 104], [166, 156]]) { const Y = M(y); g.fillStyle = "#6b4a2b"; g.fillRect(x - 3, Y, 7, 2); g.fillStyle = "#8a5a32"; g.fillRect(x - 3, Y, 7, 1); } });
+      A.act({ tipo: "canopy", l: c1, n: 2, vel: .07 }); A.act({ tipo: "canopy", l: c2, n: 1, vel: .06 });
+      // Bosque: árboles grandes como en el Recinto, orquídeas, guaduas y bromelias en el sendero.
+      for (const [x, y, v] of [[132, 48, 0], [150, 50, 1], [176, 104, 0], [178, 140, 1], [168, 176, 0], [176, 214, 1], [140, 210, 0], [158, 238, 1], [118, 238, 0], [66, 160, 1], [70, 196, 0], [124, 120, 1], [104, 140, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34 + 34);
+      for (const [x, y, v] of [[2, 40, 0], [2, 96, 1], [2, 150, 0], [2, 206, 1]]) A.spr(S.arbolGrande(v), x - 6, y);
+      for (const [x, y, v] of [[88, 108, 0], [150, 194, 1], [64, 230, 2]]) A.spr(S.arbolOrq(v), x, y);
+      A.spr(S.guadua(), 186, 28); A.spr(S.guadua(), 10, 236);
+      for (const [x, y, v] of [[66, 120, 0], [66, 134, 1], [66, 104, 1], [80, 146, 0], [118, 156, 1], [134, 104, 0]]) A.spr(S.bromelia(v), x, y);
+      A.spr(S.banca(), 70, 138); A.act({ tipo: "mirones", pts: A.pts([[74, 140], [78, 140]]) });
+      A.act({ tipo: "pajaros", y: A.Y(30), n: 4, v: 9, off: 40 });
+      A.act({ tipo: "colibri", x: A.X(80), y: A.Y(124), r: 14, n: 2 });
+      A.act({ tipo: "mariposas", x: A.X(130), y: A.Y(140), r: 20, n: 4, o: 2, cols: ["#3b7fd0", "#f4d35e", "#ef6f8f"] });
+      A.act({ tipo: "nubes", ...A.rect(0, 60, 192, 190), n: 3, v: 1.4, off: 50, tam: 1.1, col: "#ffffff", al: .16 });
     } },
-  cable: { base: "tejados", camino: "adoquin", luz: "dia", relleno: [],
+  // Estación Cámbulos del cable, junto a la terminal de buses: fila para subir, buses parqueados, parquecito y el barrio alrededor.
+  cable: { base: "barrio", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(8, 9, 11, 15, "dosel"); A.suelo(0, 12, 1, 15, "dosel");
-      A.spr(S.estacionCable(), 66, 104);
-      const l1 = A.linea(110, 250, 204, 170, "#2a2a2a", 5);
+      A.suelo(4, 6, 7, 10, "anden"); A.suelo(8, 7, 11, 12, "anden"); A.suelo(4, 11, 7, 15, "prado");
+      A.spr(S.estacionGrande(), 66, 104); A.luzEn(A.spr(S.farol(), 64, 124), 2, 2, 12, "#ffd38a");
+      A.act({ tipo: "mirones", pts: A.pts([[72, 132], [76, 133], [80, 132], [84, 133], [88, 132], [92, 133]]) });
+      // Terminal de transportes: techo largo y buses parqueados en sus bahías.
+      A.dibuja((g, M) => { const y0 = M(114), y1 = M(124); g.fillStyle = "#8a90a0"; g.fillRect(130, y0, 60, y1 - y0); g.fillStyle = "#a8aebb"; g.fillRect(130, y0, 60, 2); g.fillStyle = "#5d6272"; g.fillRect(130, y1, 60, 1);
+        g.fillStyle = "#e8e6e0"; for (let k = 0; k < 4; k++) g.fillRect(132, M(140 + k * 16) - 1, 56, 1); });
+      [[132, 140, 0], [158, 156, 1], [134, 172, 2], [160, 188, 0]].forEach(([x, y, v]) => A.spr(S.bus(v), x, y - 11 + 11));
+      A.act({ tipo: "gente", ...A.rect(130, 126, 60, 12), y: A.Y(130), n: 3, o: 2 });
+      // Parquecito con árboles, bancas y gente.
+      for (const [x, y, v] of [[78, 196, 0], [104, 226, 1], [72, 250, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34);
+      A.spr(S.banca(), 92, 200); A.spr(S.banca(), 70, 230); A.perro(96, 240, 14, "#8a5a32", { dueno: true, ropa: "#3b6fb0" });
+      for (const [x, y, v] of [[100, 180, 0], [66, 214, 2], [110, 248, 1]]) A.spr(S.mataFlor(v), x, y);
+      A.spr(S.kiosco(1), 110, 186);
+      // Árboles en las calles del barrio y el cable a Villamaría con sus cabinas.
+      for (const [x, y, v] of [[176, 70, 0], [144, 76, 1], [112, 62, 0], [182, 226, 0], [150, 232, 1], [178, 150, 1], [2, 60, 0], [2, 180, 1]]) A.spr(S.arbolGrande(v), x - 10, y - 34);
+      const l1 = A.linea(116, 112, 204, 40, "#2a2a2a", 5);
       A.act({ tipo: "cable", l: l1, n: 3, vel: .035, w: 6, h: 5, col: "#3b6fb0", ventana: true });
       A.act({ tipo: "cabinas" });
+      A.act({ tipo: "autos", ...A.rect(124, -10, 5, 280), n: 2 });
       A.act({ tipo: "pajaros", y: A.Y(60), n: 4, v: 10, off: 10 });
-      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 200), n: 2, v: 4, off: 60, col: "#ffffff", al: .6, sombra: true });
     } },
+  // Centro: Plaza de Bolívar con la catedral, la Gobernación, el Bolívar Cóndor, árboles, palomas, vendedores y la estación Fundadores.
   plaza: { base: "baldosa", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(0, 13, 11, 15, "tejados"); A.suelo(0, 0, 1, 12, "tejados");
-      A.spr(S.catedral(), 108, 38); A.spr(S.bolivar(), 74, 104); A.spr(S.fuente(), 124, 148);
-      A.gato(A.spr(S.arbol(0), 168, 112)); A.perro(126, 196, 20, "#d9a520", { dueno: true }); A.spr(S.palma(), 162, 180); A.spr(S.arbol(2), 96, 146);
-      A.spr(S.banca(), 110, 176); A.spr(S.banca(), 144, 190); A.spr(S.banca(), 76, 184);
-      for (const [x, y] of [[100, 110], [180, 160]]) { A.spr(S.farol(), x, y); A.luz(x + 2, y + 2, 14, "#ffd38a"); }
-      A.spr(S.estacionCable(), 68, 214);
-      A.act({ tipo: "brillos", pts: [[130, 154], [136, 156], [142, 153], [134, 159]].map(([x, y]) => [A.X(x), A.Y(y)]) });
-      A.act({ tipo: "palomas", pts: [[100, 196], [118, 200], [130, 190], [150, 178], [90, 170], [140, 172], [160, 200]].map(([x, y]) => [A.X(x), A.Y(y)]) });
+      A.suelo(0, 13, 11, 15, "barrio"); A.suelo(0, 0, 1, 12, "barrio"); A.suelo(4, 0, 11, 1, "barrio");
+      A.spr(S.catedral(), 126, 40); A.spr(S.gobernacion(), 66, 58);
+      A.dibuja((g, M) => {   // rosetón de la plaza alrededor de la estatua
+        const cx = 116, cy = M(150); for (let dy = -22; dy <= 22; dy++) for (let dx = -30; dx <= 30; dx++) { const r = Math.hypot(dx / 1.35, dy); if (r > 22) continue;
+          g.fillStyle = r > 20.5 ? "#8a7f70" : ((Math.floor(r / 3) + (Math.floor(Math.atan2(dy, dx) * 4) & 1)) & 1) ? "#c9bca5" : "#ded3be"; g.fillRect(cx + dx, cy + dy, 1, 1); } });
+      A.spr(S.bolivar(), 107, 150);
+      for (const [x, y, v] of [[90, 128, 0], [182, 120, 1], [182, 196, 0]]) A.spr(S.arbolGrande(v), x - 15, y - 34);
+      A.spr(S.fuente(), 150, 168);
+      A.act({ tipo: "brillos", pts: A.pts([[156, 158], [162, 160], [168, 157]]) });
+      A.spr(S.banca(), 86, 176); A.spr(S.banca(), 140, 196); A.spr(S.banca(), 160, 140); A.spr(S.banca(), 96, 124);
+      A.act({ tipo: "mirones", pts: A.pts([[90, 178], [144, 198], [148, 198], [164, 142]]) });
+      for (const [x, y] of [[118, 108], [176, 160], [100, 196]]) A.luzEn(A.spr(S.farol(), x, y), 2, 2, 14, "#ffd38a");
+      A.spr(S.globos(), 132, 122); A.spr(S.carrito(1), 168, 206); A.act({ tipo: "vapor", pts: A.pts([[172, 196]]) }); A.spr(S.obleas(), 120, 206);
+      A.gato(A.spr(S.arbolGrande(1), 68, 166), "#f1ece4");
+      A.perro(126, 196, 20, "#d9a520", { dueno: true });
+      A.spr(S.estacionCable(), 68, 216);
+      A.act({ tipo: "palomas", pts: A.pts([[100, 196], [118, 200], [130, 186], [150, 182], [92, 168], [140, 172], [160, 200], [124, 174], [110, 166], [134, 160]]) });
       A.act({ tipo: "pajaros", y: A.Y(20), n: 3, v: 7, off: 90 });
-      A.gente(64, 130, 128, 3); A.gente(64, 200, 128, 3);
+      A.gente(64, 136, 128, 3); A.gente(64, 206, 128, 3);
     } },
-  atardecer: { base: "madera", camino: "madera", luz: "tarde", relleno: [],
+  // Café La Terraza, piso 23: terraza de madera con la barra de café, mesitas con tazas humeando, matas, bombillos
+  // y al frente el atardecer con la catedral y el nevado.
+  atardecer: { base: "madera", camino: "baldosa", luz: "tarde", relleno: [],
     poner(A) {
-      A.suelo(0, 0, 1, 15, "tejados"); cieloConBaranda(A, { ciudad: true });
-      A.spr(S.barra(), 66, 54); A.spr(S.mesa(0), 66, 96); A.spr(S.mesa(1), 84, 136); A.spr(S.mesa(2), 66, 186); A.spr(S.mesa(0), 86, 222);
-      A.spr(S.maceta(), 98, 58); A.spr(S.maceta(), 96, 238); A.spr(S.maceta(), 98, 160);
-      A.act({ tipo: "mirones", pts: A.pts([[100, 120], [100, 180], [96, 210]]) });
+      A.suelo(0, 0, 1, 15, "barrio"); cieloConBaranda(A, { ciudad: true });
+      A.spr(S.catedral(), 132, 150);
+      A.spr(S.barra(), 66, 54); A.spr(S.cafetera(), 70, 50); A.spr(S.cafetera(), 88, 50);
+      A.act({ tipo: "vapor", pts: A.pts([[74, 48], [92, 48]]) });
+      A.act({ tipo: "barra2", ...A.rect(66, 34, 36, 20), gente: [{ x: 18, pelo: "#2a1d16", piel: "#c99a6e", mujer: true }] });
+      [[66, 96, 0], [84, 132, 1], [66, 176, 2], [86, 214, 0]].forEach(([x, y, v]) => A.spr(S.mesa(v), x, y));
+      A.act({ tipo: "vapor", pts: A.pts([[74, 98], [92, 134], [74, 178], [94, 216]]) });
+      A.act({ tipo: "mirones", pts: A.pts([[70, 116], [80, 116], [88, 152], [98, 152], [70, 196], [90, 234], [100, 234]]) });
+      A.parejas(100, 90, 150, 2);
+      for (const [x, y] of [[98, 58], [96, 238], [98, 160], [66, 74], [66, 150], [66, 250], [98, 110], [98, 200]]) A.spr(S.maceta(), x, y);
+      const l = A.linea(104, 50, 104, 250, "#2a2420", 0); A.act({ tipo: "focos", l, n: 22, cols: ["#ffe9a8", "#ffd27a", "#ffb3c8"] });
+      const l2 = A.linea(64, 80, 104, 80, "#2a2420", 4); A.act({ tipo: "focos", l: l2, n: 7, cols: ["#ffe9a8", "#ffd27a"] });
     } },
   paramo: { base: "pastoSeco", camino: "tierra", luz: "dia", relleno: [[() => S.frailejon(), .24], [() => S.paja(), .22], [() => S.roca(0), .04]],
     poner(A) {
@@ -1440,6 +1796,28 @@ function planoDia(d) {
 }
 
 // Dibuja el mundo entero en baja resolución; el navegador lo escala con píxeles nítidos.
+// Sendero de tierra: manchas cálidas, borde oscuro con pasto que se mete, dos huellas más claras, piedritas y grietas.
+function sendero(p, x, y, r, cc, lx, ly, z) {
+  const cam = (rr, c2) => rr >= 0 && rr < p.filas && c2 >= 0 && c2 < COLS && p.camino[rr][c2] && !p.aereo[rr][c2];
+  const hasta = (paso, dentro, eje) => { for (let k = 1; k <= 2; k++) if (!(eje ? cam(r, cc + paso * k) : cam(r + paso * k, cc))) return dentro + 16 * (k - 1); return 40; };
+  const dL = hasta(-1, lx, 1), dR = hasta(1, 15 - lx, 1), dU = hasta(-1, ly, 0), dD = hasta(1, 15 - ly, 0);
+  let d = Math.min(dL, dR, dU, dD);
+  if (d < 40) d += Math.round((ruidoPx(x, y, 4, 81) - .5) * 2.4);   // orilla irregular
+  const v = ruidoPx(x, y, 5, 82) * .7 + ruidoPx(x, y, 1.8, 83) * .3;
+  let col = v < .3 ? 0xa06a38 : v < .48 ? 0xb07842 : v < .66 ? 0xbc854c : 0xc89256;
+  if (d <= 0) return colorSuelo(z.esc.base === "dosel" ? "pradoOscuro" : z.esc.base, x, y, hash(x, y, 17));
+  if (d === 1) return hash(x, y, 84) < .45 ? colorSuelo(z.esc.base === "dosel" ? "pradoOscuro" : z.esc.base, x, y, hash(x, y, 17)) : 0x6e4a2a;
+  if (d === 2) return dk(col, .72);
+  if (d <= 4) col = dk(col, .88);
+  // Huellas: dos franjas más claras a lo largo, donde más se pisa.
+  const huella = (dL < 40 && dR < 40) ? Math.min(Math.abs(dL - 9), Math.abs(dR - 9)) : (dU < 40 && dD < 40) ? Math.min(Math.abs(dU - 9), Math.abs(dD - 9)) : 9;
+  if (huella <= 1 && hash(x, y, 85) < .7) col = 0xd6a46a;
+  // Piedritas con brillo y grietas oscuras sueltas.
+  const hp = hash(x >> 1, y >> 1, 86);
+  if (hp < .018) return (x & 1) || (y & 1) ? 0x7a6a5a : 0xc8b8a0;
+  if (hash(x, y, 87) < .03) col = dk(col, .8);
+  return col;
+}
 function pintaPlano(p) {
   const c = lienzoN(ANCHO, p.alto), g = c.getContext("2d");
   const img = g.createImageData(ANCHO, p.alto), D = img.data, luzSuelo = [];
@@ -1473,9 +1851,10 @@ function pintaPlano(p) {
         }
       }
       let col = t === "cielo" ? colorCielo(x, y, z) : colorSuelo(t, x, y, hash(x, y, 17));
+      if (esCam && t === "tierra") col = sendero(p, x, y, r, cc, lx, ly, z);
       if (bordillo === 0 || bordillo === 3) col = dk(col, .72); else if (bordillo === 1) col = mezclaCol(col, 0xd8d2c8, .7); else if (bordillo === 2) col = dk(col, .8);
       const cam = (rr, c2) => p.camino[rr][c2] && !p.aereo[rr][c2];
-      if (esCam && ((lx === 0 && cc > 0 && !cam(r, cc - 1)) || (lx === 15 && cc < COLS - 1 && !cam(r, cc + 1)) ||
+      if (esCam && t !== "tierra" && ((lx === 0 && cc > 0 && !cam(r, cc - 1)) || (lx === 15 && cc < COLS - 1 && !cam(r, cc + 1)) ||
                     (ly === 0 && r > 0 && !cam(r - 1, cc)) || (ly === 15 && r < p.filas - 1 && !cam(r + 1, cc)))) col = dk(col, .7);
       if (t === "ciudadAbajo") { const L = luzCiudad(x, y); if (L) { col = L; luzSuelo.push(x, y, L); } }
       const o = (y * ANCHO + x) * 4; D[o] = col >> 16 & 255; D[o + 1] = col >> 8 & 255; D[o + 2] = col & 255; D[o + 3] = 255;
@@ -1738,6 +2117,32 @@ Object.assign(ACT, {
     F.pxA(x - 4 * d - 1, y + 1, 3, 1, "#cfe6ff", .6); F.px(x - 2, y - 1, 4, 2, i % 2 ? "#f1ece4" : "#8a6a4a"); F.px(x + d * 2 - (d < 0 ? 1 : 0), y - 3, 2, 2, i % 2 ? "#f1ece4" : "#2f6f4a"); F.px(x + d * 3 + (d > 0 ? 1 : -1) - (d < 0 ? 1 : 0), y - 2, 1, 1, "#f2a33c"); } },
   banistas(a, t, F) { a.pts.forEach(([x, y], i) => { const b = Math.round(Math.sin(t * 1.3 + i * 2)); F.pxA(x - 2, y + 2, 6, 1, "#a6eee7", .7); F.px(x, y - 2 + b, 3, 2, i % 2 ? "#2a1d16" : "#4a2a1a"); F.px(x, y + b, 3, 2, i % 2 ? "#9a6a44" : "#f0c49a"); }); },
   tren(a, t, F) { const L = ANCHO + 160, x = ((t * 34 + a.off) % L) - 80; F.spr(S.tren(), x, a.y, false); },
+  // Canopy: gente colgada de la polea bajando por el cable, con la cuerda tensa.
+  canopy(a, t, F) { const l = a.l, ROPA = ["#e07a2a", "#3b6fb0", "#d8344a", "#4d8b31", "#9b5fd0"];
+    for (let i = 0; i < a.n; i++) { const u = ((t * a.vel + i / a.n) % 1), x = l.x0 + (l.x1 - l.x0) * u, y = l.y0 + (l.y1 - l.y0) * u + l.comba * 4 * u * (1 - u);
+      F.pxA(x + 3, y + 18, 5, 2, "#2e1a54", .14); F.px(x - 1, y, 3, 1, "#5d6272"); F.px(x, y + 1, 1, 3, "#2a2a2a");
+      F.px(x - 1, y + 4, 3, 2, "#2a1d16"); F.px(x - 1, y + 6, 3, 3, ROPA[i % 5]); F.px(x - 2, y + 6, 1, 2, "#f2c14e"); F.px(x - 1, y + 9, 1, 2, "#2b2b33"); F.px(x + 1, y + 9, 1, 2, "#2b2b33"); } },
+  // Escalador que sube por el muro y baja de nuevo, con la cuerda desde arriba.
+  escalador(a, t, F) { const q = (t * .08 + a.o) % 1, sube = q < .7, f = sube ? q / .7 : 1 - (q - .7) / .3, y = a.y1 - (a.y1 - a.y0) * f, paso = Math.floor(t * 3) % 2;
+    F.px(a.x, a.y0 - 4, 1, Math.max(0, y - a.y0 + 2), "#f2c14e");
+    F.px(a.x - 1, y, 3, 2, "#2a1d16"); F.px(a.x - 1, y + 2, 3, 3, a.ropa || "#d8344a"); F.px(a.x - 2 - paso, y + 1, 1, 2, "#c99a6e"); F.px(a.x + 2 + paso, y + 2, 1, 2, "#c99a6e"); F.px(a.x - 1, y + 5, 1, 2, "#2b2b33"); F.px(a.x + 1, y + 5, 1, 2, "#2b2b33"); },
+  // Brillos que bajan por un río: puntos claros que avanzan por la línea del agua.
+  corriente(a, t, F) { const P_ = a.pts, L = [0]; for (let i = 1; i < P_.length; i++) L.push(L[i - 1] + Math.hypot(P_[i][0] - P_[i - 1][0], P_[i][1] - P_[i - 1][1]));
+    const tot = L[L.length - 1]; for (let i = 0; i < a.n; i++) { let d = ((t * a.vel + i * tot / a.n) % tot); let j = 1; while (j < L.length - 1 && L[j] < d) j++;
+      const f = (d - L[j - 1]) / (L[j] - L[j - 1]), x = P_[j - 1][0] + (P_[j][0] - P_[j - 1][0]) * f + ((i * 5) % 7 - 3), y = P_[j - 1][1] + (P_[j][1] - P_[j - 1][1]) * f; F.pxA(x, y, 2, 1, "#d8ecff", .8); } },
+  // Telesilla: sillas que suben por un cable y bajan por el otro; las que suben llevan parejas.
+  telesilla(a, t, F) { const ROPA = ["#3b6fb0", "#c8463c", "#d9a520", "#4d8b31", "#8a5a9e", "#ef7fa6", "#2f6f6a"], PELO = ["#2a1d16", "#4a2a1a", "#7a5a3a", "#1e1510"];
+    for (const [l, sube] of [[a.l1, 1], [a.l2, 0]]) for (let i = 0; i < a.n; i++) { const u = ((t * a.vel * (sube ? -1 : 1) + i / a.n) % 1 + 1) % 1, x = Math.round(l.x0 + (l.x1 - l.x0) * u), y = Math.round(l.y0 + (l.y1 - l.y0) * u);
+      F.pxA(x + 4, y + 16, 7, 2, "#000000", .14);
+      F.px(x, y, 1, 4, "#2a2a2a"); F.px(x - 3, y + 3, 7, 1, "#2a2a2a");
+      const lleva = sube || i % 3 === 0;
+      if (lleva) { const r = (i * 3 + (sube ? 0 : 5)) % 7; F.px(x - 3, y + 4, 2, 2, PELO[i % 4]); F.px(x - 3, y + 6, 2, 2, ROPA[r]); F.px(x + 1, y + 4, 2, 2, PELO[(i + 1) % 4]); F.px(x + 1, y + 6, 2, 2, ROPA[(r + 3) % 7]); }
+      F.px(x - 4, y + 8, 9, 1, "#c8463c"); F.px(x - 4, y + 9, 1, 1, "#8a2a24"); F.px(x + 4, y + 9, 1, 1, "#8a2a24"); } },
+  // Gente tomando fotos: cámara frente a la cara y, de vez en cuando, el flash.
+  fotos(a, t, F) { a.pts.forEach(([x, y, dir], i) => { const q = j => Math.floor(hash(x | 0, y | 0, 90 + j) * 1000);
+    persona(F, x, y, { pelo: ["#2a1d16", "#4a2a1a", "#7a5a3a", "#1e1510"][q(1) % 4], piel: ["#c99a6e", "#f0c49a", "#9a6a44", "#e0b48a"][q(2) % 4], ropa: ["#e07a2a", "#2f6f6a", "#ef7fa6", "#3b6fb0", "#f1ece4"][q(3) % 5], mujer: i % 2 === 0 });
+    const cx = x + (dir || 1) * 2; F.px(cx - 1, y - 8, 3, 2, "#2a2a2a"); F.px(cx, y - 8, 1, 1, "#8fb4d0");
+    const f = (t * .35 + i * .41) % 1; if (f < .05) { F.luz(cx - 2, y - 10, 5, 5, "#ffffff", .5); F.luz(cx, y - 9, 1, 3, "#ffffff", 1); F.luz(cx - 1, y - 8, 3, 1, "#ffffff", 1); } }); },
   trafico(a, t, F) { for (let i = 0; i < a.n; i++) { const x = a.x + (i * 5) % a.w, sube = i % 2, y = a.y + (((t * (6 + i % 3 * 3)) * (sube ? -1 : 1) + i * 61) % a.h + a.h) % a.h; F.luz(x, y, 1, 1, sube ? "#ff6a5a" : "#ffe9a8", .9); } },
 });
 
@@ -1837,7 +2242,7 @@ function pintaNodos(nuevo) {
     if (z.k > visible) return;   // lo de más adelante sigue bajo la niebla
     const i = z.i, e = estado(i);
     let cls = "nodo", inner = "";
-    if (e === "completo") { cls += " completo"; inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon">❤️</span>`; }
+    if (e === "completo") { cls += " completo"; inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon">${corazonPx()}</span>`; }
     else if (e === "foto-pendiente") { cls += " foto-pendiente"; inner = CAMARA; }
     else if (i === act) { cls += " activo"; inner = CANDADO; }
     else return;
@@ -1863,8 +2268,8 @@ function pintaAbajo() {
   if (diaCompleto(d) && !est.fin && (fiestaAbierta || !est.piezas[d])) { ab.innerHTML = ""; return; }
   if (diaCompleto(d)) {
     const ultimo = d === DATOS.dias.length - 1, libre = ultimo || diaDisponible(d + 1);
-    ab.innerHTML = ultimo ? `<button class="bloque oro" id="btnPremio">Ir por la recompensa 🎁</button>`
-      : libre ? `<button class="bloque" id="btnAvanzar">Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())} →</button>`
+    ab.innerHTML = ultimo ? `<button class="pxAvanza oro" id="btnPremio" aria-label="Ir por la recompensa">${ICO.regalo()}${textoPx("Ir por la recompensa", "#4a2c03", "#fff3c0", 3)}<i class="brillo b1"></i><i class="brillo b2"></i><i class="brillo b3"></i></button>`
+      : libre ? `<button class="pxAvanza" id="btnAvanzar" aria-label="Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())}">${textoPx(`Avanzar al ${DATOS.dias[d + 1].nombre}`, "#ffffff", "#1f3a14", 3)}<span class="chev" aria-hidden="true">${ICO.chev()}${ICO.chev()}${ICO.chev()}</span></button>`
       : `<button class="pxBtn" id="btnDescanso">${icoLuna()}<span>El ${esc(DATOS.dias[d + 1].nombre.toLowerCase())} se abre ${cuandoAbre(d + 1).cuando}</span></button>`;
     $("#btnAvanzar")?.addEventListener("click", hojaAvanzar);
     $("#btnDescanso")?.addEventListener("click", () => { SON.ui("noche"); hojaDescanso(); });
@@ -2056,7 +2461,7 @@ function hojaCodigo(i) {
     <form id="fCodigo" autocomplete="off">
       <div class="casillas" id="casillas"></div>
       <p class="error" id="err"></p>
-      <button class="bloque vino" id="btnAbrir">Abrir el candado</button>
+      <button class="bloque vino conIco" id="btnAbrir">${ICO.llave()}<span>Abrir el candado</span></button>
       <button type="button" class="rescate-link" id="btnSos">Tengo un código de rescate</button>
     </form>`, () => {
       let n = DATOS.paradas[i].letras;
@@ -2066,10 +2471,10 @@ function hojaCodigo(i) {
       $("#fCodigo").addEventListener("submit", async e => {
         e.preventDefault();
         const v = $("#inCodigo").value; if (normaliza(v).length < n) { $("#err").textContent = `Faltan letras: son ${n}.`; return; }
-        $("#btnAbrir").disabled = true; $("#btnAbrir").textContent = "Abriendo…"; $("#err").textContent = "";
+        $("#btnAbrir").disabled = true; $("#btnAbrir").lastElementChild.textContent = "Abriendo…"; $("#err").textContent = "";
         const r = await intenta(i, v);
         if (!r) {
-          $("#btnAbrir").disabled = false; $("#btnAbrir").textContent = "Abrir el candado";
+          $("#btnAbrir").disabled = false; $("#btnAbrir").lastElementChild.textContent = "Abrir el candado";
           $("#err").textContent = "Ese código no abre este candado. Pídemelo otra vez."; SON.ui("error");
           const cas = $("#casillas"); cas.classList.remove("sacudir"); void cas.offsetWidth; cas.classList.add("sacudir");
           $("#inCodigo").value = ""; [...cas.querySelectorAll(".casilla")].forEach(c => { c.textContent = ""; c.classList.remove("llena"); });
@@ -2093,7 +2498,7 @@ async function aplicaRescate(info) {
   est.dia = info.hasta >= N ? DATOS.dias.length - 1 : diaDe(info.hasta);
   for (let k = 0; k < est.dia; k++) est.piezas[k] = true;
   guarda();
-  abreHoja(`<div class="eyebrow">Rescate</div><h3>Recuperamos el viaje</h3>
+  abreHoja(`<div class="eyebrow">Rescate</div>${tituloPx("Recuperamos el viaje")}
     <p class="sub">Todo quedó abierto hasta la parada ${info.hasta}. Las paradas sin foto tienen un corazón; si guardaste respaldos, puedes ponerles la foto otra vez.</p>
     <button class="bloque" id="ok">Seguir</button>`, () => $("#ok").onclick = cierraHoja, () => mostrarSegunEstado(false));
 }
@@ -2103,11 +2508,11 @@ function hojaLugar(i, recien) {
   const a = est.abiertas[i];
   abreHoja(`<div class="${recien ? "entra" : ""}">
       <div class="eyebrow">${recien ? "Estamos en" : "Parada " + (i + 1)}</div>
-      <h3>${esc(a.lugar)}</h3>
+      ${tituloPx(a.lugar)}
       <p class="texto">${esc(a.texto)}</p>
       <p class="sub" style="margin-top:14px">Cuando encuentres un lugar bonito, toma una foto desde acá o súbela, tendrás una recompensa y podrás avanzar al siguiente punto.</p>
       <div class="botones">
-        <button class="bloque vino" id="btnFoto">Poner la foto</button>
+        <button class="bloque vino conIco" id="btnFoto">${ICO.foto()}<span>Poner la foto</span></button>
         <button class="bloque claro" id="btnLuego">Más tarde</button>
       </div>
     </div>`, () => {
@@ -2123,11 +2528,11 @@ function hojaRecuerdo(i, recien, alCerrarla) {
   const puedeCambiar = est.dia === diaDe(i) || est.fin;
   abreHoja(`<div class="${recien ? "entra" : ""}">
       <div class="eyebrow">${recien ? "Un mensaje para ti" : esc(DATOS.dias[diaDe(i)].nombre)}</div>
-      <h3>${esc(a.lugar)}</h3>
+      ${tituloPx(a.lugar)}
       ${a.mensaje ? `<p class="msg">${esc(a.mensaje)}</p>` : ""}
       ${foto}
       <div class="botones">
-        <button class="bloque" id="btnOk">${recien ? "Seguir el camino" : "Cerrar"}</button>
+        <button class="bloque conIco" id="btnOk"><span>${recien ? "Seguir el camino" : "Cerrar"}</span>${recien ? ICO.flecha() : ""}</button>
         ${puedeCambiar ? `<button class="bloque claro" id="btnCambiar">${urls[i] ? "Cambiar la foto" : "Poner la foto"}</button>` : ""}
       </div>
     </div>`, () => {
@@ -2152,7 +2557,7 @@ $("#archivo").addEventListener("change", async e => {
   const confirma = await new Promise(ok => {
     abreHoja(`<div class="entra">
         <div class="eyebrow">Vista previa</div>
-        <h3>¿Esta es la foto?</h3>
+        ${tituloPx("¿Esta es la foto?")}
         <div class="previa">
           <div class="foto"><img src="${previa}" alt="Vista previa"></div>
           <div class="miniatura"><span><img src="${previa}" alt=""></span>En el mapa</div>
@@ -2175,7 +2580,7 @@ $("#archivo").addEventListener("change", async e => {
   pintaNodos(); pintaAbajo(); chip();
   hojaRecuerdo(i, primera, primera ? revelar : null);
 });
-function aviso(txt) { abreHoja(`<h3>Uy</h3><p class="sub">${esc(txt)}</p><button class="bloque" id="ok">Entendido</button>`, () => $("#ok").onclick = cierraHoja); }
+function aviso(txt) { abreHoja(`${tituloPx("¡Uy!")}<p class="sub">${esc(txt)}</p><button class="bloque" id="ok">Entendido</button>`, () => $("#ok").onclick = cierraHoja); }
 
 // =====================================================================
 // Sonido (todo sintetizado: música por escena, ambiente, moto/pasos, botones) + fin de día: fuegos y pieza
@@ -2183,7 +2588,26 @@ function aviso(txt) { abreHoja(`<h3>Uy</h3><p class="sub">${esc(txt)}</p><button
 let audio = null, ruido = null;
 const FONDO = .75, MUSV = .5;   // volumen de la música: bajito para que se oiga el ambiente
 const SON = { on: localStorage.getItem("roadtrip-sonido") !== "0", bus: null, cancion: null, escena: "", ambiente: null, mov: null, ultimo: {} };
+// iOS trata el audio web como "ambiente": el interruptor de silencio lo calla. Como "reproducción" (playback) suena igual que un video.
+// Safari nuevo: navigator.audioSession. Safari viejo: un <audio> silencioso en bucle, tocado dentro de un toque, cambia la sesión.
+let mudo = null;
+function sesionAudio() {
+  const s = navigator.audioSession;
+  if (s) { try { s.type = SON.on ? "playback" : "ambient"; } catch (e) {} return; }   // con el sonido apagado no interrumpe la música de ella
+  if (!SON.on || !/iP(hone|ad|od)/.test(navigator.userAgent)) return;
+  if (!mudo) {
+    // WAV de 0,5 s en silencio (8 kHz, 8 bits): 4000 muestras de valor 128.
+    const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), t = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+    t(0, "RIFF"); v.setUint32(4, 36 + n, true); t(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); t(36, "data"); v.setUint32(40, n, true);
+    b.fill(128, 44);
+    mudo = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" })));
+    mudo.loop = true; mudo.setAttribute("playsinline", ""); mudo.setAttribute("x-webkit-airplay", "deny");
+  }
+  if (mudo.paused && !document.hidden) mudo.play().catch(() => {});
+}
 function sonido() {
+  sesionAudio();
   if (!audio) {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
     audio = new C();
@@ -2205,8 +2629,11 @@ function sonido() {
   return audio;
 }
 // iOS solo deja encender el audio cuando el dedo SE LEVANTA (touchend / click), no cuando apenas toca (pointerdown).
-for (const ev of ["touchend", "click", "keydown"]) addEventListener(ev, () => { if (!audio || audio.state !== "running") sonido(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", () => { if (!audio) return; if (document.hidden) audio.suspend(); else if (SON.on) audio.resume().catch(() => {}); });
+for (const ev of ["touchend", "click", "keydown"]) addEventListener(ev, () => { if (!audio || audio.state !== "running" || (mudo && mudo.paused && SON.on)) sonido(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && mudo) mudo.pause();   // al salir de la app no queda nada "reproduciendo"
+  if (!audio) return; if (document.hidden) audio.suspend(); else if (SON.on) audio.resume().catch(() => {});
+});
 // Ícono de parlante en pixel art (13 × 10 cuadritos): cuerpo, cono y dos ondas; apagado lleva una X roja.
 function icoSon(on) {
   const px = [[0, 3, 3, 4], [3, 2, 1, 6], [4, 1, 1, 8], [5, 0, 1, 10]], r = ([x, y, w, h], c = "currentColor") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
@@ -2216,6 +2643,7 @@ function icoSon(on) {
 }
 SON.activa = on => {
   SON.on = on; localStorage.setItem("roadtrip-sonido", on ? "1" : "0");
+  if (!on && mudo) mudo.pause();
   const ac = sonido(); if (!ac) return;
   SON.bus.maestro.gain.setTargetAtTime(on ? .9 : 0, ac.currentTime, .08);
   $("#btnSon").innerHTML = icoSon(on);
@@ -2360,7 +2788,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar" };
+const CANCION_DE = { mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -2374,6 +2802,9 @@ const CANCIONES = {
   // Escala "in" (miyako-bushi) sobre mi: E F A B C. Koto que puntea + shamisen + taiko + bloques de madera.
   oriental: { bpm: 84, swing: 0, mel: "E5 - F5 A5 B5 - A5 -|C6 - B5 A5 F5 - E5 -|A5 - B5 C6 E6 - C6 B5|A5 - - - . . F5 E5|E6 - C6 B5 A5 - B5 C6|B5 - A5 F5 E5 - - -|F5 - A5 B5 C6 B5 A5 F5|E5 - - - - - . .",
     acordes: ["E3 B3 E4", "F3 C4 F4", "A2 E3 A3", "E3 B3 E4", "A2 E3 A3", "E3 B3 E4", "F3 C4 F4", "E3 B3 E4"], estilo: "japon" },
+  // Día 2, el Eje Cafetero: flauta de caña, tiple rasgueado a lo bambuco (3 + 3 + 2), bajo y guacharaca. Sol mayor.
+  cafetero: { bpm: 96, swing: 0, mel: "D5 - G5 - B5 A5 G5 -|E5 - G5 - A5 - - .|D5 - G5 - B5 C6 D6 -|B5 - A5 - G5 - - .|E6 - D6 B5 C6 - A5 -|B5 - G5 E5 D5 - - .|E5 G5 A5 B5 D6 - B5 A5|G5 - - - - - . .",
+    acordes: ["G3 B3 D4", "C3 E3 G3", "G3 B3 D4", "D3 F#3 A3", "C3 E3 G3", "G3 B3 D4", "D3 F#3 A3", "G3 B3 D4"], estilo: "andino" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
 };
@@ -2392,6 +2823,10 @@ function tocaPaso(c, bus, paso, t, dur8) {
     else if (c.estilo === "japon") {   // koto: la cuerda arranca un pelo alta y cae a su nota; un cuadrado suave la canta encima (lo "arcade")
       tono(bus, f * 1.03, t, 1.1, { tipo: "triangle", a: f, glide: .04, vol: .13, at: .002 }); tono(bus, f * 2, t, .25, { tipo: "sine", vol: .035, at: .002 });
       tono(bus, f, t, d * .9, { tipo: "square", vol: .022, filtro: 1900, sost: true, rel: .06, vib: 5.5, vibP: .005 }); }
+    else if (c.estilo === "andino") {   // flauta de caña: seno con soplo al empezar y vibrato que llega tarde
+      tono(bus, f, t, d * .95 + .08, { tipo: "sine", vol: .17, at: .035, vib: 5, vibP: .008, sost: true, rel: .08 });
+      tono(bus, f * 2, t, d * .9, { tipo: "sine", vol: .02, at: .04, sost: true, rel: .06 });
+      soplo(bus, t, .06, { tipo: "bandpass", f: f * 2, q: 3, vol: .025 }); }
     else tono(bus, f, t, d + .5, { tipo: "sine", vol: .09, at: .01, vib: 5.5, vibP: .01 }); }
   // acompañamiento
   if (c.estilo === "arcade") {
@@ -2417,6 +2852,14 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 3 || i === 7) soplo(bus, t, .03, { f: 2000, q: 4, vol: .06 });                                                    // borde del taiko "ka"
     if (i === 6) { soplo(bus, t, .025, { f: 2600, q: 12, vol: .07 }); soplo(bus, t + tc / 2, .025, { f: 2600, q: 12, vol: .05 }); } // hyoshigi (palitos)
     if (i === 0 && compas % 4 === 3) tono(bus, 2093, t, 1.2, { tipo: "sine", vol: .02, at: .002 });                             // campanita
+  } else if (c.estilo === "andino") {
+    // tiple: acorde rasgueado (cuerdas una tras otra) en 1, 4 y 7 — el golpe del bambuco
+    if (i === 0 || i === 3 || i === 6) { const baja = i === 3; ac.concat(ac[0] + 12).forEach((m, k) => { const j = baja ? ac.length - k : k;
+      tono(bus, hz(m + 12), t + j * .013, .45, { tipo: "triangle", vol: i === 0 ? .07 : .055, at: .002 }); tono(bus, hz(m + 24), t + j * .013, .2, { tipo: "sine", vol: .008, at: .002 }); }); }
+    if (i === 0) tono(bus, hz(raiz - 12), t, tc * 2.6, { tipo: "triangle", vol: .22, at: .01 });          // bajo
+    if (i === 4) tono(bus, hz(ac[2] - 24), t, tc * 2, { tipo: "triangle", vol: .16, at: .01 });
+    soplo(bus, t, i % 2 ? .03 : .05, { tipo: "highpass", f: 5200, vol: i % 3 === 0 ? .05 : .026 });      // guacharaca
+    if (i === 7 && compas % 2) tono(bus, 1568, t, .5, { tipo: "sine", vol: .012, at: .002 });            // pajarito-campanita
   } else { // bar: piano eléctrico a contratiempo + contrabajo caminando + escobillas
     if (i === 2 || i === 6) ac.forEach(m => { tono(bus, hz(m + 12), t, tc * 1.4, { tipo: "sine", vol: .03, at: .005 }); tono(bus, hz(m + 12) * 1.003, t, tc * 1.4, { tipo: "triangle", vol: .012, at: .005 }); });
     if (i % 2 === 0) { const cam = [raiz, ac[1], ac[2], raiz + 1 + (i === 6 ? 0 : 1)]; tono(bus, hz(cam[i / 2] - 12), t, tc * 1.8, { tipo: "triangle", vol: .15, at: .01 }); }
@@ -2697,13 +3140,13 @@ function fiesta(d) {
   const total = DATOS.dias.length, nom = esc(DATOS.dias[d].nombre.toLowerCase());
   const destellos = [[10, 20, 0], [84, 12, .5], [90, 72, 1], [6, 80, .8], [30, 4, .3], [70, 92, 1.2]]
     .map(([x, y, r]) => `<span class="chispa" style="left:${x}%;top:${y}%;animation-delay:${r}s"></span>`).join("");
-  $("#fiestaC").innerHTML = `<div class="nivel">¡Nivel completado!</div>
+  $("#fiestaC").innerHTML = `<div class="nivel" role="heading" aria-level="2" aria-label="¡Nivel completado!">${textoPx("¡Nivel completado!", "#ffd36a", "#7a3a1a", 3)}</div>
     <div class="pieza-caja"><canvas class="pieza" id="pieza" width="76" height="76" aria-label="Pieza ${d + 1} de ${total}"></canvas>${destellos}</div>
-    <h2 id="fiestaT">¡Felicidades!</h2>
+    <div id="fiestaT">${tituloPx("¡Felicidades!", "#fff6d6", "#7a3a1a", 6)}</div>
     <p>${d === total - 1
       ? `Has completado el ${nom} y obtuviste la última pieza del rompecabezas. ¡Ya las tienes todas: ve por tu sorpresa!`
       : `Has completado el ${nom} y has obtenido esta pieza del rompecabezas. Junta todas para desbloquear tu sorpresa al final del viaje.`}</p>
-    <button class="bloque oro" id="fiestaOk">Continuar</button>`;
+    <button class="bloque oro conIco" id="fiestaOk"><span>Continuar</span>${ICO.flechaOscura()}</button>`;
   $("#fiesta").classList.add("on");
   animaPieza($("#pieza"), d + 1, total);
   if (!sinMovimiento()) fuegos();
@@ -2786,12 +3229,12 @@ async function huellaDe(sal, cod) {
 }
 function hojaCodigoDia(sig) {
   const n = 6, dia = DATOS.dias[sig];
-  abreHoja(`<div class="eyebrow">${esc(dia.nombre)}</div>
-    <p class="pista-hoja">Escribe el código para abrir el ${esc(dia.nombre.toLowerCase())} antes de tiempo.</p>
+  abreHoja(`<div role="heading" aria-level="3" aria-label="${esc(dia.nombre)}">${textoPx(dia.nombre)}</div>
+    <p class="pxTexto" style="text-align:center">Escribe el código para abrir el ${esc(dia.nombre.toLowerCase())} antes de tiempo.</p>
     <form id="fDia" class="codigo-dia" autocomplete="off">
       <div class="casillas" id="casillas"></div>
       <p class="error" id="err"></p>
-      <button class="bloque vino" id="btnAbrir">Abrir el día</button>
+      <button class="pxOp verde" id="btnAbrir">${ICO.flecha()}<span>Abrir el día</span></button>
     </form>`, () => {
       montaCasillas(n, () => $("#fDia").requestSubmit());
       $("#fDia").addEventListener("submit", async e => {
@@ -2812,12 +3255,77 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 function hojaAvanzar() {
   if (!diaDisponible(est.dia + 1)) return hojaDescanso();
   const sig = DATOS.dias[est.dia + 1].nombre;
-  abreHoja(`<div class="eyebrow">Fin del ${esc(DATOS.dias[est.dia].nombre.toLowerCase())}</div><h3>¿Avanzamos al ${esc(sig.toLowerCase())}?</h3>
-    <p class="sub">Cuando avances ya no podrás volver a este mapa. Las fotos y los mensajes quedan guardados.</p>
-    <div class="botones"><button class="bloque" id="si">Avanzar</button><button class="bloque claro" id="no">Todavía no</button></div>`, () => {
+  abreHoja(`<div class="entra">
+      <canvas class="nochePx mapaPx" id="rutaPx" width="120" height="56"></canvas>
+      <div role="heading" aria-level="3" aria-label="¿Avanzamos al ${esc(sig.toLowerCase())}?">${textoPx(`¿Avanzamos al ${sig}?`)}</div>
+      <p class="pxTexto">Cuando avances ya no podrás volver a este mapa. Las fotos y los mensajes quedan guardados.</p>
+      <div class="pxMenu"><button class="pxOp verde" id="si"><span>Avanzar</span>${ICO.flecha()}</button><button class="pxOp centro" id="no">${ICO.atras()}<span>Todavía no</span></button></div>
+    </div>`, () => {
+      animaRuta($("#rutaPx"), est.dia + 1);
       $("#no").onclick = cierraHoja;
       $("#si").onclick = () => { SON.ui("sigue"); est.piezas[est.dia] = true; est.dia++; guarda(); cierraHoja(); entraAlDia(); };
     });
+}
+
+// Carretera en pixel art hacia el día que sigue: la moto rueda en su sitio y el paisaje (el del día nuevo) pasa hacia atrás,
+// con un letrero de madera que dice el día. Cada día tiene su cielo, sus montañas y lo que hay a la orilla.
+const RUTA_DIAS = [
+  null,
+  { cielo: ["#8fc3e6", "#a9d2ec", "#c6e2f0", "#e2f0f4"], lejos: "#7fa6a0", medio: "#3f7a4a", cerca: "#2f5a3e", pasto: "#4f8a52", orilla: "pino", nubes: "#ffffff" },
+  { cielo: ["#7fa7d0", "#9bbad8", "#bccbdc", "#d9dde0"], lejos: "#8a8f7a", medio: "#7a7a4a", cerca: "#5c5a32", pasto: "#8a8a4a", orilla: "frailejon", nubes: "#eef0f2" },
+  { cielo: ["#6d9ccc", "#8cb4dc", "#b4cfe8", "#dbe8f2"], lejos: "#9aaabb", medio: "#6d7f93", cerca: "#4f6150", pasto: "#6a8a5a", orilla: "nevado", nubes: "#ffffff" },
+  { cielo: ["#f4a06a", "#f7b97e", "#f9d19a", "#fbe6bc"], lejos: "#b9806a", medio: "#a8552f", cerca: "#6a5a4a", pasto: "#7a8a52", orilla: "casa", nubes: "#ffe0c8" },
+];
+function animaRuta(cv, d) {
+  const g = cv.getContext("2d"), W = 120, H = 56, R = RUTA_DIAS[d] || RUTA_DIAS[1];
+  const P = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const F = { px: P, pxA(x, y, w, h, c, al) { g.globalAlpha = al; P(x, y, w, h, c); g.globalAlpha = 1; }, luz(x, y, w, h, c, al) { g.globalAlpha = al; P(x, y, w, h, c); g.globalAlpha = 1; } };
+  const hz = 30, ry = 40, mx = 46;
+  const perfil = (x, base, amp, f1, f2, fase) => base - Math.round(amp * (.6 * Math.abs(Math.sin(x * f1 + fase)) + .4 * Math.sin(x * f2 + fase * 2)));
+  const orilla = (x, y) => {
+    if (R.orilla === "pino") { P(x, y - 2, 1, 2, "#4a3020"); P(x - 1, y - 5, 3, 3, "#1f4a2e"); P(x - 2, y - 3, 5, 1, "#1f4a2e"); P(x, y - 7, 1, 2, "#1f4a2e"); P(x, y - 5, 1, 1, "#3f7a4a"); }
+    else if (R.orilla === "frailejon") { P(x, y - 4, 1, 4, "#6a5a3a"); P(x - 1, y - 6, 3, 2, "#c8c89a"); P(x - 2, y - 5, 1, 1, "#c8c89a"); P(x + 2, y - 5, 1, 1, "#c8c89a"); P(x, y - 7, 1, 1, "#e8d86a"); }
+    else if (R.orilla === "nevado") { P(x - 1, y - 2, 3, 2, "#8a8a92"); P(x, y - 3, 2, 1, "#a8a8b0"); P(x - 1, y - 3, 1, 1, "#ffffff"); }
+    else { P(x - 3, y - 6, 7, 6, "#f4ead6"); P(x - 4, y - 8, 9, 2, "#a3342c"); P(x - 3, y - 9, 7, 1, "#a3342c"); P(x - 1, y - 3, 2, 3, "#6a3a1a"); P(x + 2, y - 5, 1, 1, "#9cc4e4"); }
+  };
+  // letrero de madera: dos palos, tabla y "DÍA N" en letras 3 × 5
+  const letrero = x => {
+    const txt = `DÍA ${d + 1}`, gl = ch => (ch === "Í" ? "#|#|#|#|#" : LETRAS_PX[ch] || LETRAS_PX[" "]).split("|"), ancho = [...txt].reduce((s, ch) => s + gl(ch)[0].length + 1, 1);
+    const y = ry - 15; P(x + 2, y + 7, 1, 8, "#5a3a1a"); P(x + ancho - 3, y + 7, 1, 8, "#5a3a1a");
+    P(x - 1, y - 3, ancho + 2, 11, "#5a3a1a"); P(x, y - 2, ancho, 9, "#c8935a"); P(x, y + 6, ancho, 1, "#a8733a");
+    let xx = x + 1; for (const ch of txt) { const f = gl(ch); f.forEach((fila, gy) => [...fila].forEach((v, gx) => { if (v === "#") P(xx + gx, y + 1 + gy, 1, 1, "#3a2410"); }));
+      if (ch === "Í") { P(xx, y - 1, 1, 1, "#3a2410"); P(xx + 1, y - 2, 1, 1, "#3a2410"); } xx += f[0].length + 1; }
+  };
+  let f = 0;
+  const cuadro = () => {
+    if (!cv.isConnected) return clearInterval(reloj);
+    const t = f / 12;
+    for (let y = 0; y < hz; y++) { const u = y / hz * (R.cielo.length - 1), a = Math.floor(u), fr = u - a;
+      for (let x = 0; x < W; x++) P(x, y, 1, 1, R.cielo[Math.min(R.cielo.length - 1, a + (fr * 16 > BAYER[(y & 3) * 4 + (x & 3)] ? 1 : 0))]); }
+    [[10, 5, .5], [70, 10, .8], [100, 3, .35]].forEach(([x0, y, v]) => { const x = ((x0 - t * 4 * v) % (W + 30) + W + 30) % (W + 30) - 22;
+      P(x + 2, y + 2, 16, 3, R.nubes); P(x + 5, y, 7, 2, R.nubes); P(x + 2, y + 5, 16, 1, R.cielo[1]); });
+    const des = (v) => t * v;   // cada capa se mueve más lento cuanto más lejos
+    if (R.orilla === "nevado") for (let x = 0; x < W; x++) {   // volcán nevado detrás de todo, casi quieto
+      const dx = Math.abs(x - (78 - t * .6)), pico = hz - 26 + Math.round(dx * .75), nieve = Math.max(0, 9 - Math.round(dx * .35) + ((x * 7) % 3));
+      if (pico < hz) { P(x, pico, 1, hz - pico, "#7f8fa6"); P(x, pico, 1, nieve, "#ffffff"); if (nieve) P(x, pico + nieve, 1, 1, "#d8e2ee"); }
+    }
+    for (let x = 0; x < W; x++) {
+      const xa = x + des(3), a = perfil(xa, hz - 6, 12, .05, .12, 1.2); P(x, a, 1, hz - a, R.lejos);
+      const xb = x + des(8), b = perfil(xb, hz, 7, .08, .19, 3.1); P(x, b, 1, ry - b, R.medio);
+      const xc = x + des(14), c = perfil(xc, hz + 5, 4, .11, .27, 5.3); P(x, c, 1, ry - c, R.cerca); P(x, c, 1, 1, R.pasto);
+    }
+    const s = des(30);
+    for (let k = 0; k < 6; k++) orilla(((k * 23 + 7 - s) % (W + 20) + W + 20) % (W + 20) - 10, ry);
+    P(0, ry, W, 9, "#3a3a44"); P(0, ry, W, 1, "#8a8a92"); P(0, ry + 8, W, 1, "#8a8a92");
+    for (let k = 0; k < 14; k++) P(((k * 10 - s) % W + W) % W, ry + 4, 5, 1, "#f4e7b0");
+    P(0, ry + 9, W, H - ry - 9, R.pasto);
+    for (let y = ry + 10; y < H; y += 2) for (let x = ((y * 7) % 9 - Math.round(s)) % 9; x < W; x += 9) if (x >= 0) P(x, y, 1, 1, R.cerca);
+    letrero(((60 - s) % (W + 110) + W + 110) % (W + 110) - 30);   // pasa con la carretera y vuelve cada tanto
+    dibujaMoto(F, mx, ry + 6, t, true, 1, true);
+    if (f % 3 === 0) P(mx - 11 - (f % 6 ? 2 : 0), ry + 3, 2, 1, "#c8c8d0");   // humito
+    f++;
+  };
+  cuadro(); const reloj = setInterval(cuadro, 1000 / 12);
 }
 
 async function entraAlDia() {
@@ -2828,8 +3336,17 @@ async function entraAlDia() {
   td.classList.add("on");
   await espera(80);
   pintaDia();
+  // Día recién empezado: llegan en moto desde el borde del mapa hasta el primer candado, que aparece cuando llegan.
+  const llega = d > 0 && !sinMovimiento() && porDia[d].every(i => !est.abiertas[i] && !completa(i));
+  if (llega) { pareja.s = pareja.obj = 0; pareja.modo = "moto"; $("#nodos").innerHTML = ""; mundoEl.scrollTop = centraEn(enLinea(plano.pl, 0).y - 20); }
   await espera(sinMovimiento() ? 600 : 1500);
   td.classList.remove("on");
+  if (!llega) return;
+  await espera(450);
+  pareja.obj = objetivoPareja(); camara = true;
+  while (pareja.s !== pareja.obj && est.dia === d) await espera(100);
+  await espera(250);
+  if (est.dia === d) pintaNodos(true);
 }
 
 // Iconito pixel desde filas de texto: cada letra es un color de la paleta, "." es vacío.
@@ -2841,6 +3358,12 @@ const ICO = {
   foto: () => icoPx(["kkkkkkkkkk", "kwwwwwwwwk", "kwwwwwwyyk", "kwwwwwwyyk", "kwwgwwwwwk", "kwgggwwgwk", "kggggggggk", "kggggggggk", "kkkkkkkkkk"], { k: "#2b211c", w: "#9cc4e4", y: "#ffd36a", g: "#4d8b31" }),
   cel: () => icoPx(["kkkkkkk", "kwwwwwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwwwwwk", "kwwkwwk", "kkkkkkk"], { k: "#2b211c", w: "#efe6d6", b: "#9cc4e4" }),
   ayuda: () => icoPx(["..kkkk..", ".kk..kk.", "......kk", ".....kk.", "....kk..", "...kk...", "........", "...kk...", "...kk..."], { k: "#2b211c" }),
+  chev: () => icoPx(["w...", "ww..", ".ww.", "..ww", ".ww.", "ww..", "w..."], { w: "#ffffff" }),
+  flechaOscura: () => icoPx(["....w...", "....ww..", "wwwwwww.", "wwwwwwww", "wwwwwww.", "....ww..", "....w..."], { w: "#4a2c03" }),
+  llave: () => icoPx(["..yyy.....", ".y...y....", ".y...yyyyy", ".y...y.y.y", "..yyy....."], { y: "#ffd36a" }),
+  puntos: () => icoPx(["ww..ww..ww", "ww..ww..ww"], { w: "#ffffff" }).replace("<svg ", '<svg class="puntos" '),
+  flecha: () => icoPx(["....w...", "....ww..", "wwwwwww.", "wwwwwwww", "wwwwwww.", "....ww..", "....w..."], { w: "#ffffff" }),
+  atras: () => icoPx(["...k....", "..kk....", ".kkkkkkk", "kkkkkkkk", ".kkkkkkk", "..kk....", "...k...."], { k: "#2b211c" }),
   cerrar: () => icoPx(["w.....w", "ww...ww", ".ww.ww.", "..www..", ".ww.ww.", "ww...ww", "w.....w"], { w: "#ffffff" }),
 };
 // Texto en letras de cuadritos (3 × 5; M, N y W más anchas) como SVG nítido. Las tildes y la Ñ llevan una marca arriba.
@@ -2849,7 +3372,7 @@ const LETRAS_PX = { A: ".#.|#.#|###|#.#|#.#", B: "##.|#.#|##.|#.#|##.", C: "###|
   L: "#..|#..|#..|#..|###", M: "#...#|##.##|#.#.#|#...#|#...#", N: "#..#|##.#|#.##|#..#|#..#", O: "###|#.#|#.#|#.#|###", P: "###|#.#|###|#..|#..",
   Q: "###|#.#|#.#|###|..#", R: "##.|#.#|##.|#.#|#.#", S: "###|#..|###|..#|###", T: "###|.#.|.#.|.#.|.#.", U: "#.#|#.#|#.#|#.#|###", V: "#.#|#.#|#.#|#.#|.#.",
   W: "#...#|#...#|#.#.#|##.##|#...#", X: "#.#|#.#|.#.|#.#|#.#", Y: "#.#|#.#|.#.|.#.|.#.", Z: "###|..#|.#.|#..|###",
-  "!": "#|#|#|.|#", "¡": "#|.|#|#|#", "?": "###|..#|.##|...|.#.", "¿": ".#.|...|##.|#..|###", ".": ".|.|.|.|#", ",": "..|..|..|.#|#.", " ": "..|..|..|..|.." };
+  "!": "#|#|#|.|#", "¡": "#|.|#|#|#", "?": "###|..#|.##|...|.#.", "¿": ".#.|...|##.|#..|###", ".": ".|.|.|.|#", "·": ".|.|#|.|.", ":": ".|#|.|#|.", "-": "..|..|##|..|..", "'": "#|#|.|.|.", ",": "..|..|..|.#|#.", " ": "..|..|..|..|.." };
 for (const [d, g] of Object.entries(GLIFOS)) LETRAS_PX[d] ??= g;
 function textoPx(txt, color = "#2b211c", sombra = "#d9a520", px = 6) {
   const BASE = { Á: "A", É: "E", Í: "I", Ó: "O", Ú: "U", Ñ: "N" };
@@ -2860,6 +3383,19 @@ function textoPx(txt, color = "#2b211c", sombra = "#d9a520", px = 6) {
     if (ch0 === "Ñ") { pon(x, -2); pon(x + 1, -2); pon(x + 2, -2); } else if (BASE[ch0]) pon(x + Math.floor(w / 2) + (w > 2 ? 1 : 0), -2);
     x += w + 1; }
   return `<svg class="pxTitulo" viewBox="0 -2 ${x} 7.5" style="width:min(${x * px}px,90%)" aria-hidden="true">${r}</svg>`;
+}
+// Corazón rojo en cuadritos (9 × 8) con brillo arriba a la izquierda.
+function corazonPx() {
+  return icoPx([".kk...kk.", "krwk.krrk", "kwrrkrrrk", "krrrrrrdk", ".krrrrdk.", "..krrdk..", "...kdk...", "....k...."], { k: "#5a0f1a", r: "#e0344f", w: "#ffb3c0", d: "#a81d36" });
+}
+// Título en letras de cuadritos que se parte en renglones por palabras (cada letra mide 4 unidades con su espacio).
+function tituloPx(txt, color = "#2b211c", sombra = "#d9a520", px = 5, maxU = 68) {
+  const ancho = w => [...w].reduce((s, ch) => s + ((LETRAS_PX[{ Á: "A", É: "E", Í: "I", Ó: "O", Ú: "U", Ñ: "N" }[ch.toUpperCase()] || ch.toUpperCase()] || "..").split("|")[0].length + 1), 0);
+  const lineas = []; let l = "";
+  const palabras = String(txt).split(/\s+/).filter(Boolean).reduce((a, w) => (w === "·" && a.length ? a[a.length - 1] += " ·" : a.push(w), a), []);   // el "·" se queda con la palabra anterior
+  for (const p of palabras) { const c = l ? l + " " + p : p; if (l && ancho(c) > maxU) { lineas.push(l); l = p; } else l = c; }
+  if (l) lineas.push(l);
+  return `<div class="pxTit" role="heading" aria-level="3" aria-label="${esc(txt)}">${lineas.map(x => textoPx(x, color, sombra, px)).join("")}</div>`;
 }
 function hojaMenu() {
   abreHoja(`<div id="mTitulo" role="heading" aria-level="3" aria-label="Opciones">${textoPx("OPCIONES")}</div>
@@ -2885,7 +3421,7 @@ function hojaMenu() {
     });
 }
 function hojaBorrar() {
-  abreHoja(`<h3>¿Empezar de cero?</h3>
+  abreHoja(`${tituloPx("¿Empezar de cero?")}
     <p class="sub">Se borran el progreso y todas las fotos guardadas en este celular. No se puede deshacer.</p>
     <div class="botones">
       <button class="bloque" id="bSi" style="background:#a3342c">Sí, borrar todo</button>
@@ -2901,6 +3437,7 @@ function hojaBorrar() {
       };
     });
 }
+for (const id of ["#btnMenu", "#btnMenu2"]) if ($(id)) $(id).innerHTML = ICO.puntos();   // los tres puntos en cuadritos
 $("#btnMenu").addEventListener("click", hojaMenu);
 $("#btnSon").innerHTML = icoSon(SON.on);
 $("#btnSon").addEventListener("click", () => { sonido(); SON.activa(!SON.on); if (SON.on) SON.ui("toque"); });
@@ -2949,7 +3486,7 @@ function pintaPremio(animar) {
   const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(tmp, 0, 0, c.width, c.height);
   const nodos = Array.from({ length: N }, (_, i) => {
     const [x, y] = u(POS[i]);
-    const inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon" style="font-size:15px">❤️</span>`;
+    const inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon chico">${corazonPx()}</span>`;
     return `<button class="nodo completo" data-i="${i}" style="left:${x}px;top:${y}px">${inner}</button>`;
   }).join("");
   escena.style.width = w + "px"; escena.style.height = h + "px";
@@ -2959,7 +3496,7 @@ function pintaPremio(animar) {
       <path class="trazo" id="trazo" d="${D_PATH}" stroke-width="16" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${animar ? 1 : 0}"/></svg>
     <div id="nodosPremio">${nodos}</div>`);
   const pie = $("#piePremio");
-  pie.innerHTML = `<h2>${esc(DATOS.recompensa.titulo)}</h2><p>${esc(DATOS.recompensa.texto)}</p>
+  pie.innerHTML = `${tituloPx(DATOS.recompensa.titulo, "#ffd36a", "#7a3a1a", 5)}<p>${esc(DATOS.recompensa.texto)}</p>
     <div class="fila"><button class="bloque oro" id="pGuardar">Guardar imagen</button><button class="bloque claro" id="pRespaldo">Respaldar fotos</button></div>`;
   $("#pGuardar").onclick = exportar; $("#pRespaldo").onclick = respaldar;
   $("#nodosPremio").onclick = e => { const b = e.target.closest(".nodo"); if (b) hojaRecuerdo(+b.dataset.i, false); };
