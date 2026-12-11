@@ -1578,7 +1578,7 @@ const ESCENAS = {
       for (const [x, y, v] of [[100, 180, 0], [66, 214, 2], [110, 248, 1]]) A.spr(S.mataFlor(v), x, y);
       A.spr(S.kiosco(1), 110, 186);
       // Árboles en las calles del barrio y el cable a Villamaría con sus cabinas.
-      for (const [x, y, v] of [[176, 70, 0], [144, 76, 1], [112, 62, 0], [182, 226, 0], [150, 232, 1], [178, 150, 1], [2, 60, 0], [2, 180, 1]]) A.spr(S.arbolGrande(v), x - 10, y - 34);
+      for (const [x, y, v] of [[176, 70, 0], [144, 76, 1], [112, 62, 0], [182, 226, 0], [150, 232, 1], [2, 60, 0], [2, 180, 1]]) A.spr(S.arbolGrande(v), x - 10, y - 34);
       const l1 = A.linea(116, 112, 204, 40, "#2a2a2a", 5);
       A.act({ tipo: "cable", l: l1, n: 3, vel: .035, w: 6, h: 5, col: "#3b6fb0", ventana: true });
       A.act({ tipo: "cabinas" });
