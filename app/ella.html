@@ -1040,10 +1040,6 @@ const S = {
     R(14, 36, 8, 12, "#5e3c20"); R(14, 35, 8, 1, "#7aa0c8"); R(18, 36, 1, 12, "#4a2e18");
     for (const x of [4, 27]) { E(x, 34, 4, 7, "#9fc4ea"); R(x, 34, 4, 1, "#7aa0c8"); }
     R(0, 48, 36, 2, "#a39e98"); }),
-  // Árbol del parque podado en bola, con el tronco pintado de blanco abajo.
-  arbolPodado: v => hazSprite("arbolPodado" + v, 14, 20, ({ R, O, P }) => { const c = [["#2f6b2e", "#3f8236", "#5aa04a"], ["#2a5e34", "#3a7a42", "#56984e"]][v % 2];
-    O(7, 18, 5, 1, "rgba(0,0,0,.2)"); R(6, 11, 2, 7, "#6b4a2e"); R(6, 15, 2, 3, "#f4efe6"); O(7, 7, 6, 6, c[0]); O(6, 6, 5, 5, c[1]); O(5, 4, 3, 2, c[2]);
-    for (const [x, y] of [[3, 7], [9, 5], [8, 10], [4, 10]]) P(x, y, c[2]); }),
   // Farol de parque de hierro negro con su lámpara de cuatro vidrios.
   farolPueblo: () => hazSprite("farolPueblo", 7, 20, ({ R, E, P }) => { R(3, 6, 1, 13, "#22252a"); R(1, 19, 5, 1, "#22252a"); R(2, 18, 3, 1, "#22252a"); R(1, 1, 5, 1, "#22252a"); P(3, 0, "#22252a"); E(1, 2, 5, 3, "#ffe3a0"); R(3, 2, 1, 3, "#22252a"); R(1, 5, 5, 1, "#22252a"); }),
   // Banca de parque de madera verde con patas de hierro.
@@ -1853,7 +1849,7 @@ const ESCENAS = {
     } },
   // Murillo (Tolima): Plaza de Bolívar grande y plana con el parque de árboles podados, busto en el centro, bancas verdes y faroles;
   // alrededor casas de tabla parada de colores con techo de zinc, la iglesia blanca y la alcaldía con bandera; el Nevado del Ruiz atrás.
-  pueblo: { base: "pasto", camino: "adoquin", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .06]],
+  pueblo: { base: "prado", camino: "adoquin", luz: "dia", relleno: [[r => S.flores(r() * 4 | 0), .06]],
     poner(A) {
       A.suelo(4, 8, 11, 8, "adoquin"); A.suelo(4, 13, 11, 13, "adoquin"); A.suelo(4, 9, 4, 12, "adoquin"); A.suelo(5, 9, 11, 12, "prado");
       A.suelo(4, 6, 11, 7, "anden"); A.suelo(4, 14, 11, 15, "anden");
@@ -1867,21 +1863,20 @@ const ESCENAS = {
         // Matas de flores en los bordes de los prados.
         for (let i = 0; i < 12; i++) { const x = 88 + (i * 37) % 96, y = 152 + (i * 23) % 50; if (Math.abs(x - 135) < 6 || Math.abs(y - 176) < 5) continue; P_(x, y, 1, 1, ["#ef6f8f", "#f4d35e", "#e0403a", "#f1ece4"][i % 4]); }
       });
-      A.spr(S.volcan(), 96, 40); A.act({ tipo: "humo", x: A.X(144), y: A.Y(40), col: "#e6e3de" });
       // Casas que suben por la loma detrás de la plaza, con pinos y un potrero.
-      A.spr(S.casaTabla(4), 70, 52); A.spr(S.casaTabla(2), 92, 62); A.spr(S.casaTabla(5), 74, 74); A.spr(S.pino(), 98, 40); A.spr(S.pino(), 66, 40);
-      A.spr(S.arbolPodado(0), 104, 84);
+      A.spr(S.casaTabla(4), 70, 52); A.spr(S.casaTabla(2), 92, 62); A.spr(S.casaTabla(5), 74, 74); A.spr(S.casaTabla(1), 148, 66); A.spr(S.casaTabla(3), 170, 72);
+      A.spr(S.arbolGrande(1), 112, 46); A.spr(S.arbolGrande(2), 164, 36); A.spr(S.arbolOrq(0), 94, 86);
       A.spr(S.casaTabla(0), 66, 100); A.spr(S.casaTabla(1), 88, 100); A.spr(S.iglesiaPueblo(), 112, 78); A.spr(S.casaTabla(6), 148, 100); A.spr(S.casaTabla(3), 170, 100);
       [66, 87, 108, 129, 150, 171].forEach((x, i) => A.spr(S.casaTabla([2, 5, 4, 1, 0, 3][i]), x, 228));
       // Parque: árboles podados en las esquinas de cada prado, busto en el centro, bancas y faroles en el andén.
-      for (const [x, y] of [[88, 146], [114, 146], [150, 146], [88, 184], [114, 186], [152, 186], [172, 184]]) A.spr(S.arbolPodado((x + y) % 2), x, y);
+      for (const [x, y] of [[88, 142], [160, 176], [90, 176]]) A.spr(S.arbolOrq((x + y) % 3), x, y);
       A.spr(S.busto(), 130, 164);
       for (const x of [92, 116, 150, 174]) { A.spr(S.bancaVerde(), x, 139); A.spr(S.bancaVerde(), x, 209); }
       for (const [x, y] of [[82, 126], [110, 126], [160, 126], [186, 126], [82, 196], [110, 196], [160, 196], [186, 196]]) { const f = A.spr(S.farolPueblo(), x, y); A.luz(x + 3, y + 3, 12, "#ffd38a"); }
       A.spr(S.willys(), 66, 212);
       A.gente(84, 176, 100, 4); A.parejas(96, 214, 80, 1);
       A.act({ tipo: "palomas", pts: A.pts([[124, 196], [140, 198], [128, 158], [146, 160]]), col: "#9a9aa2" });
-      A.perro(160, 222, 20, "#a5703f", { manchas: true }); A.gato(A.spr(S.arbolPodado(1), 172, 146), "#e0a050");
+      A.perro(160, 222, 20, "#a5703f", { manchas: true }); A.gato(A.spr(S.arbolOrq(1), 160, 142), "#e0a050");
       // Las vaquitas en el potrero junto a la entrada del pueblo.
       A.vacas([{ x: 14, y: 132, modo: "come", col: 0, ubre: true }, { esp: "caballo", x: 16, y: 176, modo: "come", col: 1 }, { x: 16, y: 214, modo: "echada", col: 2 }]);
       A.act({ tipo: "pajaros", y: A.Y(70), n: 3, v: 7, off: 5 });
