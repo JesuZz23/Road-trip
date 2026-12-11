@@ -1132,33 +1132,34 @@ function colorSuelo(t, x, y, h) {
       if (h > .996) return os ? 0x8fd06a : [0xffffff, 0xf4d35e, 0xef6f8f, 0xb58df0][Math.floor(hash(x, y, 64) * 4)];
       if (os) return v < .36 ? 0x285632 : v < .52 ? 0x2e6436 : v < .68 ? 0x36703a : 0x3e7c3e;
       return v < .36 ? 0x438c3e : v < .52 ? 0x4e9a42 : v < .68 ? 0x5aa646 : 0x68b24c; }
-    case "barrio": {   // ciudad desde arriba: manzanas con casas de distinto ancho, techo de teja a dos aguas o plancha con tanque, sombra sobre la calle y patios verdes
+    case "barrio": {   // ciudad desde arriba: casas con techo de cuatro aguas (cada cara con su luz), planchas con tanque, patios con árbol y sombra sobre la calle
       const BW = 40, BH = 36, bx = x % BW, by = y % BH, ix = Math.floor(x / BW), iy = Math.floor(y / BH);
-      if (bx < 5 || by < 5) { const som = bx < 2 && by >= 6 || by < 2 && bx >= 6;   // sombra de las casas sobre la calle
+      if (bx < 5 || by < 5) { const som = bx < 2 && by >= 6 || by < 2 && bx >= 6;
         let c = (bx === 0 || bx === 4 || by === 0 || by === 4) ? ((x + y) % 6 ? 0xb9b4ac : 0x9d978e) : hash(x, y, 92) < .5 ? 0x4a4a52 : 0x52525a;
         return som ? dk(c, .72) : c; }
       const u = bx - 5, v = by - 5, fila = v < 15 ? 0 : 1, hv = v % 15;
-      // Cortes de las casas a lo largo de la fila: anchos de 6 a 11 px.
-      let a = 0, k = 0, w = 0; for (;; k++) { w = 6 + (hash(ix * 13 + k, iy * 2 + fila, 95) * 6 | 0); if (a + w > u) break; a += w; }
-      const hu = u - a, id = ix * 31 + k, jd = iy * 2 + fila;
-      if (hash(id, jd, 91) < .15) { if (hv === 0 || hu === 0) return 0x9d978e; const pc = colorSuelo("prado", x, y, hash(x, y, 17));   // patio con una mata
-        return hash(id, jd, 96) < .5 && Math.hypot(hu - w / 2, hv - 7) < 2.6 ? (hu + hv) & 1 ? 0x2f6a2a : 0x3f8236 : pc; }
-      if (hu === w - 1) return 0x3a2e28;
+      let a = 0, k = 0, w = 0; for (;; k++) { w = 9 + (hash(ix * 13 + k, iy * 2 + fila, 95) * 6 | 0); if (a + w > u || a + w > 34) break; a += w; }
+      if (a + w > 35) w = 35 - a;
+      const hu = u - a, id = ix * 31 + k, jd = iy * 2 + fila, W = w - 1, H = 15;
+      if (hu === W) return 0x2e2622;   // junta entre casas
+      if (hash(id, jd, 91) < .16) {   // patio o solar con un árbol visto desde arriba
+        const pc = colorSuelo("prado", x, y, hash(x, y, 17)), cx = (W - 1) / 2, cy = 7, r = Math.min(W, H) / 2 - .5, d = Math.hypot(hu - cx, hv - cy);
+        if (d < r) { const l = (hu - cx) * -.6 + (hv - cy) * -.8; return d > r - 1 ? 0x24502a : l > r * .45 ? 0x6aae52 : l > -r * .2 ? 0x3f8236 : 0x2f6a2a; }
+        if (d < r + 1.6 && hu > cx && hv > cy) return dk(pc, .7);
+        return pc; }
       const RO = [0xa5503b, 0xae5640, 0x9a5a44, 0xb4603f, 0xa04a38, 0xa5503b, 0x9a5a44, 0xb4603f, 0x8f949a, 0xcfcac0];
-      const ci = Math.floor(hash(id, jd, 93) * RO.length); let c = RO[ci];
-      if (hv === 0 || hv === 14) return dk(c, .62);
+      const ci = Math.floor(hash(id, jd, 93) * RO.length), c = RO[ci];
+      if (hv === 0 || hu === 0 || hv === H - 1 || hu === W - 1) return dk(c, .55);   // contorno
       if (ci >= 8) {   // plancha de concreto: tanque azul y a veces ropa colgada
-        if (hu >= 1 && hu <= 3 && hv >= 2 && hv <= 4) return hu === 1 || hv === 2 ? 0x5a8ad0 : 0x2f5fa0;
-        if (hash(id, jd, 97) < .5 && hv === 9 && hu >= 1 && hu < w - 2) return [0xf1ece4, 0xd8344a, 0xf2c14e, 0x3b6fb0][(hu >> 1) & 3];
-        if (hu === w - 2 || hv === 13) return dk(c, .82);
-        return (hu + hv * 3) % 7 === 0 ? dk(c, .94) : c; }
-      if (hv === 7) return lt(c, 1.22);   // cumbrera
-      c = hv < 7 ? lt(c, 1.08) : dk(c, .86);
-      if (hv % 2 === 0) c = dk(c, .93);
-      if (hu === 0) c = lt(c, 1.06);
-      if (hash(id, jd, 94) < .25 && hu >= 2 && hu <= 3 && hv >= 3 && hv <= 4) return 0x6a6a72;   // chimenea
-      if (hash(id, jd, 98) < .12 && hu >= w - 4 && hu <= w - 3 && hv >= 10 && hv <= 11) return hv === 10 ? 0x4d8b31 : 0x6b4a2b;   // matera en el alero
-      return c; }
+        if (hu >= 2 && hu <= 4 && hv >= 2 && hv <= 4) return hu === 2 || hv === 2 ? 0x5a8ad0 : 0x2f5fa0;
+        if (hash(id, jd, 97) < .6 && hv === 9 && hu >= 2 && hu < W - 2) return [0xf1ece4, 0xd8344a, 0xf2c14e, 0x3b6fb0][(hu >> 1) & 3];
+        return (hu + hv * 3) % 9 === 0 ? dk(c, .92) : c; }
+      // Techo de cuatro aguas: la cara de arriba con luz, la de abajo en sombra, los lados en medio tono y la cumbrera clara.
+      const dt = hv, db = H - 1 - hv, dl = hu, dr = W - 1 - hu, m = Math.min(dt, db, dl, dr);
+      let t = m === dt ? lt(c, 1.18) : m === db ? dk(c, .72) : m === dl ? c : dk(c, .86);
+      if (hv === 7 && dl >= 6 && dr >= 6) t = lt(c, 1.32);
+      if (dt !== m && db !== m && (dl === dt || dl === db || dr === dt || dr === db)) t = lt(c, 1.25);   // limas en las esquinas
+      return hash(x, y, 99) < .12 ? dk(t, .92) : t; }
     case "anden": return (lx % 8 === 0 || ly % 8 === 0) ? 0x9d978e : (h < .5 ? 0xb9b4ac : 0xc2bdb5);
     case "adoquin": { const f = y >> 2, off = (f & 1) * 4; if ((y & 3) === 3 || ((x + off) & 7) === 7) return 0x6f574d; return hash((x + off) >> 3, f, 5) < .5 ? 0xa0786a : 0x8f6a5d; }
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
@@ -1577,8 +1578,7 @@ const ESCENAS = {
       A.spr(S.banca(), 92, 200); A.spr(S.banca(), 70, 230); A.perro(96, 240, 14, "#8a5a32", { dueno: true, ropa: "#3b6fb0" });
       for (const [x, y, v] of [[100, 180, 0], [66, 214, 2], [110, 248, 1]]) A.spr(S.mataFlor(v), x, y);
       A.spr(S.kiosco(1), 110, 186);
-      // Árboles en las calles del barrio y el cable a Villamaría con sus cabinas.
-      for (const [x, y, v] of [[176, 70, 0], [144, 76, 1], [112, 62, 0], [182, 226, 0], [150, 232, 1], [2, 60, 0], [2, 180, 1]]) A.spr(S.arbolGrande(v), x - 10, y - 34);
+      // El cable a Villamaría con sus cabinas.
       const l1 = A.linea(116, 112, 204, 40, "#2a2a2a", 5);
       A.act({ tipo: "cable", l: l1, n: 3, vel: .035, w: 6, h: 5, col: "#3b6fb0", ventana: true });
       A.act({ tipo: "cabinas" });
