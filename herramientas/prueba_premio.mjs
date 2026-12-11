@@ -12,4 +12,5 @@ const pag = await ctx.newPage(); const err = []; pag.on("pageerror", e => err.pu
 await pag.goto(`http://127.0.0.1:${PUERTO}/`); await pag.waitForTimeout(1500); await pag.click("#splash"); await pag.waitForTimeout(2500);
 await pag.evaluate(() => { porDia[4].forEach(i => est.rescatadas[i] = true); est.piezas[4] = true; guarda(); pintaAbajo(); });
 for (const [k, t] of [0, 300, 700].entries()) { await pag.waitForTimeout(t); await pag.screenshot({ path: sal.replace(/\.png$/, `-${k}.png`) }); }
+if (process.env.FINAL) { await pag.evaluate(() => $("#btnPremio").click()); await pag.waitForTimeout(9000); await pag.screenshot({ path: sal.replace(/\.png$/, "-final.png") }); }
 console.log(err.length ? "ERRORES: " + err : "sin errores"); await nav.close(); srv.kill();

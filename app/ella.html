@@ -50,6 +50,7 @@
   .menu { width: 40px; height: 36px; justify-content: center; font-size: 18px; }
   .icoSon { width: 26px; height: 20px; shape-rendering: crispEdges; display: block; }
   .bloque.conIco { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .bloque.conIco svg { width: 22px; height: auto; max-height: 22px; shape-rendering: crispEdges; flex: none; }
 
   .nodo { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 10px; display: grid; place-items: center;
           background: #3b332c; color: #fff; box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), inset 3px 3px 0 rgba(255,255,255,.18), 0 3px 0 rgba(0,0,0,.45);
@@ -63,7 +64,9 @@
   /* Medidas explícitas: Safari no resuelve bien height:100% de una imagen dentro de un botón. */
   .nodo.completo img { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none;
                        object-fit: cover; border-radius: 7px; display: block; }
-  .nodo.completo .corazon { font-size: 22px; }
+  .nodo.completo .corazon { position: absolute; inset: 0; display: grid; place-items: center; }
+  .nodo.completo .corazon svg { width: 27px; height: 24px; display: block; shape-rendering: crispEdges; }
+  .nodo.completo .corazon.chico svg { width: 18px; height: 16px; position: static; }
   .nodo .num { position: absolute; right: -8px; top: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: #1d1a17; color: #fff;
                font: 700 11px/20px var(--mono); text-align: center; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
   .nodo.aparece { animation: aparece .6s cubic-bezier(.2,1.4,.4,1) both; }
@@ -209,12 +212,12 @@
   .nocheTxt { font: 700 17px/1.35 var(--mono); color: var(--ink); margin: 0 0 6px; }
   .nocheSub { font: 500 13px/1.35 var(--mono); color: var(--muted); margin: 0 0 16px; }
   .codigo-dia { margin-top: 14px; }
-  .codigo-dia .casillas { gap: 10px; padding: 3px; }
-  .codigo-dia .casilla { border-radius: 0; border: 0; background: #fffaf2;
+  .casillas { gap: 10px; padding: 3px; }
+  .casilla { border-radius: 0; border: 0; background: #fffaf2;
                          box-shadow: 0 -3px 0 #c9b59b, 0 3px 0 #c9b59b, -3px 0 0 #c9b59b, 3px 0 0 #c9b59b, inset 0 -4px 0 #ece1d0; }
-  .codigo-dia .casilla.llena { box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, inset 0 -4px 0 #ece1d0; }
-  .codigo-dia .casilla.actual { box-shadow: 0 -3px 0 var(--vino), 0 3px 0 var(--vino), -3px 0 0 var(--vino), 3px 0 0 var(--vino), inset 0 -4px 0 #ece1d0; }
-  .codigo-dia .casilla.actual::after { width: 3px; border-radius: 0; }
+  .casilla.llena { box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, inset 0 -4px 0 #ece1d0; }
+  .casilla.actual { box-shadow: 0 -3px 0 var(--vino), 0 3px 0 var(--vino), -3px 0 0 var(--vino), 3px 0 0 var(--vino), inset 0 -4px 0 #ece1d0; }
+  .casilla.actual::after { width: 3px; border-radius: 0; }
   .codigo-dia .pxOp { margin-top: 6px; }
   /* Menú en pixel art: botones con esquinas escalonadas (el borde se arma con cuatro sombras sin difuminar). */
   .pxTitulo { display: block; margin: 4px auto 20px; height: auto; shape-rendering: crispEdges; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -285,6 +288,65 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   }
+
+  /* =========== Pixel art general =========== */
+  /* Borde de cuadritos: cuatro sombras sin difuminar dejan las esquinas vacías, como un borde escalonado. */
+  .bloque { border-radius: 0; font: 700 16px/1.15 var(--mono); letter-spacing: .01em; width: calc(100% - 6px); margin: 3px auto; padding: 15px 12px 17px;
+            --b: #1f3a14; --luz: #7cc04f; --som: #356b20;
+            box-shadow: 0 -3px 0 var(--b), 0 3px 0 var(--b), -3px 0 0 var(--b), 3px 0 0 var(--b), inset 0 3px 0 var(--luz), inset 0 -5px 0 var(--som), 0 8px 0 rgba(43,33,28,.25);
+            transition: none; }
+  .bloque:active { transform: translateY(3px); box-shadow: 0 -3px 0 var(--b), 0 3px 0 var(--b), -3px 0 0 var(--b), 3px 0 0 var(--b), inset 0 3px 0 var(--som); }
+  .bloque.vino { --b: #3e0f1c; --luz: #b2475e; --som: #5a1828; }
+  .bloque.oro { background: #f0b93a; color: #4a2c03; --b: #4a2c03; --luz: #fff0a8; --som: #c4861c; }
+  .bloque.claro { background: #fffaf2; --b: #2b211c; --luz: #ffffff; --som: #e3d6c5; }
+  #bSi { --b: #4a120e; --luz: #d0564c; --som: #7a2018; }
+  .botones { gap: 14px; }
+  /* Hoja: esquinas rectas, borde de cuadritos arriba y asa pixel */
+  .hoja, .hoja.con-teclado { border-radius: 0; box-shadow: 0 -3px 0 #2b211c, inset 0 3px 0 #fffaf2, 0 -9px 0 rgba(0,0,0,.18); }
+  .asa { width: 36px; height: 6px; border-radius: 0; background: #d4c4ae; box-shadow: 0 3px 0 #bfae96; }
+  .hoja .sub, .texto, .bienvenida p { font-family: var(--mono); font-size: 14.5px; line-height: 1.55; }
+  .texto { font-size: 15px; }
+  .pista-hoja { font: 500 16.5px/1.5 var(--mono); color: var(--vino); text-align: center; }
+  .eyebrow { display: table; margin: 6px auto 12px; padding: 5px 8px 4px; background: #2b211c; color: #ffd36a; font: 700 11px/1 var(--mono); letter-spacing: .16em;
+             box-shadow: 0 -2px 0 #2b211c, 0 2px 0 #2b211c; }
+  .pxTit { margin: 2px 0 14px; } .pxTit .pxTitulo { margin: 0 auto 7px; }
+  .msg { font: 500 15px/1.6 var(--mono); border-radius: 0; border-left: 0; background: #fffaf2; padding: 14px 16px 14px 22px; position: relative; margin: 16px 3px 0;
+         box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c; }
+  .msg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--vino); box-shadow: 3px 0 0 #b2475e; }
+  .foto, .previa .foto { border-radius: 0; margin-left: 3px; margin-right: 3px; box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c, 0 9px 0 rgba(43,33,28,.2); }
+  .foto { margin-top: 18px; margin-bottom: 10px; }
+  .miniatura { font: 500 11.5px/1.3 var(--mono); }
+  .miniatura span { border-radius: 0; box-shadow: 0 -3px 0 #e8a93a, 0 3px 0 #e8a93a, -3px 0 0 #e8a93a, 3px 0 0 #e8a93a; }
+  .miniatura img { border-radius: 0; }
+  .rescate-link { font: 500 13px/1.3 var(--mono); text-decoration-style: dotted; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .error { font: 600 13.5px/1.4 var(--mono); }
+  /* Barra de arriba */
+  .chip { border-radius: 0; background: rgba(20,16,12,.8); box-shadow: 0 -2px 0 rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.55), -2px 0 0 rgba(0,0,0,.55), 2px 0 0 rgba(0,0,0,.55),
+          inset 0 2px 0 rgba(255,255,255,.16), inset 0 -3px 0 rgba(0,0,0,.35); }
+  .chip.menu svg.puntos { width: 18px; height: 6px; shape-rendering: crispEdges; display: block; }
+  .chip.menu:active { transform: translateY(2px); }
+  /* Pista flotante */
+  .pista-flotante { border-radius: 0; font: 500 13.5px/1.5 var(--mono); padding: 10px 14px 11px;
+                    box-shadow: 0 -3px 0 rgba(0,0,0,.6), 0 3px 0 rgba(0,0,0,.6), -3px 0 0 rgba(0,0,0,.6), 3px 0 0 rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12); }
+  .pista-flotante i { font: italic 600 13.5px/1.5 var(--mono); }
+  /* Candados del mapa: esquinas rectas con borde escalonado */
+  .nodo { border-radius: 0; box-shadow: 0 -3px 0 #1d1a17, 0 3px 0 #1d1a17, -3px 0 0 #1d1a17, 3px 0 0 #1d1a17, inset 0 3px 0 rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.3), 0 7px 0 rgba(0,0,0,.35);
+          transition: none; }
+  .nodo:active { transform: translateY(2px); }
+  .nodo.activo { box-shadow: 0 -3px 0 #1d1a17, 0 3px 0 #1d1a17, -3px 0 0 #1d1a17, 3px 0 0 #1d1a17, inset 0 3px 0 #fff, inset 0 -4px 0 #d9ccb8, 0 7px 0 rgba(0,0,0,.35); }
+  .nodo.foto-pendiente { box-shadow: 0 -3px 0 #4a2c03, 0 3px 0 #4a2c03, -3px 0 0 #4a2c03, 3px 0 0 #4a2c03, inset 0 3px 0 #fff0a8, inset 0 -4px 0 #c4861c, 0 7px 0 rgba(0,0,0,.35); }
+  .nodo.activo::after, .nodo.foto-pendiente::after { border-radius: 0; inset: -9px; animation: latido 1.6s steps(5) infinite; }
+  .nodo.completo { box-shadow: 0 -3px 0 #e8a93a, 0 3px 0 #e8a93a, -3px 0 0 #e8a93a, 3px 0 0 #e8a93a, 0 -6px 0 #4a2c03, 0 6px 0 #4a2c03, -6px 0 0 #4a2c03, 6px 0 0 #4a2c03, 0 10px 0 rgba(0,0,0,.35); }
+  .nodo.completo img, .escena .nodo.completo img { border-radius: 0; image-rendering: auto; }
+  .nodo .num { border-radius: 0; box-shadow: 0 -2px 0 #fff6d6, 0 2px 0 #fff6d6, -2px 0 0 #fff6d6, 2px 0 0 #fff6d6; }
+  .escena .nodo { border-radius: 0; }
+  /* Celebración y recompensa */
+  .fiesta-c p, .pie-premio p { font-family: var(--mono); font-size: 14.5px; line-height: 1.55; }
+  .fiesta-c .pxTit { margin: 10px 0 12px; }
+  .fiesta-c .nivel .pxTitulo { margin: 0 auto; }
+  .pie-premio .pxTit { margin: 16px 0 8px; }
+  .pie-premio .fila { gap: 14px; }
+  .pie-premio .bloque { font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -1881,7 +1943,7 @@ function pintaNodos(nuevo) {
     if (z.k > visible) return;   // lo de más adelante sigue bajo la niebla
     const i = z.i, e = estado(i);
     let cls = "nodo", inner = "";
-    if (e === "completo") { cls += " completo"; inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon">❤️</span>`; }
+    if (e === "completo") { cls += " completo"; inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon">${corazonPx()}</span>`; }
     else if (e === "foto-pendiente") { cls += " foto-pendiente"; inner = CAMARA; }
     else if (i === act) { cls += " activo"; inner = CANDADO; }
     else return;
@@ -2100,7 +2162,7 @@ function hojaCodigo(i) {
     <form id="fCodigo" autocomplete="off">
       <div class="casillas" id="casillas"></div>
       <p class="error" id="err"></p>
-      <button class="bloque vino" id="btnAbrir">Abrir el candado</button>
+      <button class="bloque vino conIco" id="btnAbrir">${ICO.llave()}<span>Abrir el candado</span></button>
       <button type="button" class="rescate-link" id="btnSos">Tengo un código de rescate</button>
     </form>`, () => {
       let n = DATOS.paradas[i].letras;
@@ -2110,10 +2172,10 @@ function hojaCodigo(i) {
       $("#fCodigo").addEventListener("submit", async e => {
         e.preventDefault();
         const v = $("#inCodigo").value; if (normaliza(v).length < n) { $("#err").textContent = `Faltan letras: son ${n}.`; return; }
-        $("#btnAbrir").disabled = true; $("#btnAbrir").textContent = "Abriendo…"; $("#err").textContent = "";
+        $("#btnAbrir").disabled = true; $("#btnAbrir").lastElementChild.textContent = "Abriendo…"; $("#err").textContent = "";
         const r = await intenta(i, v);
         if (!r) {
-          $("#btnAbrir").disabled = false; $("#btnAbrir").textContent = "Abrir el candado";
+          $("#btnAbrir").disabled = false; $("#btnAbrir").lastElementChild.textContent = "Abrir el candado";
           $("#err").textContent = "Ese código no abre este candado. Pídemelo otra vez."; SON.ui("error");
           const cas = $("#casillas"); cas.classList.remove("sacudir"); void cas.offsetWidth; cas.classList.add("sacudir");
           $("#inCodigo").value = ""; [...cas.querySelectorAll(".casilla")].forEach(c => { c.textContent = ""; c.classList.remove("llena"); });
@@ -2137,7 +2199,7 @@ async function aplicaRescate(info) {
   est.dia = info.hasta >= N ? DATOS.dias.length - 1 : diaDe(info.hasta);
   for (let k = 0; k < est.dia; k++) est.piezas[k] = true;
   guarda();
-  abreHoja(`<div class="eyebrow">Rescate</div><h3>Recuperamos el viaje</h3>
+  abreHoja(`<div class="eyebrow">Rescate</div>${tituloPx("Recuperamos el viaje")}
     <p class="sub">Todo quedó abierto hasta la parada ${info.hasta}. Las paradas sin foto tienen un corazón; si guardaste respaldos, puedes ponerles la foto otra vez.</p>
     <button class="bloque" id="ok">Seguir</button>`, () => $("#ok").onclick = cierraHoja, () => mostrarSegunEstado(false));
 }
@@ -2147,11 +2209,11 @@ function hojaLugar(i, recien) {
   const a = est.abiertas[i];
   abreHoja(`<div class="${recien ? "entra" : ""}">
       <div class="eyebrow">${recien ? "Estamos en" : "Parada " + (i + 1)}</div>
-      <h3>${esc(a.lugar)}</h3>
+      ${tituloPx(a.lugar)}
       <p class="texto">${esc(a.texto)}</p>
       <p class="sub" style="margin-top:14px">Cuando encuentres un lugar bonito, toma una foto desde acá o súbela, tendrás una recompensa y podrás avanzar al siguiente punto.</p>
       <div class="botones">
-        <button class="bloque vino" id="btnFoto">Poner la foto</button>
+        <button class="bloque vino conIco" id="btnFoto">${ICO.foto()}<span>Poner la foto</span></button>
         <button class="bloque claro" id="btnLuego">Más tarde</button>
       </div>
     </div>`, () => {
@@ -2167,11 +2229,11 @@ function hojaRecuerdo(i, recien, alCerrarla) {
   const puedeCambiar = est.dia === diaDe(i) || est.fin;
   abreHoja(`<div class="${recien ? "entra" : ""}">
       <div class="eyebrow">${recien ? "Un mensaje para ti" : esc(DATOS.dias[diaDe(i)].nombre)}</div>
-      <h3>${esc(a.lugar)}</h3>
+      ${tituloPx(a.lugar)}
       ${a.mensaje ? `<p class="msg">${esc(a.mensaje)}</p>` : ""}
       ${foto}
       <div class="botones">
-        <button class="bloque" id="btnOk">${recien ? "Seguir el camino" : "Cerrar"}</button>
+        <button class="bloque conIco" id="btnOk"><span>${recien ? "Seguir el camino" : "Cerrar"}</span>${recien ? ICO.flecha() : ""}</button>
         ${puedeCambiar ? `<button class="bloque claro" id="btnCambiar">${urls[i] ? "Cambiar la foto" : "Poner la foto"}</button>` : ""}
       </div>
     </div>`, () => {
@@ -2196,7 +2258,7 @@ $("#archivo").addEventListener("change", async e => {
   const confirma = await new Promise(ok => {
     abreHoja(`<div class="entra">
         <div class="eyebrow">Vista previa</div>
-        <h3>¿Esta es la foto?</h3>
+        ${tituloPx("¿Esta es la foto?")}
         <div class="previa">
           <div class="foto"><img src="${previa}" alt="Vista previa"></div>
           <div class="miniatura"><span><img src="${previa}" alt=""></span>En el mapa</div>
@@ -2219,7 +2281,7 @@ $("#archivo").addEventListener("change", async e => {
   pintaNodos(); pintaAbajo(); chip();
   hojaRecuerdo(i, primera, primera ? revelar : null);
 });
-function aviso(txt) { abreHoja(`<h3>Uy</h3><p class="sub">${esc(txt)}</p><button class="bloque" id="ok">Entendido</button>`, () => $("#ok").onclick = cierraHoja); }
+function aviso(txt) { abreHoja(`${tituloPx("¡Uy!")}<p class="sub">${esc(txt)}</p><button class="bloque" id="ok">Entendido</button>`, () => $("#ok").onclick = cierraHoja); }
 
 // =====================================================================
 // Sonido (todo sintetizado: música por escena, ambiente, moto/pasos, botones) + fin de día: fuegos y pieza
@@ -2764,13 +2826,13 @@ function fiesta(d) {
   const total = DATOS.dias.length, nom = esc(DATOS.dias[d].nombre.toLowerCase());
   const destellos = [[10, 20, 0], [84, 12, .5], [90, 72, 1], [6, 80, .8], [30, 4, .3], [70, 92, 1.2]]
     .map(([x, y, r]) => `<span class="chispa" style="left:${x}%;top:${y}%;animation-delay:${r}s"></span>`).join("");
-  $("#fiestaC").innerHTML = `<div class="nivel">¡Nivel completado!</div>
+  $("#fiestaC").innerHTML = `<div class="nivel" role="heading" aria-level="2" aria-label="¡Nivel completado!">${textoPx("¡Nivel completado!", "#ffd36a", "#7a3a1a", 3)}</div>
     <div class="pieza-caja"><canvas class="pieza" id="pieza" width="76" height="76" aria-label="Pieza ${d + 1} de ${total}"></canvas>${destellos}</div>
-    <h2 id="fiestaT">¡Felicidades!</h2>
+    <div id="fiestaT">${tituloPx("¡Felicidades!", "#fff6d6", "#7a3a1a", 6)}</div>
     <p>${d === total - 1
       ? `Has completado el ${nom} y obtuviste la última pieza del rompecabezas. ¡Ya las tienes todas: ve por tu sorpresa!`
       : `Has completado el ${nom} y has obtenido esta pieza del rompecabezas. Junta todas para desbloquear tu sorpresa al final del viaje.`}</p>
-    <button class="bloque oro" id="fiestaOk">Continuar</button>`;
+    <button class="bloque oro conIco" id="fiestaOk"><span>Continuar</span>${ICO.flechaOscura()}</button>`;
   $("#fiesta").classList.add("on");
   animaPieza($("#pieza"), d + 1, total);
   if (!sinMovimiento()) fuegos();
@@ -2980,6 +3042,9 @@ const ICO = {
   regalo: () => icoPx(["...rr.rr...", "..r.rrr.r..", "...rrrrr...", "kkkkkrkkkkk", "kyyyyryyyyk", "kkkkkrkkkkk", ".kyyyrwyyk.", ".kyyyryyyk.", ".kowwrwwok.", ".kyyyryyyk.", ".kkkkkkkkk."],
     { r: "#d8344a", k: "#4a2c03", y: "#ffd36a", o: "#e8a93a", w: "#fff6d6" }),
   chev: () => icoPx(["w...", "ww..", ".ww.", "..ww", ".ww.", "ww..", "w..."], { w: "#ffffff" }),
+  flechaOscura: () => icoPx(["....w...", "....ww..", "wwwwwww.", "wwwwwwww", "wwwwwww.", "....ww..", "....w..."], { w: "#4a2c03" }),
+  llave: () => icoPx(["..yyy.....", ".y...y....", ".y...yyyyy", ".y...y.y.y", "..yyy....."], { y: "#ffd36a" }),
+  puntos: () => icoPx(["ww..ww..ww", "ww..ww..ww"], { w: "#ffffff" }).replace("<svg ", '<svg class="puntos" '),
   flecha: () => icoPx(["....w...", "....ww..", "wwwwwww.", "wwwwwwww", "wwwwwww.", "....ww..", "....w..."], { w: "#ffffff" }),
   atras: () => icoPx(["...k....", "..kk....", ".kkkkkkk", "kkkkkkkk", ".kkkkkkk", "..kk....", "...k...."], { k: "#2b211c" }),
   cerrar: () => icoPx(["w.....w", "ww...ww", ".ww.ww.", "..www..", ".ww.ww.", "ww...ww", "w.....w"], { w: "#ffffff" }),
@@ -2990,7 +3055,7 @@ const LETRAS_PX = { A: ".#.|#.#|###|#.#|#.#", B: "##.|#.#|##.|#.#|##.", C: "###|
   L: "#..|#..|#..|#..|###", M: "#...#|##.##|#.#.#|#...#|#...#", N: "#..#|##.#|#.##|#..#|#..#", O: "###|#.#|#.#|#.#|###", P: "###|#.#|###|#..|#..",
   Q: "###|#.#|#.#|###|..#", R: "##.|#.#|##.|#.#|#.#", S: "###|#..|###|..#|###", T: "###|.#.|.#.|.#.|.#.", U: "#.#|#.#|#.#|#.#|###", V: "#.#|#.#|#.#|#.#|.#.",
   W: "#...#|#...#|#.#.#|##.##|#...#", X: "#.#|#.#|.#.|#.#|#.#", Y: "#.#|#.#|.#.|.#.|.#.", Z: "###|..#|.#.|#..|###",
-  "!": "#|#|#|.|#", "¡": "#|.|#|#|#", "?": "###|..#|.##|...|.#.", "¿": ".#.|...|##.|#..|###", ".": ".|.|.|.|#", ",": "..|..|..|.#|#.", " ": "..|..|..|..|.." };
+  "!": "#|#|#|.|#", "¡": "#|.|#|#|#", "?": "###|..#|.##|...|.#.", "¿": ".#.|...|##.|#..|###", ".": ".|.|.|.|#", "·": ".|.|#|.|.", ":": ".|#|.|#|.", "-": "..|..|##|..|..", "'": "#|#|.|.|.", ",": "..|..|..|.#|#.", " ": "..|..|..|..|.." };
 for (const [d, g] of Object.entries(GLIFOS)) LETRAS_PX[d] ??= g;
 function textoPx(txt, color = "#2b211c", sombra = "#d9a520", px = 6) {
   const BASE = { Á: "A", É: "E", Í: "I", Ó: "O", Ú: "U", Ñ: "N" };
@@ -3001,6 +3066,19 @@ function textoPx(txt, color = "#2b211c", sombra = "#d9a520", px = 6) {
     if (ch0 === "Ñ") { pon(x, -2); pon(x + 1, -2); pon(x + 2, -2); } else if (BASE[ch0]) pon(x + Math.floor(w / 2) + (w > 2 ? 1 : 0), -2);
     x += w + 1; }
   return `<svg class="pxTitulo" viewBox="0 -2 ${x} 7.5" style="width:min(${x * px}px,90%)" aria-hidden="true">${r}</svg>`;
+}
+// Corazón rojo en cuadritos (9 × 8) con brillo arriba a la izquierda.
+function corazonPx() {
+  return icoPx([".kk...kk.", "krwk.krrk", "kwrrkrrrk", "krrrrrrdk", ".krrrrdk.", "..krrdk..", "...kdk...", "....k...."], { k: "#5a0f1a", r: "#e0344f", w: "#ffb3c0", d: "#a81d36" });
+}
+// Título en letras de cuadritos que se parte en renglones por palabras (cada letra mide 4 unidades con su espacio).
+function tituloPx(txt, color = "#2b211c", sombra = "#d9a520", px = 5, maxU = 68) {
+  const ancho = w => [...w].reduce((s, ch) => s + ((LETRAS_PX[{ Á: "A", É: "E", Í: "I", Ó: "O", Ú: "U", Ñ: "N" }[ch.toUpperCase()] || ch.toUpperCase()] || "..").split("|")[0].length + 1), 0);
+  const lineas = []; let l = "";
+  const palabras = String(txt).split(/\s+/).filter(Boolean).reduce((a, w) => (w === "·" && a.length ? a[a.length - 1] += " ·" : a.push(w), a), []);   // el "·" se queda con la palabra anterior
+  for (const p of palabras) { const c = l ? l + " " + p : p; if (l && ancho(c) > maxU) { lineas.push(l); l = p; } else l = c; }
+  if (l) lineas.push(l);
+  return `<div class="pxTit" role="heading" aria-level="3" aria-label="${esc(txt)}">${lineas.map(x => textoPx(x, color, sombra, px)).join("")}</div>`;
 }
 function hojaMenu() {
   abreHoja(`<div id="mTitulo" role="heading" aria-level="3" aria-label="Opciones">${textoPx("OPCIONES")}</div>
@@ -3026,7 +3104,7 @@ function hojaMenu() {
     });
 }
 function hojaBorrar() {
-  abreHoja(`<h3>¿Empezar de cero?</h3>
+  abreHoja(`${tituloPx("¿Empezar de cero?")}
     <p class="sub">Se borran el progreso y todas las fotos guardadas en este celular. No se puede deshacer.</p>
     <div class="botones">
       <button class="bloque" id="bSi" style="background:#a3342c">Sí, borrar todo</button>
@@ -3042,6 +3120,7 @@ function hojaBorrar() {
       };
     });
 }
+for (const id of ["#btnMenu", "#btnMenu2"]) if ($(id)) $(id).innerHTML = ICO.puntos();   // los tres puntos en cuadritos
 $("#btnMenu").addEventListener("click", hojaMenu);
 $("#btnSon").innerHTML = icoSon(SON.on);
 $("#btnSon").addEventListener("click", () => { sonido(); SON.activa(!SON.on); if (SON.on) SON.ui("toque"); });
@@ -3090,7 +3169,7 @@ function pintaPremio(animar) {
   const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(tmp, 0, 0, c.width, c.height);
   const nodos = Array.from({ length: N }, (_, i) => {
     const [x, y] = u(POS[i]);
-    const inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon" style="font-size:15px">❤️</span>`;
+    const inner = urls[i] ? `<img src="${urls[i]}" alt="">` : `<span class="corazon chico">${corazonPx()}</span>`;
     return `<button class="nodo completo" data-i="${i}" style="left:${x}px;top:${y}px">${inner}</button>`;
   }).join("");
   escena.style.width = w + "px"; escena.style.height = h + "px";
@@ -3100,7 +3179,7 @@ function pintaPremio(animar) {
       <path class="trazo" id="trazo" d="${D_PATH}" stroke-width="16" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${animar ? 1 : 0}"/></svg>
     <div id="nodosPremio">${nodos}</div>`);
   const pie = $("#piePremio");
-  pie.innerHTML = `<h2>${esc(DATOS.recompensa.titulo)}</h2><p>${esc(DATOS.recompensa.texto)}</p>
+  pie.innerHTML = `${tituloPx(DATOS.recompensa.titulo, "#ffd36a", "#7a3a1a", 5)}<p>${esc(DATOS.recompensa.texto)}</p>
     <div class="fila"><button class="bloque oro" id="pGuardar">Guardar imagen</button><button class="bloque claro" id="pRespaldo">Respaldar fotos</button></div>`;
   $("#pGuardar").onclick = exportar; $("#pRespaldo").onclick = respaldar;
   $("#nodosPremio").onclick = e => { const b = e.target.closest(".nodo"); if (b) hojaRecuerdo(+b.dataset.i, false); };

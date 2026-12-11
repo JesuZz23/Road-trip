@@ -1,0 +1,22 @@
+// Capturas de todas las pantallas para revisar el estilo pixel. Uso: node prueba_pixel.mjs <carpeta>
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+const [sal = "."] = process.argv.slice(2);
+const DIST = "/home/yisus/Documents/proyectos/mapa/app/dist/ella", PUERTO = 8794;
+const srv = spawn("python3", ["-m", "http.server", String(PUERTO), "--bind", "127.0.0.1", "--directory", DIST], { stdio: "ignore" });
+await new Promise(r => setTimeout(r, 700));
+const nav = await chromium.launch({ executablePath: "/usr/bin/google-chrome", headless: true });
+const ctx = await nav.newContext({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+await ctx.addInitScript(() => { localStorage.setItem("nuestroviaje-estado", JSON.stringify({ dia: 0, abiertas: {}, fotos: {}, rescatadas: { 0: true }, fin: false, visto: true })); sessionStorage.setItem("visto-titulo", "1"); });
+const pag = await ctx.newPage(); const err = []; pag.on("pageerror", e => err.push(e.message));
+await pag.goto(`http://127.0.0.1:${PUERTO}/`); await pag.waitForTimeout(1500); await pag.click("#splash"); await pag.waitForTimeout(3000);
+const foto = async (n, ms = 900) => { await pag.waitForTimeout(ms); await pag.screenshot({ path: `${sal}/p-${n}.png` }); };
+const FALSO = { lugar: "Mirador de Chipre · la torre", texto: "Aquí se ve toda la ciudad y, si hay suerte, el nevado al fondo.", mensaje: "Te quiero mucho.\nEste lugar lo escogí pensando en ti." };
+await foto("mapa", 300);
+await pag.evaluate(() => hojaCodigo(1)); await pag.keyboard.type("AB"); await foto("codigo");
+await pag.evaluate(f => { est.abiertas[1] = f; hojaLugar(1, true); }, FALSO); await foto("lugar");
+await pag.evaluate(() => hojaRecuerdo(1, true)); await foto("recuerdo");
+await pag.evaluate(() => aviso("No pude leer esa foto. Prueba con otra.")); await foto("aviso");
+await pag.evaluate(() => hojaBorrar()); await foto("borrar");
+await pag.evaluate(() => { cierraHoja(); fiesta(0); }); await foto("fiesta", 3500);
+console.log(err.length ? "ERRORES: " + err : "sin errores"); await nav.close(); srv.kill();
