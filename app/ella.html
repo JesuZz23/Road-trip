@@ -1052,6 +1052,55 @@ const S = {
     E(1, 4, 48, 1, "#ffcf8a"); E(1, 8, 48, 1, "#ffcf8a");
     R(0, 11, 50, 3, "#5e3a24"); R(0, 11, 50, 1, "#8a5a36"); R(0, 14, 50, 6, "#3a2418"); for (let x = 3; x < 50; x += 8) R(x, 15, 1, 5, "#4a2e1e");
     for (const x of [6, 10, 14]) { P(x, 10, "#e8f0f4"); P(x, 9, "#e8f0f4"); } R(36, 9, 6, 2, "#c8463c"); P(38, 8, "#f4d35e"); P(40, 8, "#4d8b31"); }),
+  // Camioneta 4x4 de safari vista de lado (mira a la derecha): carrocería arena, parrilla con maletas, snorkel, llanta de repuesto y turistas en las ventanas.
+  jeepLado: c => hazSprite("jeepLado" + c, 28, 16, ({ R, E, P, O }) => { const [A1, A2] = [["#d8c79a", "#b5a172"], ["#e6e0d2", "#bdb5a2"]][c % 2];
+    R(4, 0, 20, 1, "#2a2a2e"); R(5, 1, 18, 1, "#2a2a2e"); R(7, -0, 4, 1, "#e07a2a"); R(12, 0, 5, 1, "#3b6fb0"); R(18, 0, 3, 1, "#c8463c");
+    R(4, 2, 19, 6, A1); R(2, 8, 25, 4, A2); R(4, 2, 19, 1, "#f2e8c8");
+    for (const x of [6, 11, 16]) { R(x, 3, 4, 4, "#2e3a44"); E(x, 3, 4, 2, "#9fc4ea"); P(x + 1, 5, ["#f0c49a", "#9a6a44", "#e0b48a"][x % 3]); P(x + 2, 4, ["#2a1d16", "#c8463c", "#3b6fb0"][x % 3]); }
+    R(21, 3, 2, 4, "#9fc4ea"); R(23, 1, 1, 6, "#2a2a2e"); R(25, 8, 2, 3, "#3a3a3e"); E(26, 8, 1, 1, "#fff6c8");
+    R(0, 6, 3, 5, "#1e1e22"); P(1, 8, "#8a8a8a"); R(2, 10, 25, 1, "#6e6450");
+    for (const x of [7, 21]) { O(x, 12, 3, 3, "#1a1a1e"); P(x, 12, "#9a9aa2"); } }),
+  // La misma camioneta vista de frente/atrás, para cuando sube o baja por el camino.
+  jeepFrente: c => hazSprite("jeepFrente" + c, 16, 17, ({ R, E, P }) => { const [A1, A2] = [["#d8c79a", "#b5a172"], ["#e6e0d2", "#bdb5a2"]][c % 2];
+    R(2, 0, 12, 2, "#2a2a2e"); R(3, 0, 4, 1, "#e07a2a"); R(9, 0, 3, 1, "#3b6fb0"); R(2, 2, 12, 6, A1); R(3, 3, 10, 4, "#2e3a44"); E(3, 3, 10, 2, "#9fc4ea");
+    P(5, 5, "#f0c49a"); P(5, 4, "#2a1d16"); P(10, 5, "#e0b48a"); P(10, 4, "#c8463c"); R(1, 8, 14, 5, A2); R(5, 9, 6, 3, "#3a3a3e"); E(2, 9, 2, 2, "#fff6c8"); E(12, 9, 2, 2, "#fff6c8");
+    R(1, 13, 14, 1, "#2a2a2e"); R(0, 12, 2, 5, "#1a1a1e"); R(14, 12, 2, 5, "#1a1a1e"); }),
+  // Planta en cojín del superpáramo: almohadilla verde brillante y apretada.
+  cojin: v => hazSprite("cojin" + v % 2, 14, 8, ({ O, P }) => { O(7, 5, 6, 2, "#2e5a26"); O(7, 4, 6, 2, v % 2 ? "#5a9e3e" : "#4a8a34"); O(6, 3, 4, 1, "#7ab850");
+    for (const [x, y] of [[3, 4], [6, 3], [9, 4], [11, 5], [5, 5], [8, 2]]) P(x, y, "#9ad06a"); }),
+  // Letrero de madera del parque con su techito.
+  letreroParque: () => hazSprite("letreroParque", 20, 18, ({ R, P }) => { R(0, 0, 20, 2, "#5e3c20"); R(2, 8, 2, 10, "#5e3c20"); R(16, 8, 2, 10, "#5e3c20"); R(1, 2, 18, 7, "#3f6a3a");
+    R(1, 2, 18, 1, "#5a8a50"); for (let x = 3; x < 17; x++) if ((x * 3) % 5 > 1) P(x, 4, "#f1ece4"); for (let x = 5; x < 15; x++) if ((x * 7) % 4 > 0) P(x, 6, "#f1ece4"); }),
+  // Refugio de Arenales con cafetería: muros de piedra, techo verde, ventanas y letrero; afuera, mesitas.
+  refugioArenales: () => hazSprite("refugioArenales", 44, 30, ({ R, E, P }) => {
+    for (let y = 0; y < 9; y++) R(y < 3 ? 3 - y : 0, y, 44 - (y < 3 ? (3 - y) * 2 : 0), 1, y % 2 ? "#3f6a4a" : "#4a7a56"); R(0, 9, 44, 1, "#2a4a34");
+    for (let y = 10; y < 27; y++) for (let x = 1; x < 43; x++) if (((x + (y >> 2) * 3) % 6 === 0) || y % 4 === 0) P(x, y, "#6e6a62"); else P(x, y, (x * 7 + y * 3) % 11 < 2 ? "#9a958c" : "#8a857c");
+    for (const x of [4, 14, 30]) { R(x, 13, 7, 6, "#2e2a28"); E(x + 1, 14, 5, 4, "#ffd38a"); R(x + 3, 14, 1, 4, "#2e2a28"); }
+    R(22, 15, 6, 12, "#5e3c20"); P(26, 21, "#e2b04a"); R(20, 10, 10, 3, "#e9dfcc"); for (let x = 21; x < 29; x++) if (x % 2) P(x, 11, "#3f6a4a");
+    R(0, 27, 44, 3, "#6e6a62"); }),
+  // Carpa de camping común del viejo campamento de Arenales.
+  carpa: v => hazSprite("carpa" + v % 3, 18, 12, ({ R, P }) => { const [a, b] = [["#e07a2a", "#b85a1a"], ["#3b6fb0", "#2a5088"], ["#4d8b31", "#386a22"]][v % 3];
+    for (let y = 0; y < 10; y++) { const m = Math.round(y * .8) + 1; R(9 - m, y, m, 1, a); R(9, y, m, 1, b); } R(7, 5, 4, 5, "#2a2420"); P(9, 0, "#e8e8e4"); R(0, 10, 18, 2, "rgba(0,0,0,.25)"); }),
+  // Carpa térmica dorada del campamento lunar, con brillos que cambian con la luz.
+  carpaDorada: v => hazSprite("carpaDorada" + v % 2, 20, 14, ({ R, P }) => { for (let y = 0; y < 12; y++) { const m = Math.round(y * .8) + 1; R(10 - m, y, 2 * m, 1, y % 3 === 0 ? "#fff0a0" : y < 6 ? "#e8c050" : "#c89a30"); }
+    R(8, 6, 4, 6, "#4a3a18"); R(9, 7, 2, 5, "#2a2010"); for (const [x, y] of [[6, 4], [13, 6], [4, 9], [15, 10]]) P(x, y, "#fffbe0"); R(0, 12, 20, 2, "rgba(0,0,0,.25)"); if (v % 2) R(16, 2, 1, 4, "#cfd4d8"); }),
+  // Transbordador espacial parqueado: blanco, panza negra, alas en delta y un corazón en la cola.
+  transbordador: () => hazSprite("transbordador", 46, 22, ({ R, E, P }) => {
+    R(4, 8, 34, 7, "#f1f1ee"); R(4, 13, 34, 2, "#2a2a2e"); for (let i = 0; i < 6; i++) R(38 + i, 9 + (i >> 1), 1, 6 - i, i > 3 ? "#2a2a2e" : "#f1f1ee"); E(37, 9, 3, 2, "#2e3a44");
+    for (let i = 0; i < 10; i++) R(12 + i, 15 + (i >> 1), 18 - i, 1, i > 6 ? "#2a2a2e" : "#dcdcd8"); for (let i = 0; i < 8; i++) R(2 + i, 1 + i, 3, 1, "#f1f1ee");
+    R(2, 7, 5, 2, "#dcdcd8"); P(5, 3, "#e0405a"); P(6, 3, "#e0405a"); P(5, 4, "#e0405a"); P(6, 4, "#e0405a"); P(4, 3, "#e0405a"); P(4, 2, "#e0405a"); P(6, 2, "#e0405a");
+    R(0, 9, 4, 4, "#8a8f99"); E(0, 10, 1, 2, "#7fd0ff"); for (let x = 14; x < 34; x += 4) P(x, 10, "#cfd4d8"); R(8, 20, 30, 2, "rgba(0,0,0,.25)"); }),
+  // Antena parabólica del campamento.
+  antena: () => hazSprite("antena", 10, 14, ({ R, P, O }) => { R(4, 7, 1, 7, "#8a8f99"); R(2, 13, 5, 1, "#5a5f69"); O(5, 4, 4, 3, "#e8e8e4"); O(5, 4, 2, 1, "#cfd0cc"); P(5, 4, "#2a2a2e"); P(8, 1, "#e0403a"); }),
+  // Bandera clavada en la arena con un corazón.
+  banderaCorazon: () => hazSprite("banderaCorazon", 12, 16, ({ R, P }) => { R(1, 0, 1, 16, "#cfd4d8"); R(2, 1, 9, 6, "#f7f3ec"); for (const [x, y] of [[5, 3], [6, 3], [8, 3], [9, 3], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4], [6, 5], [7, 5], [8, 5], [7, 6]]) P(x, y - 1, "#e0405a"); }),
+  // Roca rojiza del valle lunar.
+  rocaRojiza: v => hazSprite("rocaRojiza" + v % 3, 14, 9, ({ O, P }) => { const [a, b, c] = [["#6e3e2e", "#8a5440", "#a8705a"], ["#5e4a40", "#7a6254", "#94806e"], ["#7a4232", "#965a44", "#b47a60"]][v % 3];
+    O(7, 6, 6, 2, a); O(6, 5, 5, 2, b); O(5, 4, 3, 1, c); P(9, 4, c); }),
+  // Laja larga y plana del Valle de las Tumbas.
+  losa: v => hazSprite("losa" + v % 2, 22, 8, ({ R, P }) => { const w = v % 2 ? 18 : 21; R(1, 3, w, 4, "#4a4640"); R(0, 2, w, 4, "#7a756c"); R(1, 2, w - 2, 1, "#9a958c"); R(2, 4, 3, 1, "#5e5a52"); R(w - 6, 3, 2, 1, "#8a857c"); P(4, 3, "#6a7a4a"); }),
+  // Apacheta: montoncito de piedras apiladas por los viajeros.
+  apacheta: () => hazSprite("apacheta", 12, 14, ({ O }) => { O(6, 12, 5, 2, "#5e5a52"); O(6, 9, 4, 2, "#7a756c"); O(6, 6, 3, 2, "#8a857c"); O(6, 3, 2, 1, "#9a958c"); O(6, 1, 1, 1, "#aaa59c"); }),
   // Habitación del hotel de termales: techo de teja rojiza oscura, madera y vidrio grande con luz cálida, porche con lamparita.
   cabanaTermal: v => hazSprite("cabanaTermal" + v % 2, 26, 24, ({ R, E, P }) => { const teja = v % 2 ? "#8a4a34" : "#9a5440";
     for (let y = 0; y < 9; y++) { R(1 + (y < 2 ? 2 - y : 0), y, 24 - (y < 2 ? (2 - y) * 2 : 0), 1, y % 3 === 2 ? "#6e3a28" : teja); } R(0, 9, 26, 1, "#4a2a1e");
@@ -1301,6 +1350,20 @@ function colorSuelo(t, x, y, h) {
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
     case "madera": { const f = y >> 2, off = (f * 7) % 24; if ((y & 3) === 3 || (x + off) % 24 === 0) return 0x6e4a2a; return hash(0, f, 9) < .5 ? 0x9a6a3e : 0xa8784a; }
     case "piedras": { const ex = x & 7, ey = y & 7; if (hash(x >> 3, y >> 3, 11) < .6 && ex > 0 && ey > 0 && ex < 7 && ey < 7) return h < .5 ? 0xb8b2a6 : 0xc4beb2; return pick([0x6f7a68, 0x7c8774, 0x66705f]); }
+    case "arenaVolcanica": { const v = ruidoPx(x, y, 5, 111) * .7 + ruidoPx(x, y, 1.6, 112) * .3; if (h < .05) return 0x3a3430; if (h > .97) return 0x9a9088;
+      return v < .3 ? 0x5e5650 : v < .5 ? 0x6e655c : v < .7 ? 0x7d7368 : 0x8a7f72; }
+    case "arenaAmarilla": { const v = ruidoPx(x, y, 6, 113) * .7 + ruidoPx(x, y, 2, 114) * .3; if (h < .05) return 0x6e6450;
+      return v < .3 ? 0x9a8a5e : v < .55 ? 0xaa9a6a : v < .8 ? 0xb9a876 : 0xc6b684; }
+    case "arenaRoja": { const v = ruidoPx(x, y, 5, 115) * .7 + ruidoPx(x, y, 1.8, 116) * .3; if (h < .05) return 0x4a2e24;
+      return v < .3 ? 0x7a4a36 : v < .55 ? 0x8a5640 : v < .8 ? 0x9a644a : 0xa87456; }
+    // Mezclas con manchas naturales (ruido grande) para que no queden parches cuadrados.
+    case "paramoCojin": return ruidoPx(x, y, 16, 121) > .66 ? colorSuelo("cojinal", x, y, h) : colorSuelo("pajonal", x, y, h);
+    case "arenalGris": return ruidoPx(x, y, 18, 122) > .58 ? colorSuelo("ceniza", x, y, h) : colorSuelo("arenaAmarilla", x, y, h);
+    case "arenaLunar": { const n = ruidoPx(x, y, 20, 123); return n > .62 ? colorSuelo("arenaRoja", x, y, h) : n > .58 ? 0x6e4a3a : colorSuelo("arenaVolcanica", x, y, h); }
+    case "trocha": { // trocha de grava volcánica con dos huellas de llanta
+      const v = ruidoPx(x, y, 2, 124); if ((lx === 4 || lx === 5 || lx === 10 || lx === 11) && hash(x, y, 125) < .8) return v < .5 ? 0x4e4640 : 0x58504a;
+      if (h < .06) return 0x3e3834; if (h > .95) return 0xa8a096; return v < .35 ? 0x6e665e : v < .7 ? 0x7a7268 : 0x857c72; }
+    case "cojinal": { const v = ruidoPx(x, y, 2.5, 117); if (h < .06) return 0x2e5a26; return v < .3 ? 0x4a8a34 : v < .6 ? 0x5a9e3e : v < .85 ? 0x6eb04a : 0x8ac860; }
     case "parquet": {   // piso fino de restaurante: tablas largas y delgadas de madera clara y pulida, con juntas escalonadas
       const f = Math.floor(y / 3), off = (f * 7) % 20, tb = Math.floor((x + off) / 20);
       if (y % 3 === 2) return 0x6e4628; if ((x + off) % 20 === 0) return 0x7a5030; const v = hash(tb, f, 99);
@@ -1335,9 +1398,9 @@ function colorSuelo(t, x, y, h) {
   }
 }
 // Cielo de atardecer (para los miradores): franjas con tramado, como en los juegos viejos.
-const DURO = new Set(["parquet", "laja", "viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
+const DURO = new Set(["trocha", "parquet", "laja", "viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
 const mezclaCol = (a, b, f) => [16, 8, 0].reduce((s, k) => s | Math.round((a >> k & 255) * (1 - f) + (b >> k & 255) * f) << k, 0);
-const REDONDO = new Set(["aguaNegra", "turbera", "agua", "aguaOscura", "termal", "hielo", "piedra", "nieve"]);
+const REDONDO = new Set(["cojinal", "arenaRoja", "aguaNegra", "turbera", "agua", "aguaOscura", "termal", "hielo", "piedra", "nieve"]);
 const CIELO = [0x4b3f7a, 0x7a4a86, 0xb4567e, 0xe0705a, 0xf59a55, 0xffc46b, 0xffdc8f];
 function colorCielo(x, y, z) {
   const f = Math.max(0, Math.min(.999, (y - z.top * TL) / (ZH * TL))) * (CIELO.length - 1), i = Math.floor(f), resto = f - i;
@@ -1955,6 +2018,79 @@ const ESCENAS = {
       A.act({ tipo: "mariposas", x: A.X(84), y: A.Y(130), r: 14, n: 2, o: 1, cols: ["#f2a33c", "#ffffff"] });
       A.act({ tipo: "mariposas", x: A.X(120), y: A.Y(176), r: 12, n: 2, o: 3, cols: ["#3b7fd0", "#f4d35e"] });
     } },
+  // Aguacerales (~4.000 m): superpáramo con cojines de musgo que guardan el agua, charcas y arroyitos, frailejones bajitos, mucha neblina.
+  aguacerales: { base: "paramoCojin", camino: "trocha", luz: "frio", relleno: [[r => S.cojin(r() * 2 | 0), .2], [r => S.frailejon(r() * 2 | 0), .14], [() => S.paja(), .08], [r => S.rocaMusgo(r() * 2 | 0), .04]],
+    poner(A) {
+      const CHARCAS = [[140, 92, 10, 5], [112, 200, 9, 5], [170, 166, 8, 4]], HILO = [[140, 97], [150, 120], [162, 140], [170, 162]];
+      A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
+        for (let i = 1; i < HILO.length; i++) { const [x0, y0] = HILO[i - 1], [x1, y1] = HILO[i], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n | 0, y = y0 + (y1 - y0) * k / n | 0; P_(x, y, "#4a7a90"); P_(x + 1, y, "#6a9ab0"); } }
+        for (const [cx, cy, rx, ry] of CHARCAS) for (let y = cy - ry - 1; y <= cy + ry + 1; y++) for (let x = cx - rx - 2; x <= cx + rx + 2; x++) { const d = Math.hypot((x - cx) / rx, (y - cy) / ry) * (1 + .1 * Math.sin(x * .7 + y));
+          if (d < 1) P_(x, y, d > .8 ? "#3f6a80" : hash(x, y, 118) < .1 ? "#c8dce6" : "#5f8fa8"); else if (d < 1.3) P_(x, y, "#4a8a34"); } });
+      A.spr(S.letreroParque(), 68, 52);
+      A.act({ tipo: "corriente", pts: A.pts(HILO), vel: 9, n: 8 }); A.act({ tipo: "brillos", pts: A.pts([[138, 92], [144, 90], [110, 200], [172, 166]]), col: "#e8f4ff" });
+      A.act({ tipo: "venado", lista: [[A.X(150), A.Y(130), 1], [A.X(176), A.Y(230), -1]].map(([x, y, d]) => [x, y, A.X(1) > A.X(0) ? d : -d]) });
+      A.act({ tipo: "conejo", lista: [[A.X(16), A.Y(120)], [A.X(96), A.Y(232)]] });
+      A.act({ tipo: "colibri", x: A.X(96), y: A.Y(80), r: 14, n: 1 });
+      A.act({ tipo: "aguilas", x: A.X(130), y: A.Y(150), r: 30, n: 1 });
+      A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 5, al: .42 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 3, off: 40, col: "#ffffff", al: .35 });
+    } },
+  // Arenales (~4.150 m): arena amarilla entre laderas grises, el refugio con su cafetería de aromáticas y el viejo campamento.
+  arenales: { base: "arenalGris", camino: "trocha", luz: "frio", relleno: [[() => S.roca(0), .05], [r => S.frailejon(0), .03], [() => S.paja(), .05], [r => S.cojin(1), .03]],
+    poner(A) {
+      const ref = A.spr(S.refugioArenales(), 92, 58);
+      for (const [x, y] of [[96, 96], [124, 96]]) A.spr(S.mesaCena(1), x, y);
+      A.act({ tipo: "vapor", pts: A.pts([[103, 98], [131, 98], [140, 64]]) });
+      A.act({ tipo: "sentados", lista: [[A.X(98), A.Y(107), 1], [A.X(126), A.Y(107), 1], [A.X(144), A.Y(107), -1]], y0: A.Y(80), y1: A.Y(120) });
+      A.act({ tipo: "mirones", pts: A.pts([[118, 90]]) });
+      for (const [x, y, v] of [[140, 172, 0], [160, 186, 1], [118, 206, 2]]) A.spr(S.carpa(v), x, y);
+      A.spr(S.apacheta(), 74, 128); A.spr(S.roca(1), 170, 120); A.spr(S.roca(0), 84, 220);
+      A.act({ tipo: "condor", ...A.rect(0, 40, 192, 10), o: 10 });
+      A.act({ tipo: "conejo", lista: [[A.X(100), A.Y(160)], [A.X(176), A.Y(236)]] });
+      A.act({ tipo: "lagartija", lista: [[A.X(86), A.Y(222)], [A.X(170), A.Y(124)]] });
+      A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 3, al: .3 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 4, off: 60, col: "#ffffff", al: .3 });
+    } },
+  // Valle Lunar: roca rojiza, arena y piedra que parecen de la Luna; aquí, de broma, un campamento lunar con transbordador, rover,
+  // carpas térmicas doradas, antena, una bandera con corazón, un astronauta dando saltitos y huellas de bota.
+  valleLunar: { base: "arenaLunar", camino: "trocha", luz: "frio", relleno: [[r => S.rocaRojiza(r() * 3 | 0), .08], [() => S.roca(0), .03]],
+    poner(A) {
+      A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
+        // Cráteres: borde claro, hondo oscuro.
+        for (const [cx, cy, r] of [[150, 140, 12], [96, 82, 8], [172, 220, 9], [120, 236, 6], [76, 176, 5]]) for (let y = cy - r - 2; y <= cy + r + 2; y++) for (let x = cx - r - 3; x <= cx + r + 3; x++) {
+          const d = Math.hypot(x - cx, (y - cy) * 1.4) / r; if (d < .75) P_(x, y, y < cy ? "#3a302a" : "#5a4a40"); else if (d < 1.05) P_(x, y, y < cy ? "#5e4e44" : "#a8907a"); }
+        // Huellas de bota lunar que van del transbordador a las carpas.
+        for (let k = 0; k < 18; k++) { const u = k / 18, x = 104 + u * 46 + Math.sin(u * 5) * 6, y = 196 - u * 70; P_(x | 0, y | 0, "#3a2e28"); P_((x | 0) + 1, y | 0, "#3a2e28"); P_((x | 0) + (k % 2 ? 3 : -2), (y | 0) + 1, "#3a2e28"); }
+      });
+      A.spr(S.transbordador(), 90, 196);
+      [[146, 80, 0], [168, 92, 1], [134, 104, 0]].forEach(([x, y, v]) => A.spr(S.carpaDorada(v), x, y));
+      A.spr(S.antena(), 176, 70); A.spr(S.banderaCorazon(), 120, 74); A.spr(S.rocaRojiza(2), 70, 120); A.spr(S.rocaRojiza(0), 176, 180);
+      A.act({ tipo: "rover", x: A.X(80), y: A.Y(150), r: 40, o: 0 });
+      A.act({ tipo: "astronauta", x: A.X(116), y: A.Y(124), r: 28, o: 4 });
+      A.act({ tipo: "brillos", pts: A.pts([[150, 82], [172, 94], [138, 106], [104, 204]]), col: "#fff6c8" });
+      A.act({ tipo: "condor", ...A.rect(0, 50, 192, 10), o: 70 });
+      A.act({ tipo: "lagartija", lista: [[A.X(72), A.Y(128)], [A.X(180), A.Y(188)]] });
+      A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 3, al: .25 });
+    } },
+  // Valle de las Tumbas (Valle del Silencio, ~4.450 m): arena volcánica gris café, campos de rocas, lajas largas como tumbas,
+  // apachetas, neblina que pasa seguido y el cráter de La Olleta asomándose.
+  valleTumbas: { base: "arenaVolcanica", camino: "trocha", luz: "frio", relleno: [[() => S.roca(0), .1], [r => S.rocaRojiza(1), .04]],
+    poner(A) {
+      A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
+        // La Olleta: cono rojizo con su cráter, en la esquina de arriba.
+        for (let y = 48; y < 136; y++) for (let x = 104; x < 192; x++) { const d = Math.hypot(x - 168, (y - 84) * 1.2);
+          if (d < 10) P_(x, y, "#2a1e1a"); else if (d < 14) P_(x, y, y < 84 ? "#5a3a2e" : "#9a644a"); else if (d < 44) { const v = hash(x >> 1, y >> 1, 119); P_(x, y, d < 30 ? (v < .5 ? "#7a4a36" : "#8a5640") : (v < .5 ? "#6e5a4e" : "#7a6658")); }
+          if (d >= 14 && d < 44 && (Math.atan2(y - 84, x - 168) * 6 | 0) % 2 === 0 && hash(x, y, 120) < .25) P_(x, y, "#5a3a2e"); } });
+      for (const [x, y, v] of [[72, 150, 0], [96, 158, 1], [76, 176, 1], [104, 182, 0], [126, 168, 0], [150, 196, 1], [120, 214, 0], [90, 230, 1]]) A.spr(S.losa(v), x, y);
+      A.spr(S.apacheta(), 140, 140); A.spr(S.apacheta(), 70, 206);
+      for (const [x, y] of [[80, 110], [124, 120], [170, 150], [176, 236], [14, 200], [16, 130]]) A.spr(S.roca(0), x, y);
+      A.act({ tipo: "condor", ...A.rect(0, 40, 192, 10), o: 110 });
+      A.act({ tipo: "conejo", lista: [[A.X(160), A.Y(226)]] });
+      A.act({ tipo: "lagartija", lista: [[A.X(100), A.Y(160)], [A.X(124), A.Y(216)]] });
+      A.act({ tipo: "humo", x: A.X(168), y: A.Y(80), col: "#cfc8c0" });
+      A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 5, al: .45 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 3, off: 10, col: "#ffffff", al: .35 });
+    } },
   // Cena romántica en el restaurante junto al río: piso de madera fina, barra de donde salen la comida y los tragos, meseros,
   // mesitas con velas y otras parejas, músicos tocando y cantando a un lado, camino de pétalos hasta nuestra mesa, luz cálida y tenue.
   velas: { base: "prado", camino: "laja", luz: "nocheCalida", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [() => S.helecho(), .05]],
@@ -2421,6 +2557,20 @@ Object.assign(ACT, {
       F.pxA(x - 2, y, 6, 1, "#000000", .25); persona(F, x, y, { pelo: ["#1e1510", "#4a2a1a"][i % 2], piel: ["#c99a6e", "#f0c49a", "#9a6a44"][i % 3], ropa: "#f4f1ea", mujer: false, paso });
       F.px(x - 2, y - 6, 1, 4, "#1e1e22"); F.px(x + 2, y - 6, 1, 4, "#1e1e22"); F.px(x, y - 6, 1, 1, "#1e1e22"); F.px(x - 2, y - 2, 5, 1, "#1e1e22");
       const bx = x + d * 3; F.px(bx - 1, y - 7, 4, 1, "#cfd4d8"); if (ida) { F.px(bx, y - 9, 1, 2, "#e8f0f4"); F.px(bx + 1, y - 8, 1, 1, "#a8323c"); } }); },
+  // Rover lunar de seis ruedas que va y viene despacio, con su antenita y huellas de llanta detrás.
+  rover(a, t, F) { const per = 26, u = ((t + a.o) % per) / per, ida = u < .5, f = ida ? u * 2 : 2 - u * 2, x = Math.round(a.x + f * a.r), y = a.y, d = ida ? 1 : -1;
+    for (let k = 0; k < 14; k++) { const xx = a.x + k * a.r / 14; F.pxA(xx, y + 2, 2, 1, "#4a2e24", .35); F.pxA(xx, y - 2, 2, 1, "#4a2e24", .35); }
+    F.pxA(x - 6, y + 3, 13, 1, "#000000", .25); F.px(x - 5, y - 4, 11, 4, "#d8d8d4"); F.px(x - 5, y - 4, 11, 1, "#f1f1ee"); F.px(x - 3, y - 6, 6, 2, "#e8c050");
+    F.px(x + d * 3, y - 10, 1, 4, "#8a8f99"); F.px(x + d * 3 - 1, y - 11, 3, 1, "#e8e8e4"); if (Math.floor(t * 2) % 2) F.luz(x + d * 3, y - 12, 1, 1, "#ff5040", 1);
+    for (const dx of [-4, 0, 4]) { F.px(x + dx - 1, y, 3, 2, "#2a2a2e"); F.px(x + dx, y + Math.floor(t * 4 + dx) % 2, 1, 1, "#6a6a72"); } },
+  // Astronauta dando saltitos de poca gravedad, dejando huellas de bota.
+  astronauta(a, t, F) { const per = 18, u = ((t + a.o) % per) / per, ida = u < .5, f = ida ? u * 2 : 2 - u * 2, x = Math.round(a.x + f * a.r), salto = Math.abs(Math.sin(t * 2.4)) * 5, y = Math.round(a.y - salto);
+    for (let k = 0; k < 10; k++) F.pxA(a.x + k * a.r / 10, a.y + (k % 2 ? 1 : -1), 2, 1, "#3a2a20", .4);
+    F.pxA(x - 3, a.y + 1, 7, 1, "#000000", .2 + .1 * (1 - salto / 5)); F.px(x - 2, y - 9, 5, 4, "#f1f1ee"); F.px(x - 1, y - 8, 3, 2, "#e8c050"); F.luz(x, y - 8, 1, 1, "#fff6c8", .6);
+    F.px(x - 2, y - 5, 5, 4, "#e8e8e4"); F.px(x - (ida ? 3 : -3), y - 5, 1, 3, "#cfd0cc"); F.px(x - 1, y - 1, 1, 1, "#8a8f99"); F.px(x + 1, y - 1, 1, 1, "#8a8f99"); },
+  // Lagartija del páramo: corre a ratitos entre las piedras y se queda quieta tomando sol.
+  lagartija(a, t, F) { a.lista.forEach(([x0, y0], i) => { const ph = (t * .3 + i * .41) % 1, corre = ph > .75, dx = corre ? Math.round((ph - .75) * 4 * 10) : 0, x = x0 + (Math.floor(t * .3 + i * .41) % 2 ? -dx : dx), y = y0;
+      F.px(x - 3, y, 6, 1, "#5a6a3a"); F.px(x + 3, y, 2, 1, "#6e7e44"); F.px(x - 5, y + 1, 2, 1, "#4a5a30"); F.px(x - 2, y + 1, 1, 1, "#4a5a30"); F.px(x + 1, y - 1, 1, 1, "#4a5a30"); }); },
   // Luces de colores que se pasean por el escenario.
   reflectores(a, t, F) { ["#ff4fa0", "#4fd8ff", "#ffc04f"].forEach((c, i) => { const x = a.x + a.w / 2 + Math.sin(t * (.6 + i * .17) + i * 2.1) * a.w * .38, y = a.y + a.h * .7;
     F.luz(x - 7, y - 3 + 0, 15, 6, c, .1); F.luz(x - 5, y - 4, 11, 8, c, .1); F.luz(x - 3, y - 2, 7, 4, c, .12); F.luz(x - 1, y - 30, 2, 28, c, .06); }); },
@@ -2567,6 +2717,39 @@ Object.assign(ACT, {
 });
 
 // Los dos en la moto negra, con los mismos colores que a pie: él moreno de camisa azul, ella de pelo castaño y vestido amarillo.
+// ---------- Día del Nevado: dos 4x4 de safari y el grupo de turistas con su guía ----------
+// El grupo espera en la entrada (la escena antes del primer tramo en 4x4), se baja con nosotros en cada parada y se vuelve a subir
+// cuando nos vamos; en la última parada en 4x4 se queda cuando seguimos en moto.
+let grupoFase = null;   // { tipo: "sube" | "baja", t0 } mientras se suben o se bajan
+const GRUPO = [{ ropa: "#c8463c", gorro: "#f4d35e" }, { ropa: "#3b6fb0", gorro: "#c8463c", mujer: true }, { ropa: "#e07a2a", gorro: "#2f3a52" }, { ropa: "#8a5a9e", gorro: "#f1ece4", mujer: true },
+  { ropa: "#4d8b31", gorro: "#e07a2a" }, { ropa: "#d9a520", gorro: "#3b6fb0", mujer: true }, { ropa: "#2f6f6a", gorro: "#c8463c", mujer: true }];
+function dibujaJeep(F, x, y, t, horizontal, dir, anda, c) {
+  const b = anda && Math.floor(t * 8 + c) % 3 === 0 ? 1 : 0;
+  if (anda) for (let i = 0; i < 3; i++) { const e = (t * 1.8 + i / 3 + c * .2) % 1; F.pxA(x - dir * (14 + e * 10) - 1, y - 2 - e * 4, 2 + e * 3, 2 + e * 3, "#c8bfae", (1 - e) * .5); }   // polvo
+  F.pxA(x - 12, y + 1, 25, 2, "#000000", .22);
+  if (horizontal) F.spr(S.jeepLado(c), x - 14, y - 15 - b, dir < 0); else F.spr(S.jeepFrente(c), x - 8, y - 16 - b, false);
+}
+function dibujaGrupo(F, t, andando, pp) {
+  const zs = plano.zonas, J = zs.filter(z => z.k > 0 && z.llegada === "jeep"); if (!J.length) return;
+  const k0 = J[0].k - 1, kU = J[J.length - 1].k, za = zonaActual(), now = performance.now() / 1000;
+  if (andando && pareja.modo === "jeep") { const p2 = enLinea(plano.pl, Math.max(0, pareja.s - 34));
+    dibujaJeep(F, p2.x, p2.y + 4, t, p2.dy === 0, p2.dx < 0 ? -1 : 1, true, 1); dibujaJeep(F, pp.x, pp.y + 4, t, pp.dy === 0, pp.dx < 0 ? -1 : 1, true, 0); return; }
+  const G = Math.min(kU, Math.max(k0, grupoFase && grupoFase.tipo === "sube" ? za - 1 : za)), a = enLinea(plano.pl, plano.pl.ac[zs[G].idx] - 31), lado = a.x < ANCHO / 2 ? 1 : -1;
+  const jx = a.x + lado * 26, puertas = [[jx, a.y - 10], [jx, a.y + 8]];
+  dibujaJeep(F, puertas[0][0], puertas[0][1], t, true, lado, false, 0); dibujaJeep(F, puertas[1][0], puertas[1][1], t, true, lado, false, 1);
+  const u = grupoFase ? Math.min(1, (now - grupoFase.t0) / 1.5) : 1;
+  GRUPO.concat([{ guia: true }]).forEach((g, i) => {
+    const fila = i % 2, col = i >> 1, sx = a.x + lado * (44 + col * 7 + fila * 3), sy = a.y - 8 + fila * 9 + (col % 2) * 2, [dx, dy] = puertas[i % 2];
+    let f = grupoFase ? Math.min(1, Math.max(0, u * 1.6 - i * .08)) : 1; if (grupoFase && grupoFase.tipo === "sube") f = 1 - f;
+    if (f <= 0) return; const x = Math.round(dx + (sx - dx) * f), y = Math.round(dy + 4 + (sy - dy - 4) * f), paso = f < 1 ? Math.floor(t * 6 + i) % 2 : 0, bob = f >= 1 ? Math.round(Math.sin(t * 1.5 + i) * .4) : 0;
+    F.pxA(x - 2, y, 5, 1, "#000000", .2);
+    if (g.guia) { persona(F, x, y, { pelo: "#2a1d16", piel: "#c99a6e", ropa: "#3f7d4e", mujer: false, paso }); F.px(x - 2, y - 5, 5, 1, "#f2c14e");
+      F.px(x + 3, y - 15, 1, 12, "#5a3a22"); const ond = Math.floor(t * 3) % 2; F.px(x + 4, y - 15, 4, 1, "#e0403a"); F.px(x + 4, y - 14 + ond, 4, 1, "#f4d35e"); F.px(x + 4, y - 13, 3 + ond, 1, "#3b6fb0");
+      if (f >= 1 && Math.sin(t * 2) > .3) F.px(x - 3, y - 8, 1, 2, "#c99a6e"); return; }
+    persona(F, x, y + bob, { pelo: g.gorro, piel: ["#f0c49a", "#9a6a44", "#e0b48a", "#c99a6e"][i % 4], ropa: g.ropa, mujer: !!g.mujer, paso }); F.px(x, y - 12 + bob, 1, 1, g.gorro);
+    if (f >= 1 && i === 3 && (t * .4) % 1 < .08) F.luz(x + 2, y - 8, 1, 1, "#ffffff", 1);   // alguien toma una foto
+  });
+}
 function dibujaMoto(F, x, y, t, horizontal, dir, anda) {
   const SK = "#9a6a44", SK2 = "#f0c49a", PELO = "#1e1510", PELO2 = "#4a2a1a", CAM = "#3b6fb0", VES = "#f7e08a", VES2 = "#fbeaa8", VES3 = "#ecd078", PAN = "#2b2b33", NEG = "#1c1c22", BRI = "#45454f", RUE = "#222222";
   const bote = anda && Math.floor(t * 7) % 3 === 0 ? 1 : 0, ox = Math.round(x), oy = Math.round(y) - bote;
@@ -2679,6 +2862,11 @@ function revelar() {
   pareja.obj = objetivoPareja();
   pareja.modo = diaCompleto(est.dia) ? "moto" : plano.zonas[zonaActual()].llegada;
   if (sinMovimiento()) { if (viajando) { viajando = 0; pintaAbajo(); } niebla = nieblaObj; pareja.s = pareja.obj; zonaVisible = zonaActual(); pintaNodos(true); mundoEl.scrollTop = vistaZona(); dibujaCapa(0, true); setTimeout(revisaFiesta, 600); setTimeout(revisaFiesta, 1600); return; }
+  if (pareja.modo === "jeep") {   // todos se suben a las camionetas y luego arrancan
+    const destino = pareja.obj; pareja.obj = pareja.s; vueloActivo = true; grupoFase = { tipo: "sube", t0: performance.now() / 1000 };
+    setTimeout(() => { grupoFase = null; llegoAndando = true; pareja.obj = destino; vueloActivo = false; camara = true; }, 1700);
+    setTimeout(() => { zonaVisible = zonaActual(); pintaNodos(true); }, 2400); return;
+  }
   camara = true;
   setTimeout(() => { zonaVisible = zonaActual(); pintaNodos(true); }, 900);
   if (pareja.modo === "cable") vueloCable();
@@ -2783,7 +2971,7 @@ function panoramaCable(W, H) {
 
 // Mientras la pareja viaja al siguiente candado no se muestra la pista de abajo (sería spoiler del próximo lugar).
 // 0 = normal, 1 = foto puesta y esperando que arranquen, 2 = viajando.
-let viajando = 0, vueloActivo = false;
+let viajando = 0, vueloActivo = false, llegoAndando = false;
 function pintaAbajo() {
   const d = est.dia, ab = $("#abajo"), act = activaDelDia(d);
   if (viajando && !diaCompleto(d)) { ab.innerHTML = ""; return; }
@@ -2821,7 +3009,7 @@ function dibujaCapa(t, quieto) {
   if (quieto) { niebla = nieblaObj; pareja.s = pareja.obj; }
   else {
     niebla += (nieblaObj - niebla) * Math.min(1, dt * 1.6);
-    if (pareja.s !== pareja.obj) { const v = (pareja.modo === "moto" ? 120 : pareja.modo === "cable" ? 80 : 70) * dt, dif = pareja.obj - pareja.s; pareja.s = Math.abs(dif) <= v ? pareja.obj : pareja.s + Math.sign(dif) * v; }
+    if (pareja.s !== pareja.obj) { const v = (pareja.modo === "moto" ? 120 : pareja.modo === "jeep" ? 95 : pareja.modo === "cable" ? 80 : 70) * dt, dif = pareja.obj - pareja.s; pareja.s = Math.abs(dif) <= v ? pareja.obj : pareja.s + Math.sign(dif) * v; }
     if (camara) {
       const vz = vistaZona(), objetivo = pareja.s !== pareja.obj ? Math.max(vz, centraEn(enLinea(plano.pl, pareja.s).y - 20)) : vz, dif = objetivo - mundoEl.scrollTop;
       mundoEl.scrollTop += dif * Math.min(1, dt * 3);
@@ -2852,7 +3040,13 @@ function dibujaCapa(t, quieto) {
   const pp = enLinea(plano.pl, pareja.s);
   const andando = pareja.s !== pareja.obj, zq = plano.zonas[zonaVisible];
   if (viajando === 2 && !andando && !vueloActivo && !quieto) { viajando = 0; setTimeout(() => { pintaAbajo(); $("#abajo").firstElementChild?.classList.add("sube"); }, 500); }
-  if (andando && pareja.modo === "moto") dibujaMoto(F, pp.x, pp.y + 4, tt, pp.dy === 0, pp.dx < 0 ? -1 : 1, true);
+  if (!andando && grupoFase === null && pareja.modo === "jeep" && llegoAndando) grupoFase = { tipo: "baja", t0: performance.now() / 1000 }, setTimeout(() => { grupoFase = null; }, 1700);
+  llegoAndando = andando;
+  dibujaGrupo(F, tt, andando, pp);
+  const subido = grupoFase && grupoFase.tipo === "sube" && performance.now() / 1000 - grupoFase.t0 > 1.1;
+  if (andando && pareja.modo === "jeep") {}
+  else if (!andando && subido) {}
+  else if (andando && pareja.modo === "moto") dibujaMoto(F, pp.x, pp.y + 4, tt, pp.dy === 0, pp.dx < 0 ? -1 : 1, true);
   else if (andando && pareja.modo === "cable") F.spr(S.cabina(true), pp.x - 6, pp.y - 14, false);
   else if (!andando && diaCompleto(est.dia)) dibujaMoto(F, pp.x, pp.y + 4, tt, false, 1, false);
   else { if (!andando && (zq.llegada === "moto" || (est.dia === 0 && zq.k === 0))) F.spr(S.motoSola(), pp.x + 9, pp.y - 8, false); dibujaPareja(F, pp.x, pp.y, tt, andando); }
@@ -3313,7 +3507,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
+const CANCION_DE = { nevado: "cumbre", aguacerales: "cumbre", arenales: "cumbre", valleLunar: "cumbre", valleTumbas: "cumbre", hacienda: "cumbre", termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -3340,6 +3534,9 @@ const CANCIONES = {
   // Cena romántica: balada de jazz lenta en fa mayor con saxofón tenor, piano eléctrico, contrabajo y escobillas.
   romance: { bpm: 60, swing: .5, mel: "C5 - - A4 C5 - D5 -|E5 - - - D5 C5 - .|Bb4 - - G4 Bb4 - C5 -|D5 - - - - - . .|F5 - - E5 D5 - C5 -|A4 - - - G4 A4 - .|Bb4 - D5 - C5 - Bb4 -|A4 - - - - - . .",
     acordes: ["F3 A3 C4 E4", "D3 F3 A3 C4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "sax" },
+  // Día del Nevado: amplia y de aventura en re menor pentatónica; flauta de pan, bordón grave, bombo legüero, viento y campanitas de hielo.
+  cumbre: { bpm: 76, swing: 0, mel: "D5 - F5 - G5 - A5 -|C6 - A5 - G5 - - .|F5 - G5 - A5 - D6 -|C6 - - - - - . .|A5 - C6 - D6 - C6 A5|G5 - F5 - D5 - - .|F5 - G5 - A5 - G5 F5|D5 - - - - - . .",
+    acordes: ["D3 A3 D4 F4", "C3 G3 C4 E4", "Bb2 F3 Bb3 D4", "C3 G3 C4 E4", "D3 A3 D4 F4", "F2 C3 F3 A3", "G2 D3 G3 Bb3", "D3 A3 D4 F4"], estilo: "cumbre" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
 };
@@ -3358,6 +3555,10 @@ function tocaPaso(c, bus, paso, t, dur8) {
     else if (c.estilo === "japon") {   // koto: la cuerda arranca un pelo alta y cae a su nota; un cuadrado suave la canta encima (lo "arcade")
       tono(bus, f * 1.03, t, 1.1, { tipo: "triangle", a: f, glide: .04, vol: .13, at: .002 }); tono(bus, f * 2, t, .25, { tipo: "sine", vol: .035, at: .002 });
       tono(bus, f, t, d * .9, { tipo: "square", vol: .022, filtro: 1900, sost: true, rel: .06, vib: 5.5, vibP: .005 }); }
+    else if (c.estilo === "cumbre") {   // flauta de pan: seno con mucho aire al arrancar y eco suave
+      tono(bus, f, t, d * .95 + .15, { tipo: "sine", vol: .14, at: .03, vib: 5, vibP: .006, sost: true, rel: .12 });
+      tono(bus, f, t + tc * 1.5, d * .8, { tipo: "sine", vol: .03, at: .03, sost: true, rel: .2 });
+      soplo(bus, t, .1, { tipo: "bandpass", f: f * 1.5, q: 2, vol: .035 }); }
     else if (c.estilo === "sax") {   // saxofón: diente de sierra suave por un filtro que se abre, vibrato que llega tarde y aire al soplar
       tono(bus, f * .985, t, d + .2, { tipo: "sawtooth", a: f, glide: .07, vol: .085, at: .06, filtro: 1500, q: 1.2, vib: 4.8, vibP: .007, sost: true, rel: .2 });
       tono(bus, f, t, d + .15, { tipo: "triangle", vol: .07, at: .05, sost: true, rel: .2 });
@@ -3396,6 +3597,13 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 3 || i === 7) soplo(bus, t, .03, { f: 2000, q: 4, vol: .06 });                                                    // borde del taiko "ka"
     if (i === 6) { soplo(bus, t, .025, { f: 2600, q: 12, vol: .07 }); soplo(bus, t + tc / 2, .025, { f: 2600, q: 12, vol: .05 }); } // hyoshigi (palitos)
     if (i === 0 && compas % 4 === 3) tono(bus, 2093, t, 1.2, { tipo: "sine", vol: .02, at: .002 });                             // campanita
+  } else if (c.estilo === "cumbre") {
+    if (i === 0) { tono(bus, hz(ac[0] - 12), t, tc * 8.4, { tipo: "sawtooth", vol: .04, at: .6, sost: true, rel: 1, filtro: 400 }); ac.forEach(m => tono(bus, hz(m), t, tc * 8.2, { tipo: "sine", vol: .025, at: .8, sost: true, rel: 1 })); }
+    if (i === 0 || i === 3 || i === 6) tono(bus, i ? 85 : 70, t, .5, { tipo: "sine", a: 42, vol: i ? .16 : .24 });   // bombo legüero
+    if (i === 3 || i === 7) soplo(bus, t, .05, { f: 1800, q: 3, vol: .04 });                                          // aro del bombo
+    if (i % 2 === 1) tono(bus, hz(ac[(i >> 1) % ac.length] + 12), t, .6, { tipo: "triangle", vol: .03, at: .003 });   // charango suave
+    if (i === 4 && compas % 2) soplo(bus, t, tc * 5, { f: 450, a: 1100, q: .5, vol: .03, at: .8, sost: true });         // viento
+    if (i === 7 && compas % 4 === 1) [2349, 2794].forEach((f2, k) => tono(bus, f2, t + k * .12, 1.2, { tipo: "sine", vol: .012, at: .002 }));   // campanitas de hielo
   } else if (c.estilo === "sax") {
     if (i === 2 || i === 6) ac.forEach((m, k) => { tono(bus, hz(m + 12), t + k * .012, tc * 1.6, { tipo: "sine", vol: .03, at: .005 }); tono(bus, hz(m + 12) * 1.003, t + k * .012, tc * 1.2, { tipo: "triangle", vol: .012, at: .005 }); });   // piano eléctrico
     if (i % 2 === 0) { const cam = [ac[0], ac[1], ac[2], ac[0] + (i === 6 ? -1 : 2)]; tono(bus, hz(cam[i / 2] - 12), t, tc * 1.8, { tipo: "triangle", vol: .2, at: .01 }); }   // contrabajo caminando
@@ -3499,11 +3707,11 @@ SON.mover = (modo, t) => {
   if (m && m.modo !== modo) { if (m.parar) m.parar(); SON.mov = null; }
   if (!modo) return;
   if (!SON.mov) {
-    if (modo === "moto") {
+    if (modo === "moto" || modo === "jeep") { const J = modo === "jeep";
       const o1 = ac.createOscillator(), o2 = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
-      o1.type = "sawtooth"; o1.frequency.value = 52; o2.type = "square"; o2.frequency.value = 104.6; fl.type = "lowpass"; fl.frequency.value = 520; fl.Q.value = 2;
+      o1.type = "sawtooth"; o1.frequency.value = J ? 40 : 52; o2.type = "square"; o2.frequency.value = J ? 80.4 : 104.6; fl.type = "lowpass"; fl.frequency.value = J ? 380 : 520; fl.Q.value = 2;
       g.gain.value = 0; g.gain.setTargetAtTime(.09, ac.currentTime, .15); lfo.frequency.value = 17; lg.gain.value = .035;
-      o1.frequency.setTargetAtTime(68, ac.currentTime, .6); o2.frequency.setTargetAtTime(137, ac.currentTime, .6);   // acelera al arrancar
+      o1.frequency.setTargetAtTime(J ? 50 : 68, ac.currentTime, .6); o2.frequency.setTargetAtTime(J ? 100.6 : 137, ac.currentTime, .6);   // acelera al arrancar
       lfo.connect(lg).connect(g.gain); o1.connect(fl); o2.connect(fl); fl.connect(g).connect(SON.bus.fx); [o1, o2, lfo].forEach(o => o.start());
       SON.mov = { modo, parar() { const t0 = ac.currentTime; g.gain.setTargetAtTime(0, t0, .12); o1.frequency.setTargetAtTime(40, t0, .2); [o1, o2, lfo].forEach(o => o.stop(t0 + .8)); } };
     } else if (modo === "cable") {
