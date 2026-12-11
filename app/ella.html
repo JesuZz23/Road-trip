@@ -1665,6 +1665,28 @@ function planoDia(d) {
 }
 
 // Dibuja el mundo entero en baja resolución; el navegador lo escala con píxeles nítidos.
+// Sendero de tierra: manchas cálidas, borde oscuro con pasto que se mete, dos huellas más claras, piedritas y grietas.
+function sendero(p, x, y, r, cc, lx, ly, z) {
+  const cam = (rr, c2) => rr >= 0 && rr < p.filas && c2 >= 0 && c2 < COLS && p.camino[rr][c2] && !p.aereo[rr][c2];
+  const hasta = (paso, dentro, eje) => { for (let k = 1; k <= 2; k++) if (!(eje ? cam(r, cc + paso * k) : cam(r + paso * k, cc))) return dentro + 16 * (k - 1); return 40; };
+  const dL = hasta(-1, lx, 1), dR = hasta(1, 15 - lx, 1), dU = hasta(-1, ly, 0), dD = hasta(1, 15 - ly, 0);
+  let d = Math.min(dL, dR, dU, dD);
+  if (d < 40) d += Math.round((ruidoPx(x, y, 4, 81) - .5) * 2.4);   // orilla irregular
+  const v = ruidoPx(x, y, 5, 82) * .7 + ruidoPx(x, y, 1.8, 83) * .3;
+  let col = v < .3 ? 0xa06a38 : v < .48 ? 0xb07842 : v < .66 ? 0xbc854c : 0xc89256;
+  if (d <= 0) return colorSuelo(z.esc.base === "dosel" ? "pradoOscuro" : z.esc.base, x, y, hash(x, y, 17));
+  if (d === 1) return hash(x, y, 84) < .45 ? colorSuelo(z.esc.base === "dosel" ? "pradoOscuro" : z.esc.base, x, y, hash(x, y, 17)) : 0x6e4a2a;
+  if (d === 2) return dk(col, .72);
+  if (d <= 4) col = dk(col, .88);
+  // Huellas: dos franjas más claras a lo largo, donde más se pisa.
+  const huella = (dL < 40 && dR < 40) ? Math.min(Math.abs(dL - 9), Math.abs(dR - 9)) : (dU < 40 && dD < 40) ? Math.min(Math.abs(dU - 9), Math.abs(dD - 9)) : 9;
+  if (huella <= 1 && hash(x, y, 85) < .7) col = 0xd6a46a;
+  // Piedritas con brillo y grietas oscuras sueltas.
+  const hp = hash(x >> 1, y >> 1, 86);
+  if (hp < .018) return (x & 1) || (y & 1) ? 0x7a6a5a : 0xc8b8a0;
+  if (hash(x, y, 87) < .03) col = dk(col, .8);
+  return col;
+}
 function pintaPlano(p) {
   const c = lienzoN(ANCHO, p.alto), g = c.getContext("2d");
   const img = g.createImageData(ANCHO, p.alto), D = img.data, luzSuelo = [];
@@ -1698,9 +1720,10 @@ function pintaPlano(p) {
         }
       }
       let col = t === "cielo" ? colorCielo(x, y, z) : colorSuelo(t, x, y, hash(x, y, 17));
+      if (esCam && t === "tierra") col = sendero(p, x, y, r, cc, lx, ly, z);
       if (bordillo === 0 || bordillo === 3) col = dk(col, .72); else if (bordillo === 1) col = mezclaCol(col, 0xd8d2c8, .7); else if (bordillo === 2) col = dk(col, .8);
       const cam = (rr, c2) => p.camino[rr][c2] && !p.aereo[rr][c2];
-      if (esCam && ((lx === 0 && cc > 0 && !cam(r, cc - 1)) || (lx === 15 && cc < COLS - 1 && !cam(r, cc + 1)) ||
+      if (esCam && t !== "tierra" && ((lx === 0 && cc > 0 && !cam(r, cc - 1)) || (lx === 15 && cc < COLS - 1 && !cam(r, cc + 1)) ||
                     (ly === 0 && r > 0 && !cam(r - 1, cc)) || (ly === 15 && r < p.filas - 1 && !cam(r + 1, cc)))) col = dk(col, .7);
       if (t === "ciudadAbajo") { const L = luzCiudad(x, y); if (L) { col = L; luzSuelo.push(x, y, L); } }
       const o = (y * ANCHO + x) * 4; D[o] = col >> 16 & 255; D[o + 1] = col >> 8 & 255; D[o + 2] = col & 255; D[o + 3] = 255;
