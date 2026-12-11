@@ -2183,7 +2183,26 @@ function aviso(txt) { abreHoja(`<h3>Uy</h3><p class="sub">${esc(txt)}</p><button
 let audio = null, ruido = null;
 const FONDO = .75, MUSV = .5;   // volumen de la música: bajito para que se oiga el ambiente
 const SON = { on: localStorage.getItem("roadtrip-sonido") !== "0", bus: null, cancion: null, escena: "", ambiente: null, mov: null, ultimo: {} };
+// iOS trata el audio web como "ambiente": el interruptor de silencio lo calla. Como "reproducción" (playback) suena igual que un video.
+// Safari nuevo: navigator.audioSession. Safari viejo: un <audio> silencioso en bucle, tocado dentro de un toque, cambia la sesión.
+let mudo = null;
+function sesionAudio() {
+  const s = navigator.audioSession;
+  if (s) { try { s.type = SON.on ? "playback" : "ambient"; } catch (e) {} return; }   // con el sonido apagado no interrumpe la música de ella
+  if (!SON.on || !/iP(hone|ad|od)/.test(navigator.userAgent)) return;
+  if (!mudo) {
+    // WAV de 0,5 s en silencio (8 kHz, 8 bits): 4000 muestras de valor 128.
+    const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), t = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+    t(0, "RIFF"); v.setUint32(4, 36 + n, true); t(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); t(36, "data"); v.setUint32(40, n, true);
+    b.fill(128, 44);
+    mudo = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" })));
+    mudo.loop = true; mudo.setAttribute("playsinline", ""); mudo.setAttribute("x-webkit-airplay", "deny");
+  }
+  if (mudo.paused && !document.hidden) mudo.play().catch(() => {});
+}
 function sonido() {
+  sesionAudio();
   if (!audio) {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
     audio = new C();
@@ -2205,8 +2224,11 @@ function sonido() {
   return audio;
 }
 // iOS solo deja encender el audio cuando el dedo SE LEVANTA (touchend / click), no cuando apenas toca (pointerdown).
-for (const ev of ["touchend", "click", "keydown"]) addEventListener(ev, () => { if (!audio || audio.state !== "running") sonido(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", () => { if (!audio) return; if (document.hidden) audio.suspend(); else if (SON.on) audio.resume().catch(() => {}); });
+for (const ev of ["touchend", "click", "keydown"]) addEventListener(ev, () => { if (!audio || audio.state !== "running" || (mudo && mudo.paused && SON.on)) sonido(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && mudo) mudo.pause();   // al salir de la app no queda nada "reproduciendo"
+  if (!audio) return; if (document.hidden) audio.suspend(); else if (SON.on) audio.resume().catch(() => {});
+});
 // Ícono de parlante en pixel art (13 × 10 cuadritos): cuerpo, cono y dos ondas; apagado lleva una X roja.
 function icoSon(on) {
   const px = [[0, 3, 3, 4], [3, 2, 1, 6], [4, 1, 1, 8], [5, 0, 1, 10]], r = ([x, y, w, h], c = "currentColor") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
@@ -2216,6 +2238,7 @@ function icoSon(on) {
 }
 SON.activa = on => {
   SON.on = on; localStorage.setItem("roadtrip-sonido", on ? "1" : "0");
+  if (!on && mudo) mudo.pause();
   const ac = sonido(); if (!ac) return;
   SON.bus.maestro.gain.setTargetAtTime(on ? .9 : 0, ac.currentTime, .08);
   $("#btnSon").innerHTML = icoSon(on);
