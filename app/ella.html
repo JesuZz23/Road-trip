@@ -1040,6 +1040,21 @@ const S = {
     R(14, 36, 8, 12, "#5e3c20"); R(14, 35, 8, 1, "#7aa0c8"); R(18, 36, 1, 12, "#4a2e18");
     for (const x of [4, 27]) { E(x, 34, 4, 7, "#9fc4ea"); R(x, 34, 4, 1, "#7aa0c8"); }
     R(0, 48, 36, 2, "#a39e98"); }),
+  // Habitación del hotel de termales: techo de teja rojiza oscura, madera y vidrio grande con luz cálida, porche con lamparita.
+  cabanaTermal: v => hazSprite("cabanaTermal" + v % 2, 26, 24, ({ R, E, P }) => { const teja = v % 2 ? "#8a4a34" : "#9a5440";
+    for (let y = 0; y < 9; y++) { R(1 + (y < 2 ? 2 - y : 0), y, 24 - (y < 2 ? (2 - y) * 2 : 0), 1, y % 3 === 2 ? "#6e3a28" : teja); } R(0, 9, 26, 1, "#4a2a1e");
+    R(2, 10, 22, 12, "#e9dfcc"); for (let x = 2; x < 24; x += 3) R(x, 10, 1, 12, "rgba(110,80,50,.12)"); R(2, 10, 22, 1, "#6b4a2e");
+    R(4, 12, 10, 7, "#2e2a28"); E(5, 13, 8, 5, "#ffcf8a"); R(9, 13, 1, 5, "#2e2a28"); R(16, 12, 5, 10, "#6b4426"); P(20, 17, "#e2b04a");
+    E(22, 12, 1, 2, "#ffe3a0"); R(0, 22, 26, 2, "#8a857a"); }),
+  // Restobar al aire libre: techo de madera, barra, mesitas y una línea de bombillos discretos.
+  restobar: () => hazSprite("restobar", 44, 28, ({ R, E, P }) => {
+    for (let y = 0; y < 7; y++) R(y < 2 ? 2 - y : 0, y, 44 - (y < 2 ? (2 - y) * 2 : 0), 1, y % 2 ? "#7a4a30" : "#8a5440"); R(0, 7, 44, 1, "#4a2a1e");
+    for (const x of [1, 21, 42]) R(x, 8, 1, 16, "#5e3c20"); for (let x = 3; x < 42; x += 4) E(x, 9, 1, 1, "#ffe0a0");
+    R(3, 14, 16, 4, "#6b4426"); R(3, 14, 16, 1, "#8a5a32"); for (const x of [5, 9, 13]) { R(x, 11, 1, 3, "#cfd4d8"); }
+    for (const x of [24, 34]) { R(x, 17, 6, 2, "#a8784a"); R(x + 2, 19, 2, 4, "#5e3c20"); P(x + 1, 16, "#ffffff"); E(x + 4, 16, 1, 1, "#ffb347"); }
+    R(0, 24, 44, 4, "#b8b2a6"); for (let x = 0; x < 44; x += 6) R(x, 24, 1, 4, "#9a958c"); }),
+  // Bolardo moderno: poste bajo y oscuro con luz cálida hacia el piso.
+  bolardo: () => hazSprite("bolardo", 3, 7, ({ R, E }) => { R(0, 1, 3, 6, "#2e3036"); E(0, 2, 3, 1, "#ffe3b0"); R(0, 6, 3, 1, "#1e2024"); }),
   // Farol de parque de hierro negro con su lámpara de cuatro vidrios.
   farolPueblo: () => hazSprite("farolPueblo", 7, 20, ({ R, E, P }) => { R(3, 6, 1, 13, "#22252a"); R(1, 19, 5, 1, "#22252a"); R(2, 18, 3, 1, "#22252a"); R(1, 1, 5, 1, "#22252a"); P(3, 0, "#22252a"); E(1, 2, 5, 3, "#ffe3a0"); R(3, 2, 1, 3, "#22252a"); R(1, 5, 5, 1, "#22252a"); }),
   // Banca de parque de madera verde con patas de hierro.
@@ -1274,6 +1289,10 @@ function colorSuelo(t, x, y, h) {
     case "baldosa": if (lx % 8 === 0 || ly % 8 === 0) return 0xb3a892; return (((x >> 3) + (y >> 3)) & 1) ? 0xd8cfc0 : 0xc8bca8;
     case "madera": { const f = y >> 2, off = (f * 7) % 24; if ((y & 3) === 3 || (x + off) % 24 === 0) return 0x6e4a2a; return hash(0, f, 9) < .5 ? 0x9a6a3e : 0xa8784a; }
     case "piedras": { const ex = x & 7, ey = y & 7; if (hash(x >> 3, y >> 3, 11) < .6 && ex > 0 && ey > 0 && ex < 7 && ey < 7) return h < .5 ? 0xb8b2a6 : 0xc4beb2; return pick([0x6f7a68, 0x7c8774, 0x66705f]); }
+    case "laja": {   // sendero de lajas irregulares con pasto entre las juntas
+      const f = Math.floor(y / 6), off = hash(0, f, 95) * 7 | 0, c = Math.floor((x + off) / 7), jx = (x + off) % 7, jy = y % 6, cut = hash(c, f, 96) < .5 ? 0 : 1;
+      if (jx === 0 || jy === 0 || (jy === 5 && cut)) return hash(x, y, 97) < .35 ? 0x5f8a3e : 0x6e6a60;
+      const v = hash(c, f, 98); return h < .2 ? 0xa8a296 : v < .33 ? 0xc2baa8 : v < .66 ? 0xb5ad9b : 0xcfc8b6; }
     case "viaNegra": { const v = hash(x, y, 66); return v < .06 ? 0x2a2a2e : v < .5 ? 0x1c1c20 : 0x222226; }
     case "viaA": if (ly === 1) return 0xe8e8e8; if (ly === 15 && x % 12 < 6) return 0xf2c14e; return pick(PAL.via);
     case "viaB": if (ly === 14) return 0xe8e8e8; return pick(PAL.via);
@@ -1300,7 +1319,7 @@ function colorSuelo(t, x, y, h) {
   }
 }
 // Cielo de atardecer (para los miradores): franjas con tramado, como en los juegos viejos.
-const DURO = new Set(["viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
+const DURO = new Set(["laja", "viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
 const mezclaCol = (a, b, f) => [16, 8, 0].reduce((s, k) => s | Math.round((a >> k & 255) * (1 - f) + (b >> k & 255) * f) << k, 0);
 const REDONDO = new Set(["aguaNegra", "turbera", "agua", "aguaOscura", "termal", "hielo", "piedra", "nieve"]);
 const CIELO = [0x4b3f7a, 0x7a4a86, 0xb4567e, 0xe0705a, 0xf59a55, 0xffc46b, 0xffdc8f];
@@ -1882,14 +1901,40 @@ const ESCENAS = {
       A.act({ tipo: "pajaros", y: A.Y(70), n: 3, v: 7, off: 5 });
       A.act({ tipo: "neblina", ...A.rect(0, 40, 192, 200), n: 2, al: .16 });
     } },
-  termales: { base: "pasto", camino: "tierra", luz: "tarde", relleno: [[() => S.helecho(), .1], [() => S.roca(0), .05], [r => S.arbol(r() * 3 | 0), .06]],
+  // Termales Tierra Viva al atardecer: tres piscinas de piedra escalonadas (cada una más caliente), el restobar al aire libre,
+  // las habitaciones con techo de teja, el río de lecho pedregoso con su bosque a la orilla, luces modernas y suaves, gente bañándose.
+  termales: { base: "prado", camino: "laja", luz: "tarde", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [() => S.helecho(), .06], [r => S.rocaMusgo(r() * 2 | 0), .02]],
     poner(A) {
-      const pozo = (c0, r0, c1, r1) => { A.suelo(c0 - 1, r0 - 1, c1 + 1, r1 + 1, "piedra"); A.suelo(c0, r0, c1, r1, "termal"); };
-      pozo(5, 4, 7, 6); pozo(8, 9, 10, 11); pozo(5, 12, 6, 13); A.suelo(11, 0, 11, 15, "agua");
-      A.act({ tipo: "vapor", pts: [[104, 84], [152, 168], [96, 208], [120, 72], [140, 176]].map(([x, y]) => [A.X(x), A.Y(y)]) });
-      A.act({ tipo: "brillos", pts: A.puntosDe("termal", 14) }); A.act({ tipo: "rio", ...A.rect(176, 0, 16, 256), n: 12, vel: 20 });
-      A.gato(A.spr(S.arbol(2), 160, 56), "#3a3a3a"); A.spr(S.arbol(0), 6, 40); A.spr(S.pino(), 8, 150); A.spr(S.banca(), 136, 124);
-      A.act({ tipo: "banistas", pts: A.pts([[96, 80], [110, 84], [146, 164], [158, 170], [94, 206]]) });
+      const POZOS = [[88, 100, 18, 10], [128, 146, 22, 13], [96, 200, 18, 11]];
+      const CAUCE = [[176, 0], [170, 40], [180, 80], [172, 124], [182, 170], [174, 214], [180, 260]];
+      A.dibuja((g, M) => {
+        const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
+        // Lecho del río: piedras grises y claras en una franja ancha; el agua corre por el medio.
+        for (let y = 0; y < 256; y++) { const cx = 177 + Math.sin(y / 23) * 5, w = 20 + Math.sin(y / 17 + 1) * 3;
+          for (let x = Math.round(cx - w); x < 192; x++) { const v = hash(x >> 1, y >> 1, 91), dx = x - cx;
+            P_(x, y, x < cx - w + 2 ? "#5e6a4e" : Math.abs(dx - Math.sin(y / 11) * 4) < 6 ? (hash(x, y, 92) < .18 || Math.abs(Math.abs(dx - Math.sin(y / 11) * 4) - 5.5) < .6 ? "#eef8fb" : v < .5 ? "#4f86a6" : "#6a9ebd") : v < .2 ? "#8a857a" : v < .55 ? "#b3ada2" : v < .8 ? "#c8c2b6" : "#9a958c"); } }
+        // Piscinas de piedra con borde de laja y agua turquesa.
+        for (const [cx, cy, rx, ry] of POZOS) for (let y = cy - ry - 3; y <= cy + ry + 3; y++) for (let x = cx - rx - 4; x <= cx + rx + 4; x++) {
+          const d = Math.hypot((x - cx) / rx, (y - cy) / ry), dd = d * (1 + .06 * Math.sin(Math.atan2(y - cy, x - cx) * 5));
+          if (dd < 1) P_(x, y, dd > .85 ? "#2f9c9a" : hash(x >> 2, y >> 1, 93) < .3 ? "#58cfc6" : "#43bdb6");
+          else if (dd < 1.22) P_(x, y, (x + (y >> 2)) % 5 === 0 ? "#7d786e" : hash(x >> 2, y >> 1, 94) < .5 ? "#a8a296" : "#bdb7aa"); }
+        // Canalito de piedra por donde baja el agua de una piscina a la otra.
+        for (let y = 110; y < 134; y++) { P_(106 + (y - 110) * .6 | 0, y, "#8a857a"); P_(107 + (y - 110) * .6 | 0, y, "#58cfc6"); P_(108 + (y - 110) * .6 | 0, y, "#8a857a"); }
+        for (let y = 158; y < 190; y++) { P_(116 - (y - 158) * .4 | 0, y, "#8a857a"); P_(117 - (y - 158) * .4 | 0, y, "#58cfc6"); P_(118 - (y - 158) * .4 | 0, y, "#8a857a"); }
+      });
+      A.spr(S.restobar(), 104, 50); A.act({ tipo: "mirones", pts: A.pts([[112, 80], [140, 80]]) });
+      [[2, 60], [2, 130], [2, 204], [130, 206]].forEach(([x, y], i) => A.spr(S.cabanaTermal(i), x, y));
+      A.spr(S.arbolGrande(0), 140, 90); A.spr(S.arbolOrq(1), 150, 176); A.spr(S.arbolGrande(2), 136, 226); A.spr(S.arbolOrq(2), 66, 54);
+      // Luces modernas y suaves: bolardos alrededor de las piscinas y luz turquesa bajo el agua.
+      for (const [x, y] of [[66, 96], [110, 92], [102, 140], [154, 140], [74, 196], [118, 196], [80, 122], [150, 166]]) { A.spr(S.bolardo(), x, y); A.luz(x + 1, y + 4, 9, "#ffd9a0"); }
+      for (const [cx, cy] of POZOS) A.luz(cx, cy, 16, "#7fe8de");
+      A.act({ tipo: "corriente", pts: A.pts(CAUCE), vel: 22, n: 18 });
+      A.act({ tipo: "brillos", pts: A.pts([[176, 30], [180, 96], [174, 150], [182, 200], [86, 98], [132, 144], [98, 198]]), col: "#e8fffc" });
+      A.act({ tipo: "vapor", pts: A.pts([[84, 96], [96, 102], [122, 142], [136, 148], [92, 198], [102, 202]]) });
+      A.act({ tipo: "banistas", pts: A.pts([[80, 98], [94, 102], [118, 144], [124, 146], [140, 150], [90, 198], [100, 202]]) });
+      A.parejas(70, 150, 50, 1); A.gente(60, 228, 60, 1);
+      A.act({ tipo: "pajaros", y: A.Y(60), n: 3, v: 6, off: 30, col: "#3a2a3a" });
+      A.act({ tipo: "luciernagas", ...A.rect(0, 40, 192, 210), n: 6 });
     } },
   velas: { base: "pastoOscuro", camino: "madera", luz: "noche", relleno: [[() => S.arbusto(), .06], [r => S.arbol(r() * 3 | 0), .05]],
     poner(A) {
@@ -2357,7 +2402,9 @@ Object.assign(ACT, {
     F.px(x, y, 2, 1, "#2fae6a"); F.px(x + 2, y, 1, 1, "#2a2a2a"); F.px(x - 1, y + 1, 1, 1, "#c8463c"); F.pxA(x, y - 1 - al, 2, 1, "#bfe8d0", .7); } },
   patos(a, t, F) { for (let i = 0; i < a.n; i++) { const ang = t * .12 * (i % 2 ? 1 : -1) + i * 2.1, x = a.x + Math.cos(ang) * a.rx * (.5 + i * .15), y = a.y + Math.sin(ang) * a.ry * (.5 + i * .12), d = Math.sin(ang) * (i % 2 ? 1 : -1) > 0 ? 1 : -1;
     F.pxA(x - 4 * d - 1, y + 1, 3, 1, "#cfe6ff", .6); F.px(x - 2, y - 1, 4, 2, i % 2 ? "#f1ece4" : "#8a6a4a"); F.px(x + d * 2 - (d < 0 ? 1 : 0), y - 3, 2, 2, i % 2 ? "#f1ece4" : "#2f6f4a"); F.px(x + d * 3 + (d > 0 ? 1 : -1) - (d < 0 ? 1 : 0), y - 2, 1, 1, "#f2a33c"); } },
-  banistas(a, t, F) { a.pts.forEach(([x, y], i) => { const b = Math.round(Math.sin(t * 1.3 + i * 2)); F.pxA(x - 2, y + 2, 6, 1, "#a6eee7", .7); F.px(x, y - 2 + b, 3, 2, i % 2 ? "#2a1d16" : "#4a2a1a"); F.px(x, y + b, 3, 2, i % 2 ? "#9a6a44" : "#f0c49a"); }); },
+  banistas(a, t, F) { a.pts.forEach(([x, y], i) => { const b = Math.round(Math.sin(t * 1.1 + i * 2) * .6), br = Math.sin(t * 2 + i) > .6 ? 1 : 0, pelo = ["#2a1d16", "#4a2a1a", "#c89a5a", "#1e1a1a"][i % 4], piel = ["#f0c49a", "#9a6a44", "#d8a878", "#b07a50"][i % 4];
+      const o = (t * .8 + i * .3) % 1; F.pxA(x - 3 - o * 3, y + 3, 9 + o * 6, 1, "#e8fffc", .5 * (1 - o));
+      F.px(x - 1, y + 1 + b, 5, 2, piel); F.px(x - 2, y + 1 + b - br, 1, 1, piel); F.px(x + 4, y + 1 + b - br, 1, 1, piel); F.px(x, y - 2 + b, 3, 3, piel); F.px(x, y - 3 + b, 3, 2, pelo); }); },
   tren(a, t, F) { const L = ANCHO + 160, x = ((t * 34 + a.off) % L) - 80; F.spr(S.tren(), x, a.y, false); },
   // Canopy: gente colgada de la polea bajando por el cable, con la cuerda tensa.
   canopy(a, t, F) { const l = a.l, ROPA = ["#e07a2a", "#3b6fb0", "#d8344a", "#4d8b31", "#9b5fd0"];
@@ -3211,7 +3258,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
+const CANCION_DE = { termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "bar", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -3232,6 +3279,9 @@ const CANCIONES = {
   // bordón grave, viento que sopla de vez en cuando y una campana lejana.
   paramo: { bpm: 60, swing: 0, mel: "A4 - - - C5 - E5 -|D5 - - - C5 - A4 -|G4 - - - E4 - G4 -|A4 - - - - - . .|E5 - - - D5 - C5 -|B4 - - - G4 - E4 -|F4 - A4 - C5 - D5 -|E5 - - - - - . .",
     acordes: ["A2 E3 A3 C4", "F2 C3 F3 A3", "C3 G3 C4 E4", "G2 D3 G3 B3", "A2 E3 A3 C4", "E2 B2 E3 G3", "F2 C3 F3 A3", "E2 B2 E3 G#3"], estilo: "frio" },
+  // Atardecer en los termales: lenta y cálida en re mayor con séptimas; piano eléctrico suave, colchón, melodía de seno y gotitas de agua.
+  termales: { bpm: 64, swing: 0, mel: "F#5 - - - E5 - D5 -|A4 - - - - - . .|B4 - D5 - E5 - F#5 -|E5 - - - - - . .|A5 - - - F#5 - E5 -|D5 - - - B4 - A4 -|G4 - B4 - D5 - E5 -|D5 - - - - - . .",
+    acordes: ["D3 F#3 A3 C#4", "B2 D3 F#3 A3", "G2 B2 D3 F#3", "A2 C#3 E3 G3", "D3 F#3 A3 C#4", "B2 D3 F#3 A3", "G2 B2 D3 F#3", "A2 D3 E3 G3"], estilo: "spa" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
 };
@@ -3250,6 +3300,7 @@ function tocaPaso(c, bus, paso, t, dur8) {
     else if (c.estilo === "japon") {   // koto: la cuerda arranca un pelo alta y cae a su nota; un cuadrado suave la canta encima (lo "arcade")
       tono(bus, f * 1.03, t, 1.1, { tipo: "triangle", a: f, glide: .04, vol: .13, at: .002 }); tono(bus, f * 2, t, .25, { tipo: "sine", vol: .035, at: .002 });
       tono(bus, f, t, d * .9, { tipo: "square", vol: .022, filtro: 1900, sost: true, rel: .06, vib: 5.5, vibP: .005 }); }
+    else if (c.estilo === "spa") tono(bus, f, t, d + .6, { tipo: "sine", vol: .09, at: .06, vib: 4, vibP: .004, sost: true, rel: .5 });
     else if (c.estilo === "frio") {   // quena suave: soplo con aire y vibrato lento
       tono(bus, f, t, d + .25, { tipo: "sine", vol: .12, at: .09, vib: 4.2, vibP: .006, sost: true, rel: .25 });
       tono(bus, f * 2, t, d, { tipo: "sine", vol: .012, at: .1, sost: true, rel: .2 });
@@ -3283,6 +3334,11 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 3 || i === 7) soplo(bus, t, .03, { f: 2000, q: 4, vol: .06 });                                                    // borde del taiko "ka"
     if (i === 6) { soplo(bus, t, .025, { f: 2600, q: 12, vol: .07 }); soplo(bus, t + tc / 2, .025, { f: 2600, q: 12, vol: .05 }); } // hyoshigi (palitos)
     if (i === 0 && compas % 4 === 3) tono(bus, 2093, t, 1.2, { tipo: "sine", vol: .02, at: .002 });                             // campanita
+  } else if (c.estilo === "spa") {
+    if (i === 0) ac.forEach(m => tono(bus, hz(m), t, tc * 8.4, { tipo: "sine", vol: .03, at: .9, sost: true, rel: 1.2 }));                                   // colchón
+    if (i === 0 || i === 5) ac.forEach((m, k) => { tono(bus, hz(m + 12), t + k * .02, 1.4, { tipo: "sine", vol: .028, at: .005 }); tono(bus, hz(m + 12) * 1.004, t + k * .02, 1, { tipo: "triangle", vol: .01, at: .005 }); });   // piano eléctrico
+    if (i === 0) tono(bus, hz(ac[0] - 12), t, tc * 4, { tipo: "triangle", vol: .1, at: .02 });
+    if (i === 3 && compas % 2 === 0) tono(bus, 1800 + (compas % 3) * 300, t, .25, { tipo: "sine", a: 700, glide: .08, vol: .02, at: .002 });                 // gotita
   } else if (c.estilo === "frio") {
     if (i === 0) ac.forEach((m, k) => tono(bus, hz(m), t, tc * 8.4, { tipo: k ? "triangle" : "sine", vol: k ? .022 : .09, at: 1.2, sost: true, rel: 1.5, filtro: 900 }));   // colchón y bordón
     if (i % 2 === 0) tono(bus, hz(ac[1 + (i / 2) % 3] + 12), t, 1.6, { tipo: "triangle", vol: .035, at: .003, pan: (i / 2 - 1.5) * .3 });   // arpa
