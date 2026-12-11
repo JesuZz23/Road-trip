@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manizales · 12–16 dic</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #fffdf9; --ink: #23241f; --muted: #6b6a62; --line: #e4e0d6;
+    --sab: #c8643b; --dom: #3f7d4e; --lun: #4a6fa5; --mar: #8a5a9e; --mie: #b07d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { max-width: 1180px; margin: 0 auto; padding: 40px 24px 8px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 4px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); }
+  main {
+    max-width: 1180px; margin: 0 auto; padding: 24px;
+    display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .day {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 20px 16px; border-top: 5px solid var(--c);
+    display: flex; flex-direction: column;
+  }
+  .day h2 { margin: 0; font-size: 20px; }
+  .day .date { color: var(--c); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .day .theme { color: var(--muted); margin: 2px 0 14px; font-size: 15px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ol li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; }
+  .pend li + li { margin-top: 4px; }
+  .t { font-size: 13px; color: var(--c); font-weight: 600; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .what { font-weight: 600; }
+  .note { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
+  .tip {
+    margin-top: 16px; padding: 10px 12px; border-radius: 10px; font-size: 14px;
+    background: color-mix(in srgb, var(--c) 9%, transparent);
+  }
+  .ready { margin-left: 6px; font-size: 12px; background: var(--c); color: #fff; padding: 2px 8px; border-radius: 99px; vertical-align: 2px; }
+  section.pend {
+    max-width: 1180px; margin: 0 auto 48px; padding: 0 24px;
+  }
+  .pend div { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px 20px; }
+  .pend h3 { margin: 0 0 6px; font-size: 16px; }
+  .pend ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  @media print { body { background: #fff; } .day { break-inside: avoid; } }
+
+  .cost { color: var(--muted); font-weight: 400; font-size: 13px; white-space: nowrap; }
+  .warn { background: #fff4e5 !important; }
+  section.budget { max-width: 1180px; margin: 0 auto 24px; padding: 0 24px; }
+  .budget > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .budget h3 { margin: 0 0 4px; font-size: 20px; }
+  .budget .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .budget label.people { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+  .budget input[type=number] { width: 64px; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td .note { font-size: 13px; }
+  tr.dayrow td { font-weight: 700; color: var(--c); border-bottom: 2px solid var(--c); padding-top: 18px; }
+  tr.off td:not(:first-child) { opacity: .4; text-decoration: line-through; }
+  tr.total td { font-weight: 700; font-size: 18px; border-bottom: none; padding-top: 14px; }
+  tr.sub-comida td { color: #666; font-size: 14px; border-bottom: none; padding-top: 0; }
+  .tbd { font-size: 12px; background: #eee9dc; padding: 1px 7px; border-radius: 99px; }
+  @media print { .budget input { border: none; } .tabs { display: none; } }
+
+  html, body { overflow-x: clip; }
+  .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+          max-width: 1180px; margin: 0 auto; padding: 10px 24px; background: color-mix(in srgb, var(--bg) 92%, transparent);
+          -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; font: 600 14px/1 inherit; font-family: inherit; padding: 9px 14px; border-radius: 99px; cursor: pointer;
+                 border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); background: var(--card); color: var(--c);
+                 transition: transform .15s ease-out; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .tabs button:active { transform: scale(.96); }
+  .tabs button[aria-pressed="true"] { background: var(--c); color: #fff; border-color: var(--c); }
+  body.un-dia main { grid-template-columns: minmax(0, 640px); justify-content: center; }
+  body.un-dia .solo-todo, .day[hidden] { display: none; }
+  .presu-dia { margin-top: auto; padding-top: 14px; }
+  .presu-dia div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 14px;
+                   background: color-mix(in srgb, var(--c) 8%, transparent); font-variant-numeric: tabular-nums; }
+  .presu-dia b { white-space: nowrap; }
+  .presu-dia span.n { color: var(--muted); }
+  @media (max-width: 560px) {
+    header { padding: 24px 16px 4px; }
+    .tabs { padding: 10px 16px; }
+    main { padding: 14px 16px; }
+    section.pend, section.budget { padding: 0 16px; }
+    .budget > div { padding: 16px 12px; }
+    table { font-size: 14px; }
+    th, td { padding: 8px 4px; }
+    th:nth-child(3), td:nth-child(3) { font-size: 13px; }
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viaje">
+</head>
+<body>
+<header>
+  <h1>Manizales</h1>
+  <p>Sábado 12 – miércoles 16 de diciembre · en moto · sáb y dom: hospedaje en La Enea (Calle 99 # 35-24) · lun: Termales Tierra Viva · mar: Hacienda Adrenalina, Santa Bárbara (Antioquia)</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Ver por día">
+  <button data-v="todo" style="--c: var(--ink)">Todo</button>
+  <button data-v="sab" style="--c: var(--sab)">Sáb 12</button>
+  <button data-v="dom" style="--c: var(--dom)">Dom 13</button>
+  <button data-v="lun" style="--c: var(--lun)">Lun 14</button>
+  <button data-v="mar" style="--c: var(--mar)">Mar 15</button>
+  <button data-v="mie" style="--c: var(--mie)">Mié 16</button>
+</nav>
+<main>
+  <article class="day" data-dia="sab" style="--c: var(--sab)">
+    <span class="date">Sábado 12</span>
+    <h2>Llegada y atardecer</h2>
+    <p class="theme">Atardecer en Chipre, cena y noche en la zona del Cable</p>
+    <ol>
+      <li><span class="t">15:00</span><span class="what">Llegada al hospedaje<span class="note">La Enea; dejar maletas</span></span></li>
+      <li><span class="t">16:15</span><span class="what">Salir hacia Chipre<span class="note">~35 min en moto; llegar con luz para escoger puesto</span></span></li>
+      <li><span class="t">17:00</span><span class="what">Atardecer en la Av. 12 de Octubre<span class="note">Balcones públicos con vista al occidente y a los nevados; obleas y café en el Mirador de Chipre (El Rodadero Café). El sol se pone hacia las 5:50 p. m.</span></span></li>
+      <li><span class="t">19:00</span><span class="what">Cena en Sushi Time<span class="note">Calle 62 # 23-56, frente al estadio Palogrande · de los mejor calificados de la ciudad · ~$40.000–60.000 c/u · sábado hasta las 10 p. m. · reservar al 314 462 1920</span></span></li>
+      <li><span class="t">20:45</span><span class="what">Zona del Cable de noche<span class="note">A pie desde Sushi Time: Torre del Cable iluminada y Av. Santander; cóctel o postre con vista en Pasión del Cielo, piso 12 del edificio Capitalia (Carrera 23 # 62-39)</span></span></li>
+    </ol>
+    <div class="presu-dia" data-presu="sab"></div>
+  </article>
+
+  <article class="day" data-dia="dom" style="--c: var(--dom)">
+    <span class="date">Domingo 13</span>
+    <h2>Conocer Manizales</h2>
+    <p class="theme">Naturaleza en la mañana; centro en cable y atardecer en La Terraza</p>
+    <ol>
+      <li><span class="t">8:45</span><span class="what">Salir del hospedaje<span class="note">Desayunar antes · ~10 min en moto hasta el Recinto</span></span></li>
+      <li><span class="t">9:00–11:00</span><span class="what">Recinto del Pensamiento <span class="cost">· $35.000 c/u</span><span class="note">Mariposario, orquideario, guadua, telesilla. Domingo de 9 a 11 a. m. (y de 1 a 4 p. m.); llegar a las 9 en punto</span></span></li>
+      <li><span class="t">11:15</span><span class="what">Ecoparque Los Yarumos <span class="cost">· gratis</span><span class="note">~15 min en moto · senderos, canopy y vista; abre de 8:30 a. m. a 5 p. m.</span></span></li>
+      <li><span class="t">12:25</span><span class="what">Mallplaza<span class="note">A menos de 1 km de Los Yarumos · paseo corto</span></span></li>
+      <li><span class="t">13:05</span><span class="what">Dejar la moto en el parqueadero 24 h<span class="note">Calle 61 con Carrera 24A (La Estrella), a ~5 min a pie de la estación El Cable · Cable Plaza cierra el domingo a las 6 p. m. y no alcanzarían a sacarla</span></span></li>
+      <li><span class="t">13:15</span><span class="what">🚡 Cable al centro <span class="cost">· $3.250 c/u</span><span class="note">Línea 3 hasta Los Cámbulos, transbordo a la línea 1 hasta Fundadores · ~30 min</span></span></li>
+      <li><span class="t">13:55</span><span class="what">Almuerzo en El Dauntaun <span class="cost">· ~$65.000 c/u</span><span class="note">~10 min a pie desde Fundadores · Calle 22 # 22-26, 2.º piso · domingo 12–4 p. m. · tel. 312 221 9970</span></span></li>
+      <li><span class="t">14:55</span><span class="what">Plaza de Bolívar<span class="note">Al lado del restaurante · Bolívar Cóndor y la Catedral por fuera (cerrada por el sismo)</span></span></li>
+      <li><span class="t">15:15</span><span class="what">Parque Caldas · Inmaculada · Teatro<span class="note">~10 min a pie por la Carrera 23 · iglesia con interior en madera · después, tiempo libre caminando por el centro</span></span></li>
+      <li><span class="t">17:15</span><span class="what">Atardecer en Café La Terraza <span class="cost">· ~$15.000 c/u</span><span class="note">Piso 23 del edificio Atlas (Calle 21 # 23-22) · el sol se pone hacia las 5:50 p. m.; llegar antes para coger mesa hacia el occidente · fines de semana 2–7:30 p. m. · solo efectivo</span></span></li>
+      <li><span class="t">18:20</span><span class="what">🚡 Cable de vuelta <span class="cost">· $3.250 c/u</span><span class="note">~10 min a pie hasta Fundadores → Los Cámbulos → El Cable; el cable opera hasta las 10 p. m.</span></span></li>
+      <li><span class="t">19:00</span><span class="what">Recoger la moto y noche libre<span class="note">Cena ligera por la zona del Cable (o Valenbrown, si abre) · Caldas 27 no alcanza: su tarde es de 3 a 6 p. m.</span></span></li>
+    </ol>
+    <div class="presu-dia" data-presu="dom"></div>
+  </article>
+
+  <article class="day" data-dia="lun" style="--c: var(--lun)">
+    <span class="date">Lunes 14</span>
+    <h2>Vía Murillo y termales</h2>
+    <p class="theme">Cambio de hospedaje, páramo y descanso en Tierra Viva</p>
+    <ol>
+      <li><span class="t">Temprano</span><span class="what">Salir de La Enea con las maletas<span class="note">Entregar el hospedaje</span></span></li>
+      <li><span class="t">+15 min</span><span class="what">Dejar maletas en Tierra Viva<span class="note">A ~3,5 km; preguntar si guardan equipaje o si hay check-in temprano</span></span></li>
+      <li><span class="t">Mañana</span><span class="what">Salida por la vía a Murillo<span class="note">Frailejones; mejor en la mañana, antes de las nubes</span></span></li>
+      <li><span class="t">Mediodía</span><span class="what">Pueblo de Murillo (Tolima)<span class="note">Almuerzo allá, si aguantan</span></span></li>
+      <li><span class="t">Tarde</span><span class="what">Regreso a Tierra Viva y termales<span class="note">Calor después del frío del páramo</span></span></li>
+      <li><span class="t">Noche</span><span class="what">Cena romántica en Tierra Viva 📸<span class="note">Restaurante entre RÍOS, junto al río · foto del 2 (código VELAS) · dormir temprano: mañana salen a las 6 a. m.</span></span></li>
+    </ol>
+    <p class="tip">En moto por el páramo: chaqueta abrigada, guantes, impermeable y algo para el cuello; arriba de 3.000 m hace frío y suele llover. Salir con tanque lleno. El pico y placa del tramo La Esperanza–Murillo es de fin de semana, así que el lunes no aplica.</p>
+    <div class="presu-dia" data-presu="lun"></div>
+  </article>
+
+  <article class="day" data-dia="mar" style="--c: var(--mar)">
+    <span class="date">Martes 15</span>
+    <h2>Nevado del Ruiz <span class="ready">Listo</span></h2>
+    <p class="theme">Subida desde Tierra Viva y viaje a Santa Bárbara</p>
+    <ol>
+      <li><span class="t">6:00–14:00</span><span class="what">Subida al Nevado del Ruiz <span class="cost">· $51.500 c/u</span><span class="note">Entrada al parque + servicios + seguro (tarifa de colombianos de 25 a 65 años), si el tour no lo incluye</span></span></li>
+      <li><span class="t">~14:30</span><span class="what">Volver a Tierra Viva y cargar la moto<span class="note">Dejar las maletas listas antes del nevado; la salida del hotel es máximo a las 3 p. m.</span></span></li>
+      <li><span class="t">Lo antes posible</span><span class="what">Moto hacia la Hacienda Adrenalina<span class="note">~143 km, ~3 h 50 por Neira, Filadelfia, La Felisa y La Pintada · queda en la vereda Cordoncillo, ~5 km antes del pueblo de Santa Bárbara · el último tramo, subiendo desde La Pintada, ya es de noche: pedirle a la hacienda indicaciones de la entrada: ropa reflectiva e impermeable</span></span></li>
+      <li><span class="t">~19:00</span><span class="what">Llegada a la Hacienda Adrenalina<span class="note">Comer y dormir temprano</span></span></li>
+    </ol>
+    <p class="tip warn">Las motos no pueden entrar al Parque Los Nevados: la subida tiene que ser en carro o con tour.</p>
+    <div class="presu-dia" data-presu="mar"></div>
+  </article>
+  <article class="day" data-dia="mie" style="--c: var(--mie)">
+    <span class="date">Miércoles 16</span>
+    <h2>A Medellín</h2>
+    <p class="theme">Llegar a las 8 a. m.</p>
+    <ol>
+      <li><span class="t">6:00</span><span class="what">Salir de la Hacienda Adrenalina<span class="note">~64 km, ~2 h en moto; amanece ~5:50, así que el camino de la vereda puede estar aún oscuro</span></span></li>
+      <li><span class="t">8:00</span><span class="what">Llegada a Medellín<span class="note">La entrada por el sur tiene tráfico desde las 7: no salir más tarde de las 6</span></span></li>
+    </ol>
+    <div class="presu-dia" data-presu="mie"></div>
+  </article>
+</main>
+
+<section class="pend solo-todo">
+  <div>
+    <h3>Para ir algún día</h3>
+    <ul>
+      <li><b>Valenbrown</b>: brownies, helado artesanal, café y Milo (Casa Valenbrown). Aparece en Carrera 23 # 55-76, local 04, y en La Leonora; las dos quedan a ~400 m del Mallplaza, así que encaja el domingo. Confirmar dirección y horario: Instagram @valenbrownco, tel. 320 648 3160.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="budget">
+  <div>
+    <h3>Presupuesto de entradas</h3>
+    <p class="lead">Precios de 2026 encontrados en internet; confírmenlos en taquilla. Desmarca lo que no vayan a pagar. La comida (🍽) es un estimado por persona según las cartas de 2025–2026, con una bebida y la propina; el desayuno del martes viene con Tierra Viva. No incluye el tour del nevado ni los hospedajes.</p>
+    <label class="people">Personas <input type="number" id="personas" min="1" max="10" value="2"></label>
+    <table>
+      <thead><tr><th></th><th>Concepto</th><th class="num">Por persona</th><th class="num">Total</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="pend solo-todo">
+  <div>
+    <h3>Por confirmar</h3>
+    <ul>
+      <li>Chipre: la Torre de Chipre y el Monumento a los Colonizadores siguen cerrados por el sismo; el Mirador de Chipre también podría estarlo. Los balcones de la avenida y los restaurantes sí se pueden usar.</li>
+      <li>Sushi Time (sábado): reservar. El Dauntaun (domingo): confirmar que abra tras el sismo; queda junto a la Catedral.</li>
+      <li>Café La Terraza: confirmar que esté abierto tras el sismo (Instagram @cafelatterrazamanizales, tel. 321 642 2508).</li>
+      <li>Tierra Viva: guardar maletas el lunes temprano (o check-in temprano) y salida tarde el martes por el nevado.</li>
+      <li>Línea 3 del cable (El Cable–Los Cámbulos): estuvo cerrada tras el sismo y reabrió en septiembre; confirmar que esté operando. Si no, ir en moto al centro.</li>
+      <li>Parqueadero 24 h (Calle 61 con Carrera 24A): aparece así en OpenStreetMap pero sin nombre; revisar en Google Maps que exista y reciba motos. Plan B: Mallplaza (parqueadero hasta las 10:15 p. m.), a ~1 km de la estación.</li>
+      <li>Caldas 27: descartado por ahora; la tarde es de 3 a 6 p. m. y choca con el centro (tel. 318 444 4568).</li>
+      <li>Nevado: si el tour ya incluye la entrada al parque, desmarcarla en el presupuesto.</li>
+      <li>Canopy de Los Yarumos: hace un tiempo era gratis; revisar si sigue igual.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+// porPersona: se multiplica por el número de personas; si no, es un gasto de la moto.
+const PRESUPUESTO = [
+  { id: "sab", dia: "Sábado 12", c: "var(--sab)", items: [
+    { n: "Parqueadero de moto", v: 6000, nota: "~2 paradas" },
+    { n: "Obleas y café en Chipre", v: 10000, porPersona: true, comida: true },
+    { n: "Cena en Sushi Time", v: 60000, porPersona: true, comida: true, nota: "Rollos de $27.000–49.000 + bebida + propina" },
+    { n: "Cóctel o postre en Pasión del Cielo", v: 40000, porPersona: true, comida: true, nota: "Precio $$$; los sábados con música en vivo cobran cover (~$30.000): preguntar al 304 494 8982" },
+  ]},
+  { id: "dom", dia: "Domingo 13", c: "var(--dom)", items: [
+    { n: "Recinto del Pensamiento", v: 35000, porPersona: true, nota: "Adulto; incluye recorrido guiado de ~2 h 30" },
+    { n: "Cable aéreo, ida y vuelta", v: 6500, porPersona: true, nota: "El Cable ↔ Fundadores; $3.250 por trayecto con transbordo en Los Cámbulos" },
+    { n: "Parqueadero de moto", v: 20000, nota: "Recinto, Yarumos, Mallplaza y parqueadero 24 h del Cable (~6 h)" },
+    { n: "Desayuno", v: 20000, porPersona: true, comida: true, nota: "Si La Enea no lo incluye" },
+    { n: "Almuerzo en El Dauntaun", v: 65000, porPersona: true, comida: true, nota: "Platos de $32.000–79.000 + bebida + propina" },
+    { n: "Café y algo de comer en La Terraza", v: 15000, porPersona: true, comida: true, nota: "Reseñas: $10.000–20.000 c/u · solo efectivo" },
+    { n: "Cena ligera", v: 30000, porPersona: true, comida: true, nota: "Zona del Cable" },
+  ]},
+  { id: "lun", dia: "Lunes 14", c: "var(--lun)", items: [
+    { n: "Parqueadero en Murillo", v: 3000 },
+    { n: "Desayuno", v: 20000, porPersona: true, comida: true, nota: "Si La Enea no lo incluye" },
+    { n: "Almuerzo en Murillo", v: 30000, porPersona: true, comida: true, nota: "Trucha o almuerzo del día" },
+    { n: "Cena romántica en Tierra Viva", v: 60000, porPersona: true, comida: true, nota: "Restaurante entre RÍOS (8 a. m.–10 p. m.): carnes, trucha, comida colombiana · incluye vino o postre" },
+  ]},
+  { id: "mar", dia: "Martes 15", c: "var(--mar)", items: [
+    { n: "Parque Los Nevados: entrada", v: 24500, porPersona: true, nota: "Colombianos de 25 a 65 años; de 5 a 25 años: $12.500" },
+    { n: "Parque Los Nevados: servicios + seguro", v: 27000, porPersona: true, nota: "$22.000 + $5.000" },
+    { n: "Refrigerio en el nevado", v: 25000, porPersona: true, comida: true, nota: "Si el tour no lo incluye" },
+    { n: "Algo en la carretera", v: 15000, porPersona: true, comida: true, nota: "Parada en La Felisa o La Pintada" },
+    { n: "Cena en la Hacienda Adrenalina", v: 35000, porPersona: true, comida: true, nota: "Preguntar si tienen cena; si no, comer antes en La Pintada" },
+  ]},
+  { id: "mie", dia: "Miércoles 16", c: "var(--mie)", items: [
+    { n: "Desayuno en Medellín", v: 20000, porPersona: true, comida: true },
+  ]},
+  { id: "todo", dia: "Todo el viaje", c: "var(--ink)", items: [
+    { n: "Gasolina en Manizales y Murillo", v: 25000, nota: "~200 km a ~35 km/L ≈ 1,5 galones a $16.304" },
+    { n: "Gasolina Tierra Viva → Hacienda Adrenalina → Medellín", v: 33000, nota: "~200 km ≈ 2 galones; las motos no pagan peajes" },
+  ]},
+];
+
+const fmt = v => "$" + Math.round(v).toLocaleString("es-CO");
+const elFilas = document.getElementById("filas");
+const elPersonas = document.getElementById("personas");
+
+let vista = "todo";
+function pintar() {
+  const personas = Math.max(1, +elPersonas.value || 1);
+  let total = 0, comida = 0;
+  elFilas.innerHTML = "";
+  // Resumen dentro de cada tarjeta del día.
+  PRESUPUESTO.forEach(d => {
+    const caja = document.querySelector(`[data-presu="${d.id}"]`);
+    if (!caja) return;
+    let sub = 0, com = 0;
+    d.items.forEach(it => { if (it.on === false || it.tbd) return; const t = it.porPersona ? it.v * personas : it.v; sub += t; if (it.comida) com += t; });
+    caja.innerHTML = `<div><span>Presupuesto del día <span class="n">· comida ${fmt(com)}</span></span><b>${fmt(sub)}</b></div>`;
+  });
+  PRESUPUESTO.filter(d => vista === "todo" || d.id === vista).forEach(d => {
+    let sub = 0;
+    const filas = d.items.map(it => {
+      const t = it.porPersona ? it.v * personas : it.v;
+      if (it.on !== false) { sub += t; if (it.comida) comida += t; }
+      return `<tr class="${it.on === false ? "off" : ""}">
+        <td><input type="checkbox" ${it.on === false ? "" : "checked"} data-dia="${d.dia}" data-n="${it.n}"></td>
+        <td>${it.comida ? "🍽 " : ""}${it.n}${it.nota ? `<span class="note">${it.nota}</span>` : ""}</td>
+        <td class="num">${it.tbd ? '<span class="tbd">?</span>' : it.porPersona ? fmt(it.v) : "—"}</td>
+        <td class="num">${it.tbd ? '<span class="tbd">?</span>' : fmt(t)}</td></tr>`;
+    }).join("");
+    total += sub;
+    elFilas.insertAdjacentHTML("beforeend",
+      `<tr class="dayrow" style="--c:${d.c}"><td></td><td>${d.dia}</td><td></td><td class="num">${fmt(sub)}</td></tr>` + filas);
+  });
+  elFilas.insertAdjacentHTML("beforeend",
+    `<tr class="total"><td></td><td>${vista === "todo" ? "Total" : "Total del día"}</td><td class="num">${fmt(total / personas)} c/u</td><td class="num">${fmt(total)}</td></tr>`);
+  elFilas.insertAdjacentHTML("beforeend",
+    `<tr class="sub-comida"><td></td><td>De eso, comida 🍽</td><td class="num">${fmt(comida / personas)} c/u</td><td class="num">${fmt(comida)}</td></tr>`);
+}
+
+elFilas.addEventListener("change", e => {
+  const cb = e.target;
+  const it = PRESUPUESTO.find(d => d.dia === cb.dataset.dia).items.find(i => i.n === cb.dataset.n);
+  it.on = cb.checked;
+  pintar();
+});
+elPersonas.addEventListener("input", pintar);
+
+// Pestañas por día (también por URL: itinerario.html#dom)
+function ver(v) {
+  vista = ["sab", "dom", "lun", "mar", "mie"].includes(v) ? v : "todo";
+  document.body.classList.toggle("un-dia", vista !== "todo");
+  document.querySelectorAll("article.day").forEach(a => a.hidden = vista !== "todo" && a.dataset.dia !== vista);
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === vista));
+  pintar();
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  history.replaceState(null, "", b.dataset.v === "todo" ? location.pathname : "#" + b.dataset.v);
+  ver(b.dataset.v);
+  window.scrollTo({ top: 0 });
+});
+window.addEventListener("hashchange", () => ver(location.hash.slice(1)));
+ver(location.hash.slice(1));
+</script>
+<a href="./" style="position:fixed;z-index:9999;left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));background:#2b1d1f;color:#fff;font:600 14px -apple-system,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Inicio</a>
+</body>
+</html>

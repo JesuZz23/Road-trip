@@ -5,6 +5,6 @@ herramientas/certs/*.key
 herramientas/certs/*.srl
 # Contenido secreto del viaje: se queda solo en este computador (el repo es público)
 app/paradas.json
-NOTAS.md
-mapa.html
-itinerario.html
+/NOTAS.md
+/mapa.html
+/itinerario.html

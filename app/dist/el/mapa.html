@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa · Manizales</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root {
+    --ink: #1f2328;
+    --muted: #6a737d;
+    --line: #e3e6ea;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --place: #c2410c;
+    --base: #0f766e;
+    --exc: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 340px 1fr;
+  }
+  #panel {
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 18px 28px;
+    border-right: 1px solid var(--line);
+  }
+  #map { height: 100vh; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  .sub { margin: 2px 0 18px; color: var(--muted); }
+  h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); margin: 22px 0 8px; font-weight: 600;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .card.base { border-left: 4px solid var(--c, var(--base)); }
+  .card .title { font-weight: 600; margin-bottom: 4px; }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .empty { color: var(--muted); }
+  ol#list, ol#listExc { list-style: none; margin: 0; padding: 0; }
+  ol#list li, ol#listExc li {
+    display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start;
+    padding: 9px 6px; border-bottom: 1px solid var(--line); cursor: pointer; border-radius: 6px;
+  }
+  ol#list li:hover, ol#listExc li:hover { background: #f2f0ea; }
+  .num {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--place); color: #fff;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  }
+  .num.exc { background: var(--exc); font-size: 10px; }
+  .views { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .dias { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .dias button { margin-top: 0; border-radius: 99px; padding: 5px 12px; font-weight: 600; }
+  .dias button[aria-pressed="true"] { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: #fff; }
+  .dia-titulo { font-weight: 600; color: var(--c); }
+  .pname { font-weight: 500; }
+  .pnote { color: var(--muted); font-size: 12px; }
+  .pdist { color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  button {
+    font: inherit; font-size: 12px; border: 1px solid var(--line); background: #fff;
+    border-radius: 6px; padding: 4px 10px; cursor: pointer; margin-top: 8px;
+  }
+  button:hover { background: #f2f0ea; }
+
+  /* Marcadores */
+  .pin {
+    width: 28px; height: 28px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px;
+    display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+  }
+  .pin.place { background: var(--place); }
+  .pin.exc { background: var(--exc); font-size: 11px; }
+  .pin.base { background: var(--base); font-size: 15px; }
+  .pin.dia { background: var(--c); }
+  .leaflet-tooltip.lbl {
+    font: 600 12px system-ui, sans-serif; padding: 2px 7px; border-radius: 5px;
+    border: none; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  }
+
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; grid-template-rows: 60vh auto; }
+    #map { height: 60vh; grid-row: 1; }
+    #panel { height: auto; grid-row: 2; border-right: none; border-top: 1px solid var(--line); }
+  }
+  .ir { display: flex; gap: 8px; margin-top: 10px; }
+  .ir a { flex: 1; text-align: center; padding: 9px 10px; border-radius: 10px; font: 600 14px/1.1 system-ui, -apple-system, sans-serif;
+          text-decoration: none; color: #fff !important; }
+  .ir a.gm { background: #1a73e8; } .ir a.wz { background: #05c8f7; color: #062a35 !important; }
+  .ir-t { margin-top: 10px; font-size: 12px; color: #6b6a62; }
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viaje">
+</head>
+<body>
+
+<aside id="panel">
+  <h1>Manizales</h1>
+  <p class="sub">Lugares del plan por día · vamos en moto</p>
+
+  <div class="dias" id="dias"></div>
+
+  <div class="card base" id="baseCard"></div>
+
+  <div class="views" id="vistasTodo">
+    <button id="btnCiudad">Ver la ciudad</button>
+    <button id="btnTodo">Ver todo (con excursiones)</button>
+  </div>
+
+  <h2 id="tituloLista">En la ciudad</h2>
+  <ol id="list"></ol>
+
+  <h2 id="excTitulo">Excursiones (fuera de la ciudad)</h2>
+  <ol id="listExc" class="lista"></ol>
+
+  <p class="hint">
+    En la vista de un día, los números son el orden de visita y la línea punteada
+    une las paradas (no es la ruta exacta por calles).<br><br>
+    Las distancias son en línea recta; con las lomas el recorrido real suele ser
+    ~40 % más largo, y los kilómetros y tiempos ya lo tienen en cuenta.
+  </p>
+</aside>
+
+<div id="map"></div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Lugares a visitar.
+//   lat / lng : coordenadas en grados decimales
+//   nota      : texto corto opcional (día, horario, idea...)
+//   excursion : true para lugares fuera de la ciudad; se muestran en el mapa
+//               y no cuentan en el promedio de distancias a la ciudad
+// ---------------------------------------------------------------------------
+const LUGARES = [
+  { nombre: "Zona del Cable · Torre del Cable", lat: 5.05627, lng: -75.48553, nota: "Más bonita de noche: Torre del Cable iluminada y Av. Santander · cóctel o postre con vista en Pasión del Cielo (piso 12, edificio Capitalia, Carrera 23 # 62-39)" },
+  { nombre: "Plaza de Bolívar · Catedral", lat: 5.06739, lng: -75.51732, nota: "Bolívar Cóndor; la Catedral está cerrada desde el sismo de agosto de 2026 (solo por fuera)" },
+  { nombre: "El Dauntaun", lat: 5.06759, lng: -75.51791, nota: "Almuerzo del domingo · Calle 22 # 22-26, 2.º piso, al lado de la Catedral · domingo 12–4 p. m. · tel. 312 221 9970" },
+  { nombre: "Valenbrown", lat: 5.06260, lng: -75.49300, nota: "Para ir algún día · brownies, helado y café · dirección por confirmar (Cra 23 # 55-76 o La Leonora; ubicación aproximada) · @valenbrownco, 320 648 3160" },
+  { nombre: "Sushi Time", lat: 5.05825, lng: -75.48790, nota: "Cena del sábado · Calle 62 # 23-56, frente al estadio Palogrande · ~$40.000–60.000 c/u · sábado hasta las 10 p. m. · reservar: 314 462 1920" },
+  { nombre: "Café La Terraza", lat: 5.06680, lng: -75.51841, nota: "Atardecer del domingo (~5:50 p. m.) · piso 23 del edificio Atlas, Calle 21 # 23-22 · vista de la ciudad · fines de semana 2–7:30 p. m. · solo efectivo (según reseñas)" },
+  { nombre: "Parque Caldas · Inmaculada", lat: 5.06756, lng: -75.51274, nota: "Iglesia de la Inmaculada Concepción, interior en madera; junto al Teatro y al cable" },
+  { nombre: "Recinto del Pensamiento", lat: 5.04046, lng: -75.44582, nota: "Domingo 9–11 a. m. y 1–4 p. m.; no abre los lunes · $35.000 c/u" },
+  { nombre: "Chipre · Av. 12 de Octubre", lat: 5.07718, lng: -75.52822, nota: "Atardecer (~5:50 p. m.) desde los balcones públicos de la avenida; café y obleas en el Mirador de Chipre · Torre de Chipre y Monumento a los Colonizadores cerrados por el sismo" },
+  { nombre: "Cable aéreo (estación Fundadores)", lat: 5.06705, lng: -75.51148, nota: "Línea 1 hacia Los Cámbulos (transbordo a la línea 3 hacia El Cable) · $3.250 por trayecto" },
+  { nombre: "Estación El Cable (línea 3)", lat: 5.05695, lng: -75.48683, nota: "Línea 3: El Cable → Universidades → Fátima → Los Cámbulos; ahí transbordo a la línea 1 hasta Fundadores · ~30 min · $3.250 con transbordo · la moto queda en el parqueadero 24 h, a ~5 min a pie" },
+  { nombre: "Parqueadero 24 h (moto)", lat: 5.05942, lng: -75.48818, nota: "Calle 61 con Carrera 24A, La Estrella · ~300 m de la estación El Cable · marcado 24 h en OpenStreetMap (efectivo o app); confirmar en Google Maps que reciba motos · Cable Plaza cierra el domingo a las 6 p. m." },
+  { nombre: "Teatro Los Fundadores", lat: 5.06842, lng: -75.51036, nota: "Centro Cultural y de Convenciones" },
+  { nombre: "Ecoparque Los Yarumos", lat: 5.06784, lng: -75.48208, nota: "Cerro de Oro · senderos, canopy y vista de la ciudad · martes a domingo, 8:30 a. m.–5 p. m. · gratis" },
+  { nombre: "Mallplaza", lat: 5.06583, lng: -75.49027, nota: "Centro comercial · Av. Kevin Ángel; paseo corto el domingo" },
+  { nombre: "Caldas 27", lat: 5.03912, lng: -75.53376, nota: "Por confirmar · paintball, tiro y pista de enduro · domingo 8 a. m.–6 p. m. · Antigua vía a Chinchiná Km 1 · tel. 318 444 4568" },
+  { nombre: "Nevado del Ruiz", lat: 4.88194, lng: -75.31782, nota: "Subida de 6 a. m. a 2 p. m. · las motos no pueden entrar al parque · entrada + servicios + seguro ~$51.500 c/u", excursion: true },
+  { nombre: "Termales Tierra Viva", lat: 5.02080, lng: -75.43663, nota: "Vía a Gallinazo · hospedaje la noche del lunes 14 · pedir guardar maletas el lunes temprano y salida tarde el martes", excursion: true },
+  { nombre: "Hacienda Adrenalina", lat: 5.82569, lng: -75.57752, nota: "Hospedaje del martes 15 · vereda Cordoncillo, Santa Bárbara (Antioquia), ~5 km al sur del pueblo, con vista al valle de La Pintada · ubicación de Airbnb (puede variar unos cientos de metros): confirmar la entrada con la hacienda", excursion: true },
+  { nombre: "Medellín", lat: 6.2518, lng: -75.5636, nota: "Llegar el miércoles 16 a las 8 a. m.", excursion: true },
+  { nombre: "Murillo (Tolima)", lat: 4.87461, lng: -75.17113, nota: "Fin de la Vía Murillo · páramo y frailejones en el camino; ropa abrigada y de lluvia", excursion: true },
+];
+
+const CENTRO_MANIZALES = [5.0689, -75.5174];
+
+// Plan por día: los lugares van en el orden de visita (nombres iguales a LUGARES).
+// Un lugar puede ser { n: nombre, llega: "cable" | "pie" } si a él no se llega en moto;
+// esos tramos se dibujan distinto y no cuentan en los kilómetros en moto.
+// Una parada también puede traer km / min de ruta reales para el tramo que llega a ella.
+// desde: nombre del lugar donde arranca el día si no es el hospedaje.
+// vuelve: false si ese día no se regresa al hospedaje (termina en la última parada).
+const DIAS = [
+  { id: "sab", corto: "Sáb 12", nombre: "Sábado 12 · atardecer, cena y noche", color: "#c8643b",
+    lugares: ["Chipre · Av. 12 de Octubre", "Sushi Time", "Zona del Cable · Torre del Cable"] },
+  { id: "dom", corto: "Dom 13", nombre: "Domingo 13 · conocer Manizales", color: "#3f7d4e",
+    lugares: ["Recinto del Pensamiento", "Ecoparque Los Yarumos", "Mallplaza", "Parqueadero 24 h (moto)",
+      { n: "Estación El Cable (línea 3)", llega: "pie" },
+      { n: "Cable aéreo (estación Fundadores)", llega: "cable" }, { n: "El Dauntaun", llega: "pie" },
+      { n: "Plaza de Bolívar · Catedral", llega: "pie" }, { n: "Parque Caldas · Inmaculada", llega: "pie" },
+      { n: "Teatro Los Fundadores", llega: "pie" }, { n: "Café La Terraza", llega: "pie" },
+      { n: "Cable aéreo (estación Fundadores)", llega: "pie" },
+      { n: "Estación El Cable (línea 3)", llega: "cable" }, { n: "Parqueadero 24 h (moto)", llega: "pie" }] },
+  { id: "lun", corto: "Lun 14", nombre: "Lunes 14 · Vía Murillo y termales", color: "#4a6fa5",
+    lugares: ["Termales Tierra Viva", "Murillo (Tolima)", "Termales Tierra Viva"], vuelve: false },
+  { id: "mar", corto: "Mar 15", nombre: "Martes 15 · Nevado del Ruiz", color: "#8a5a9e", desde: "Termales Tierra Viva",
+    lugares: [{ n: "Nevado del Ruiz", llega: "tour" }, { n: "Termales Tierra Viva", llega: "tour" },
+      { n: "Hacienda Adrenalina", km: 143, min: 230 }], vuelve: false },
+  { id: "mie", corto: "Mié 16", nombre: "Miércoles 16 · a Medellín", color: "#b07d2b", desde: "Hacienda Adrenalina",
+    lugares: [{ n: "Medellín", km: 64, min: 120 }], vuelve: false },
+];
+
+// Hospedaje: Calle 99 # 35-24, La Enea (a ~24 m de la esquina con la Carrera 35)
+const HOSPEDAJE = { nombre: "Hospedaje", direccion: "Calle 99 # 35-24 · La Enea · noches del sábado y el domingo", lat: 5.03171, lng: -75.46599 };
+const FACTOR_RUTA = 1.4;      // recorrido real ≈ línea recta × 1.4
+const VEL_PIE_KMH = 4;        // a pie, con subidas
+const VEL_MOTO_KMH = 20;      // moto en ciudad, con trancones y lomas
+const VEL_CARRETERA_KMH = 30; // moto en carretera de montaña (curvas, subidas)
+const FACTOR_MONTANA = 1.6;   // en montaña la vía da más vueltas que en la ciudad
+
+// --- Mapa base con tres estilos -------------------------------------------
+const capas = {
+  "Mapa": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, attribution: "Mapa &copy; Esri"
+  }),
+  "Relieve": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    maxZoom: 17, subdomains: "abc",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
+  }),
+  "Satélite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, attribution: "Imágenes &copy; Esri"
+  })
+};
+
+const map = L.map("map", { zoomControl: true }).setView(CENTRO_MANIZALES, 14);
+capas["Mapa"].addTo(map);
+// --- Cable aéreo: líneas (trazado de OpenStreetMap) y estaciones --------------
+const CABLE_LINEAS = [
+  { nombre: "Línea 1 · Fundadores – Los Cámbulos", color: "#1e3a5f", puntos: [[5.0671, -75.51147], [5.06677, -75.51137], [5.06551, -75.51099], [5.06421, -75.51064], [5.0621, -75.51007], [5.06068, -75.50967], [5.05932, -75.50925], [5.05844, -75.50896], [5.05817, -75.50889], [5.05784, -75.50881], [5.05565, -75.50829], [5.05395, -75.50778], [5.0526, -75.50737], [5.05072, -75.50686], [5.0505, -75.50679], [5.05031, -75.50675]] },
+  { nombre: "Línea 2 · Los Cámbulos – Villamaría", color: "#6b2d8f", puntos: [[5.05003, -75.50673], [5.04991, -75.50688], [5.04969, -75.50715], [5.0476, -75.50999], [5.04634, -75.51188], [5.04623, -75.51205]] },
+  { nombre: "Línea 3 · Los Cámbulos – El Cable", color: "#f08a24", puntos: [[5.05009, -75.50651], [5.05016, -75.50634], [5.0502, -75.50624], [5.05051, -75.50549], [5.05052, -75.50544], [5.05193, -75.502], [5.05239, -75.5009], [5.05339, -75.49843], [5.05363, -75.49784], [5.05372, -75.49763], [5.05382, -75.49728], [5.05425, -75.49582], [5.05473, -75.49415], [5.05537, -75.49195], [5.05544, -75.49171], [5.05551, -75.49147], [5.05581, -75.49048], [5.05651, -75.4882], [5.05688, -75.48696], [5.05693, -75.4868]] },
+];
+const CABLE_ESTACIONES = [
+  { nombre: "Estación Fundadores", lat: 5.06705, lng: -75.51148, color: "#1e3a5f", nota: "Línea 1 · centro, junto al Teatro" },
+  { nombre: "Estación La Fuente (Betania)", lat: 5.05818, lng: -75.50889, color: "#1e3a5f", nota: "Línea 1" },
+  { nombre: "Estación Los Cámbulos", lat: 5.05018, lng: -75.50664, color: "#1f2328", nota: "Transbordo entre las líneas 1, 2 y 3 · terminal de buses" },
+  { nombre: "Estación Villamaría", lat: 5.04618, lng: -75.51209, color: "#6b2d8f", nota: "Línea 2" },
+  { nombre: "Estación Fátima", lat: 5.05372, lng: -75.49764, color: "#f08a24", nota: "Línea 3" },
+  { nombre: "Estación Universidades", lat: 5.05543, lng: -75.49171, color: "#f08a24", nota: "Línea 3" },
+  { nombre: "Estación El Cable", lat: 5.05695, lng: -75.48683, color: "#f08a24", nota: "Línea 3 · zona del Cable, junto a la Torre del Cable" },
+];
+map.createPane("cable"); map.getPane("cable").style.zIndex = 450;   // sobre el mapa, bajo los pines
+const capaCable = L.layerGroup();
+CABLE_LINEAS.forEach(l => {
+  L.polyline(l.puntos, { pane: "cable", color: "#fff", weight: 8, opacity: 0.9 }).addTo(capaCable);
+  L.polyline(l.puntos, { pane: "cable", color: l.color, weight: 4, opacity: 1 })
+    .bindTooltip(l.nombre, { sticky: true }).addTo(capaCable);
+});
+CABLE_ESTACIONES.forEach(e => {
+  L.circleMarker([e.lat, e.lng], { pane: "cable", radius: 6, color: e.color, weight: 3, fillColor: "#fff", fillOpacity: 1 })
+    .bindTooltip("🚡 " + e.nombre, { direction: "top", offset: [0, -6] })
+    .bindPopup(`<b>${e.nombre}</b><br>${e.nota} · $3.250 por trayecto${ir(e.nombre, e.lat, e.lng)}`)
+    .addTo(capaCable);
+});
+capaCable.addTo(map);
+L.control.layers(capas, { "Cable aéreo": capaCable }, { position: "topright" }).addTo(map);
+L.control.scale({ imperial: false }).addTo(map);
+
+// --- Utilidades de distancia ----------------------------------------------
+function distanciaKm(a, b) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
+  const h = Math.sin(dLat / 2) ** 2 +
+            Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function formatoKm(km) {
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
+
+function minutos(km, velocidad) {
+  return Math.max(1, Math.round(km * FACTOR_RUTA / velocidad * 60));
+}
+
+const CIUDAD = LUGARES.filter(p => !p.excursion);
+const EXCURSIONES = LUGARES.filter(p => p.excursion);
+const porNombre = Object.fromEntries(LUGARES.map(p => [p.nombre, p]));
+// Cada parada como { n, llega }; las que son solo un nombre se recorren en moto.
+DIAS.forEach(d => {
+  d.paradas = d.lugares.map(x => typeof x === "string" ? { n: x, llega: "moto" } : { llega: "moto", ...x });
+  d.paradas.forEach(x => { if (!porNombre[x.n]) console.warn("Lugar sin coordenadas:", x.n); });
+});
+const ESTILO_TRAMO = {
+  moto:  c => ({ color: c, weight: 3, opacity: 0.75, dashArray: "6 8" }),
+  cable: null,   // no se dibuja: el recorrido sigue las líneas de colores del cable
+  pie:   c => ({ color: c, weight: 2, opacity: 0.6, dashArray: "2 5" }),
+  tour:  () => ({ color: "#6a737d", weight: 3, opacity: 0.7, dashArray: "10 6" }),   // en carro del tour: las motos no entran al parque
+};
+
+// Kilómetros reales aproximados y minutos de un tramo en línea recta de km.
+function tramo(km, montana) {
+  const real = km * (montana ? FACTOR_MONTANA : FACTOR_RUTA);
+  return { km: real, min: Math.max(1, Math.round(real / (montana ? VEL_CARRETERA_KMH : VEL_MOTO_KMH) * 60)) };
+}
+function formatoMin(m) {
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+}
+function tiempoMoto(km, montana) {
+  return `~${formatoMin(tramo(km, montana).min)} en moto`;
+}
+
+// --- Íconos ----------------------------------------------------------------
+const icono = (clase, texto, color) => L.divIcon({
+  className: "", html: `<div class="pin ${clase}" ${color ? `style="--c:${color}"` : ""}>${texto}</div>`,
+  iconSize: [28, 28], iconAnchor: [14, 14]
+});
+
+// Botones para abrir el punto en Google Maps o Waze (con las coordenadas exactas del pin).
+function ir(nombre, lat, lng) {
+  const gm = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+  const wz = `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
+  return `<div class="ir-t">¿Cómo llegar a ${nombre}?</div><div class="ir"><a class="gm" href="${gm}" target="_blank" rel="noopener">Google Maps</a><a class="wz" href="${wz}" target="_blank" rel="noopener">Waze</a></div>`;
+}
+
+// --- Hospedaje (siempre visible) --------------------------------------------
+const base = [HOSPEDAJE.lat, HOSPEDAJE.lng];
+L.marker(base, { icon: icono("base", "⌂"), zIndexOffset: 1000 })
+  .addTo(map)
+  .bindTooltip(HOSPEDAJE.nombre, { permanent: true, direction: "right", offset: [14, 0], className: "lbl" })
+  .bindPopup(`<b>${HOSPEDAJE.nombre}</b><br>${HOSPEDAJE.direccion}${ir(HOSPEDAJE.nombre, HOSPEDAJE.lat, HOSPEDAJE.lng)}`);
+
+// Todo lo que cambia según la vista se dibuja en esta capa y se borra al cambiar.
+const capaVista = L.layerGroup().addTo(map);
+
+// fijo: el nombre se ve siempre; si no, aparece al pasar el mouse o tocar el pin.
+function marcador(p, clase, etiqueta, color, fijo = true) {
+  const m = L.marker([p.lat, p.lng], { icon: icono(clase, etiqueta, color) })
+    .bindTooltip(p.nombre, { permanent: fijo, direction: "right", offset: [14, 0], className: "lbl" });
+  m.bindPopup(`<b>${p.nombre}</b>${p.nota ? "<br>" + p.nota : ""}${ir(p.nombre, p.lat, p.lng)}`, { maxWidth: 280 });
+  p.marcador = m;
+  return m.addTo(capaVista);
+}
+
+// --- Lista lateral ----------------------------------------------------------
+function llenarLista(elemento, items) {
+  elemento.innerHTML = "";
+  items.forEach(({ p, etiqueta, clase, color, ruta }) => {
+    const d = distanciaKm(base, [p.lat, p.lng]);
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <span class="num ${clase}" ${color ? `style="background:${color}"` : ""}>${etiqueta}</span>
+      <span><div class="pname">${p.nombre}</div>${p.nota ? `<div class="pnote">${p.nota}</div>` : ""}</span>
+      <span class="pdist">${ruta ? `${ruta.km} km por vía<br>~${formatoMin(ruta.min)} en moto` : `${formatoKm(d)}<br>${d < 1.5 ? minutos(d, VEL_PIE_KMH) + " min a pie" : tiempoMoto(d, p.excursion)}`}</span>`;
+    li.addEventListener("click", () => {
+      map.flyTo([p.lat, p.lng], p.excursion ? 13 : 16, { duration: 0.6 });
+      if (p.nota) p.marcador.openPopup();
+    });
+    elemento.appendChild(li);
+  });
+}
+
+const baseCard = document.getElementById("baseCard");
+const elLista = document.getElementById("list");
+const elExc = document.getElementById("listExc");
+const elTitulo = document.getElementById("tituloLista");
+const elExcTitulo = document.getElementById("excTitulo");
+const elVistasTodo = document.getElementById("vistasTodo");
+
+// --- Vista general: todos los lugares ----------------------------------------
+function vistaTodo() {
+  capaVista.clearLayers();
+  const items = LUGARES.map(p => {
+    const etiqueta = p.excursion ? "E" + (EXCURSIONES.indexOf(p) + 1) : String(CIUDAD.indexOf(p) + 1);
+    marcador(p, p.excursion ? "exc" : "place", etiqueta);
+    L.polyline([base, [p.lat, p.lng]], {
+      color: "#0f766e", weight: 1.5, opacity: p.excursion ? 0.3 : 0.5, dashArray: "4 6"
+    }).addTo(capaVista);
+    return { p, etiqueta, clase: p.excursion ? "exc" : "" };
+  });
+
+  const dCiudad = CIUDAD.map(p => distanciaKm(base, [p.lat, p.lng]));
+  const prom = dCiudad.reduce((a, b) => a + b, 0) / dCiudad.length;
+  baseCard.style.removeProperty("--c");
+  baseCard.innerHTML = `
+    <div class="title">⌂ Hospedaje</div>
+    <div class="pnote">${HOSPEDAJE.direccion}. Los lugares de la ciudad quedan a 15–35 min en moto.</div>
+    <div class="stats">
+      <div class="stat"><b>${formatoKm(prom)}</b><span>promedio a la ciudad</span></div>
+      <div class="stat"><b>${formatoKm(Math.max(...dCiudad))}</b><span>al más lejano</span></div>
+    </div>`;
+
+  elTitulo.textContent = `En la ciudad (${CIUDAD.length})`;
+  llenarLista(elLista, items.filter(i => !i.p.excursion));
+  elExcTitulo.hidden = false; elExc.hidden = false;
+  llenarLista(elExc, items.filter(i => i.p.excursion));
+  elVistasTodo.hidden = false;
+  verCiudad();
+}
+
+function verCiudad() {
+  map.fitBounds(L.featureGroup([...CIUDAD.map(p => p.marcador), L.marker(base)]).getBounds().pad(0.25), { maxZoom: 15 });
+}
+function verTodo() {
+  map.fitBounds(L.featureGroup([...LUGARES.map(p => p.marcador), L.marker(base)]).getBounds().pad(0.15));
+}
+document.getElementById("btnCiudad").onclick = verCiudad;
+document.getElementById("btnTodo").onclick = verTodo;
+
+// --- Vista de un día: solo sus lugares, en orden -----------------------------
+function vistaDia(dia) {
+  capaVista.clearLayers();
+  const paradas = dia.paradas.filter(x => porNombre[x.n]);
+  const lugares = paradas.map(x => porNombre[x.n]);
+  const items = lugares.map((p, i) => {
+    // Con pocas paradas cabe el nombre; con muchas se montan y basta el número.
+    marcador(p, "dia", String(i + 1), dia.color, lugares.length <= 3);
+    const como = paradas[i].llega === "cable" ? " · en cable" : paradas[i].llega === "pie" ? " · a pie" : "";
+    return { p: como ? { ...p, nota: (p.nota ? p.nota + " · " : "") + "se llega" + como.replace(" ·", "") } : p,
+             etiqueta: String(i + 1), clase: "", color: dia.color, ruta: paradas[i].km ? paradas[i] : null };
+  });
+
+  // Recorrido: hospedaje → paradas en orden → (hospedaje); cada tramo con su modo.
+  const inicio = dia.desde && porNombre[dia.desde] ? porNombre[dia.desde] : null;
+  const puntos = [inicio ? [inicio.lat, inicio.lng] : base, ...lugares.map(p => [p.lat, p.lng])];
+  const modos = paradas.map(x => x.llega);
+  const exc = [!!(inicio && inicio.excursion), ...lugares.map(p => !!p.excursion)];
+  if (dia.vuelve !== false) { puntos.push(base); modos.push("moto"); exc.push(false); }
+  let km = 0, min = 0, otros = new Set();
+  for (let i = 1; i < puntos.length; i++) {
+    const modo = modos[i - 1];
+    if (ESTILO_TRAMO[modo]) L.polyline([puntos[i - 1], puntos[i]], ESTILO_TRAMO[modo](dia.color)).addTo(capaVista);
+    if (modo !== "moto") { otros.add(modo); continue; }
+    // Un tramo es de montaña si toca una excursión (sale de ella o llega a ella).
+    const ruta = paradas[i - 1] && paradas[i - 1].km ? paradas[i - 1] : null;   // datos de ruta reales, si los hay
+    const t = ruta ? { km: ruta.km, min: ruta.min } : tramo(distanciaKm(puntos[i - 1], puntos[i]), exc[i - 1] || exc[i]);
+    km += t.km; min += t.min;
+  }
+  const notaOtros = otros.size ? ` Los tramos ${[...otros].map(m => m === "cable" ? "en cable (siguen las líneas de colores)" : m === "tour" ? "en el carro del tour (gris)" : "a pie").join(" y ")} no se suman.` : "";
+
+  baseCard.style.setProperty("--c", dia.color);
+  baseCard.innerHTML = `
+    <div class="title dia-titulo">${dia.nombre}</div>
+    <div class="pnote">Sale ${inicio ? "de " + inicio.nombre : "del hospedaje"}${dia.vuelve === false ? ` y termina en ${lugares[lugares.length - 1].nombre}` : " y vuelve al final"}.${notaOtros}</div>
+    ${km > 0 ? `<div class="stats">
+      <div class="stat"><b>~${Math.round(km)} km</b><span>en moto, aprox.</span></div>
+      <div class="stat"><b>~${formatoMin(min)}</b><span>en moto, sin paradas</span></div>
+    </div>` : ""}`;
+
+  elTitulo.textContent = `Paradas (${lugares.length})`;
+  llenarLista(elLista, items);
+  elExcTitulo.hidden = true; elExc.hidden = true;
+  elVistasTodo.hidden = true;
+  map.fitBounds(L.featureGroup([...lugares.map(p => p.marcador), L.marker(puntos[0])]).getBounds().pad(0.2), { maxZoom: 15 });
+}
+
+// --- Botones de días ----------------------------------------------------------
+const elDias = document.getElementById("dias");
+function elegir(id) {
+  elDias.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+  const dia = DIAS.find(d => d.id === id);
+  dia ? vistaDia(dia) : vistaTodo();
+}
+[{ id: "todo", corto: "Todo" }, ...DIAS].forEach(d => {
+  const b = document.createElement("button");
+  b.textContent = d.corto; b.dataset.id = d.id;
+  if (d.color) b.style.setProperty("--c", d.color);
+  b.onclick = () => elegir(d.id);
+  elDias.appendChild(b);
+});
+
+elegir(location.hash.slice(1) || "todo");
+</script>
+<a href="./" style="position:fixed;z-index:9999;left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));background:#2b1d1f;color:#fff;font:600 14px -apple-system,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Inicio</a>
+</body>
+</html>
