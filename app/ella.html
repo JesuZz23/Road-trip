@@ -1013,7 +1013,7 @@ const S = {
     if (v % 3 === 1) for (const [x, y] of [[9, 12], [20, 10], [15, 17], [24, 15], [12, 5]]) { P(x, y, "#f4f1ea"); P(x + 1, y, "#ffc0d6"); }
   }),
   // Decoración del suelo: roca con musgo, tocón, tronco caído, hongos, piedritas y matas con flores.
-  roca: v => hazSprite("roca" + v % 2, 11, 8, ({ R, O }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); O(5, 4, 5, 3, "#5f5f5e"); O(5, 3, 4, 2, "#7a7a78"); O(4, 2, 2, 1, "#9a9a96");
+  rocaMusgo: v => hazSprite("rocaM" + v % 2, 11, 8, ({ R, O }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); O(5, 4, 5, 3, "#5f5f5e"); O(5, 3, 4, 2, "#7a7a78"); O(4, 2, 2, 1, "#9a9a96");
     if (v % 2) { O(4, 2, 3, 1, "#5a8a4a"); R(7, 3, 2, 1, "#4a7a3a"); } }),
   tocon: () => hazSprite("tocon", 10, 8, ({ R, O, P }) => { O(5, 7, 5, 1, "rgba(46,26,84,.22)"); R(2, 3, 6, 4, "#6b4a2b"); R(2, 3, 2, 4, "#8a5a32"); O(5, 2, 3, 1, "#c8935a"); P(5, 2, "#8a5a32"); R(1, 6, 1, 1, "#6b4a2b"); R(8, 6, 1, 1, "#6b4a2b"); P(7, 4, "#5a8a4a"); }),
   tronco: () => hazSprite("tronco", 18, 7, ({ R, O, P }) => { O(9, 6, 9, 1, "rgba(46,26,84,.2)"); R(2, 1, 14, 5, "#6b4a2b"); R(2, 1, 14, 1, "#8a5a32"); R(2, 5, 14, 1, "#4a3220");
@@ -1055,8 +1055,8 @@ const S = {
     R(4, 38, 22, 2, "rgba(46,26,84,.25)"); R(9, 22, 10, 16, "#8a8580"); R(9, 22, 10, 2, "#a39e98"); R(16, 24, 3, 14, "#76716b"); R(7, 36, 14, 2, "#a39e98");
     for (let k = 0; k < 11; k++) { R(13 - k, 9 + (k >> 1), 1, 3 + (k > 6 ? 1 : 0), b); R(14 + k, 9 + (k >> 1), 1, 3 + (k > 6 ? 1 : 0), b); }
     R(2, 13, 2, 3, b2); R(24, 13, 2, 3, b2); R(12, 4, 4, 18, b); R(13, 1, 2, 3, b); P(13, 2, b2); R(13, 6, 1, 12, b2); R(11, 18, 2, 4, b); R(16, 18, 1, 4, b); }),
-  // Edificio del centro visto de frente: soportales abajo, balcones de madera y alero de teja.
-  edificio: v => hazSprite("edificio" + v % 4, 30, 40, ({ R, E, P }) => {
+  // Edificio del centro de Manizales visto de frente: soportales abajo, balcones de madera y alero de teja.
+  soportal: v => hazSprite("soportal" + v % 4, 30, 40, ({ R, E, P }) => {
     const F = ["#efe3c8", "#e8c98a", "#f4f0e8", "#d9a48a"][v % 4], F2 = ["#d8c9a8", "#cfae6c", "#dcd6cc", "#c08870"][v % 4];
     R(1, 38, 29, 2, "rgba(46,26,84,.25)"); R(0, 0, 30, 3, "#a5503b"); R(0, 3, 30, 1, "#7a3a2a");
     R(0, 4, 30, 34, F); R(27, 4, 3, 34, F2);
@@ -1474,7 +1474,7 @@ const ESCENAS = {
     } },
   // Recinto del Pensamiento (bosque de niebla): Pabellón Zeri, mariposario, mirador de colibríes junto al candado, huerto de aromas,
   // sendero de madera, bosque de orquídeas, la Senda de Oriente (jardín japonés con bonsáis) y la telesilla subiendo por el guadual.
-  orquideas: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .04], [r => S.roca(r() * 2 | 0), .025], [() => S.piedritas(), .03], [() => S.hongos(), .015], [() => S.helecho(), .03]],
+  orquideas: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .04], [r => S.rocaMusgo(r() * 2 | 0), .025], [() => S.piedritas(), .03], [() => S.hongos(), .015], [() => S.helecho(), .03]],
     poner(A) {
       // Suelos: sendero de madera desde el candado hacia los jardines y otro que sube al pabellón; bosque más oscuro abajo a la izquierda y en el guadual.
       A.suelo(4, 9, 11, 9, "madera"); A.suelo(7, 4, 7, 8, "madera");
@@ -1521,11 +1521,11 @@ const ESCENAS = {
       // Bosque de orquídeas abajo a la izquierda, con helechos y luz que se cuela.
       A.spr(S.arbolOrq(0), 66, 168); A.spr(S.arbolOrq(1), 86, 196); A.spr(S.arbolOrq(2), 64, 222); A.spr(S.arbolOrq(1), 90, 234);
       A.spr(S.arbolGrande(0), 78, 160); A.spr(S.tronco(), 84, 224); A.spr(S.tocon(), 98, 184); A.spr(S.hongos(), 70, 200); A.spr(S.hongos(), 104, 244);
-      A.spr(S.roca(1), 66, 236); A.spr(S.roca(1), 100, 206);
+      A.spr(S.rocaMusgo(1), 66, 236); A.spr(S.rocaMusgo(1), 100, 206);
       // Árboles grandes en las orillas de arriba y matas con flores bordeando los senderos.
       A.spr(S.arbolGrande(1), 162, 18); A.spr(S.arbolGrande(0), 74, 16); A.spr(S.arbolGrande(1), 104, 22);
       for (const [x, y, v] of [[66, 142, 0], [116, 142, 1], [130, 142, 3], [150, 142, 0], [170, 142, 2], [100, 94, 1], [126, 74, 2]]) A.spr(S.mataFlor(v), x, y);
-      A.spr(S.roca(0), 118, 122); A.spr(S.piedritas(), 112, 112); A.spr(S.tocon(), 182, 136);
+      A.spr(S.rocaMusgo(0), 118, 122); A.spr(S.piedritas(), 112, 112); A.spr(S.tocon(), 182, 136);
       for (const [x, y] of [[96, 172], [74, 206], [100, 214], [70, 246], [104, 192], [66, 186], [98, 252]]) A.spr(S.helecho(), x, y);
       for (const [x, y, v] of [[80, 176, 2], [104, 228, 0], [76, 232, 3], [92, 248, 1]]) A.spr(S.flores(v), x, y);
       A.act({ tipo: "mariposas", x: A.X(84), y: A.Y(210), r: 16, n: 3, o: 5, cols: ["#3b7fd0", "#9b5fd0"] });
@@ -1546,7 +1546,7 @@ const ESCENAS = {
     } },
   // Ecoparque Los Yarumos: bosque de niebla dentro de la ciudad. Cascada con su río, puente tibetano, canopy entre los árboles,
   // muro de escalar, mirador de madera, sendero de bromelias y mucho bosque con los mismos árboles y pasto del Recinto.
-  bosque: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [r => S.bromelia(r() * 2 | 0), .04], [r => S.roca(r() * 2 | 0), .03], [() => S.helecho(), .05], [() => S.hongos(), .02], [() => S.piedritas(), .02]],
+  bosque: { base: "prado", camino: "tierra", luz: "dia", relleno: [[r => S.mataFlor(r() * 4 | 0), .04], [r => S.bromelia(r() * 2 | 0), .04], [r => S.rocaMusgo(r() * 2 | 0), .03], [() => S.helecho(), .05], [() => S.hongos(), .02], [() => S.piedritas(), .02]],
     poner(A) {
       A.suelo(0, 0, 1, 15, "pradoOscuro"); A.suelo(4, 10, 11, 15, "pradoOscuro"); A.suelo(10, 3, 11, 9, "pradoOscuro");
       const RIO = [[168, 92], [160, 110], [164, 128], [148, 150], [128, 170], [110, 186], [96, 206], [92, 226]];
@@ -1598,7 +1598,7 @@ const ESCENAS = {
     poner(A) {
       A.suelo(4, 6, 7, 10, "anden"); A.suelo(8, 7, 11, 12, "anden"); A.suelo(4, 11, 7, 15, "prado"); A.suelo(0, 0, 11, 1, "anden");
       // Frente a la calle de la plaza, edificios de soportales: del centro a pie se pasa poco a poco a los techos del barrio.
-      [[0, 0], [31, 1], [62, 2], [96, 3], [128, 0], [160, 2]].forEach(([x, v]) => A.spr(S.edificio(v), x, -6));
+      [[0, 0], [31, 1], [62, 2], [96, 3], [128, 0], [160, 2]].forEach(([x, v]) => A.spr(S.soportal(v), x, -6));
       A.spr(S.estacionGrande(), 66, 104); A.luzEn(A.spr(S.farol(), 64, 124), 2, 2, 12, "#ffd38a");
       A.act({ tipo: "mirones", pts: A.pts([[72, 132], [76, 133], [80, 132], [84, 133], [88, 132], [92, 133]]) });
       // Terminal de transportes: techo largo y buses parqueados en sus bahías.
@@ -1625,7 +1625,7 @@ const ESCENAS = {
       A.suelo(0, 0, 1, 12, "anden"); A.suelo(0, 0, 11, 0, "anden"); A.suelo(10, 0, 11, 2, "anden");
       A.suelo(0, 13, 11, 13, "anden"); A.suelo(0, 14, 11, 14, "viaA"); A.suelo(0, 15, 11, 15, "viaB");
       // Edificios de soportales en el costado y al fondo.
-      [[-1, 50, 0], [-1, 92, 1], [-1, 134, 2], [-1, 176, 3], [162, 44, 1]].forEach(([x, y, v]) => A.spr(S.edificio(v), x, y - 40));
+      [[-1, 50, 0], [-1, 92, 1], [-1, 134, 2], [-1, 176, 3], [162, 44, 1]].forEach(([x, y, v]) => A.spr(S.soportal(v), x, y - 40));
       A.spr(S.gobernacion(), 66, 44); const cat = A.spr(S.catedralGrande(), 126, 36);
       A.act({ tipo: "polaco", x: cat.x + 27, y: cat.y + 13, w: 9, n: 3 });
       // Media torta: escalinatas en semicírculo que bajan hacia un pequeño escenario.
@@ -1635,18 +1635,17 @@ const ESCENAS = {
         g.fillStyle = "#8a7f70"; g.fillRect(cx - 32, cy + 1, 65, 1); });
       A.act({ tipo: "mirones", pts: A.pts([[108, 150], [116, 145], [150, 146], [158, 152], [124, 143], [142, 142]]) });
       A.spr(S.bolivarGrande(), 70, 128);
-      A.spr(S.fuente(), 166, 186); A.act({ tipo: "brillos", pts: A.pts([[172, 176], [178, 178], [184, 175]]) });
-      A.act({ tipo: "dorado", x: A.X(128), y: A.Y(178) });
-      A.act({ tipo: "mirones", pts: A.pts([[118, 186], [138, 186], [142, 182]]) });
-      for (const [x, y] of [[96, 110], [176, 122], [156, 206]]) A.spr(S.banca(), x, y);
-      A.act({ tipo: "mirones", pts: A.pts([[100, 112], [160, 208]]) });
-      for (const [x, y] of [[72, 116], [122, 116], [190, 116], [104, 204], [190, 168]]) A.luzEn(A.spr(S.farol(), x - 2, y), 2, 2, 14, "#ffd38a");
-      A.spr(S.arbolGrande(0), 184 - 15, 168 - 34);
-      A.gato(A.spr(S.arbolGrande(1), 80 - 15, 120 - 34), "#f1ece4");
-      A.spr(S.globos(), 106, 178); A.spr(S.obleas(), 130, 200); A.spr(S.carrito(1), 176, 204); A.act({ tipo: "vapor", pts: A.pts([[180, 198]]) });
-      A.perro(150, 170, 20, "#d9a520", { dueno: true });
-      A.spr(S.estacionCable(), 66, 186);
-      A.act({ tipo: "palomas", pts: A.pts([[96, 182], [110, 188], [126, 196], [146, 192], [100, 160], [160, 166], [118, 164], [136, 168], [88, 150], [170, 204], [130, 206]]) });
+      A.spr(S.fuente(), 166, 150); A.act({ tipo: "brillos", pts: A.pts([[172, 140], [178, 142], [184, 139]]) });
+      A.act({ tipo: "dorado", x: A.X(128), y: A.Y(166) });
+      A.act({ tipo: "mirones", pts: A.pts([[118, 174], [138, 174], [142, 170]]) });
+      // Paseo de faroles y bancas en hilera: uno bajo la Gobernación y la Catedral, otro en el borde de abajo.
+      for (let k = 0; k < 6; k++) { const x = 70 + k * 24; A.luzEn(A.spr(S.farol(), x - 2, 108), 2, 2, 14, "#ffd38a"); if (k < 5) A.spr(S.banca(), x + 6, 118); }
+      for (let k = 0; k < 4; k++) { const x = 110 + k * 24; A.luzEn(A.spr(S.farol(), x - 2, 188), 2, 2, 14, "#ffd38a"); if (k < 3) A.spr(S.banca(), x + 6, 198); }
+      A.act({ tipo: "mirones", pts: A.pts([[82, 120], [130, 120], [134, 120], [178, 120], [122, 200], [170, 200]]) });
+      A.spr(S.globos(), 104, 164); A.spr(S.carrito(1), 150, 170); A.spr(S.obleas(), 172, 168); A.act({ tipo: "vapor", pts: A.pts([[154, 164]]) });
+      A.perro(96, 182, 26, "#d9a520", { dueno: true });
+      A.gato(A.spr(S.estacionCable(), 66, 186), "#f1ece4");
+      A.act({ tipo: "palomas", pts: A.pts([[96, 136], [108, 170], [122, 182], [146, 184], [160, 176], [112, 132], [150, 134], [134, 180], [88, 172], [166, 186], [128, 132]]) });
       A.act({ tipo: "pajaros", y: A.Y(30), n: 3, v: 7, off: 90 });
       A.gente(64, 98, 128, 3); A.gente(64, 208, 128, 3);
       A.act({ tipo: "autosH", x: A.X(0), y0: A.Y(227), y1: A.Y(243), w: 192, n: 4 });
@@ -2257,7 +2256,7 @@ const lienzo = $("#lienzo"), part = $("#particulas"), mundoEl = $("#mundo");
 function chip() { const d = est.dia; $("#chipDia").innerHTML = `${esc(DATOS.dias[d].nombre)} <small>${porDia[d].filter(completa).length}/${porDia[d].length}</small>`; }
 const zonaActual = () => { const d = est.dia; return diaCompleto(d) ? porDia[d].length - 1 : porDia[d].indexOf(activaDelDia(d)); };
 const objetivoNiebla = () => diaCompleto(est.dia) ? -400 : plano.zonas[zonaActual()].top * TL - 4;
-const objetivoPareja = () => diaCompleto(est.dia) ? plano.pl.total - 6 : plano.pl.ac[plano.zonas[zonaActual()].idx] - 26;
+const objetivoPareja = () => diaCompleto(est.dia) ? plano.pl.total - 6 : plano.pl.ac[plano.zonas[zonaActual()].idx] - 31;
 function ajustaOculto(mantener) {
   const margen = mundoEl.clientHeight / escala - ZH * TL + 12;
   const nuevo = Math.max(0, Math.round((nieblaObj - margen) * escala)), delta = oculto - nuevo;
@@ -2318,6 +2317,104 @@ function revelar() {
   if (sinMovimiento()) { niebla = nieblaObj; pareja.s = pareja.obj; zonaVisible = zonaActual(); pintaNodos(true); mundoEl.scrollTop = vistaZona(); dibujaCapa(0, true); setTimeout(revisaFiesta, 600); setTimeout(revisaFiesta, 1600); return; }
   camara = true;
   setTimeout(() => { zonaVisible = zonaActual(); pintaNodos(true); }, 900);
+  if (pareja.modo === "cable") vueloCable();
+}
+
+// ---------- Viaje en cable: entre nubes, Manizales desde arriba con el Nevado al fondo, y de nuevo nubes hasta bajar en la plaza ----------
+async function vueloCable() {
+  const destino = pareja.obj;
+  await espera(1300);   // la cabina sale de la estación
+  const cv = document.createElement("canvas"); cv.id = "vuelo";
+  cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:70;image-rendering:pixelated;pointer-events:auto;touch-action:none";
+  const W = 160, H = Math.round(W * innerHeight / innerWidth); cv.width = W; cv.height = H; document.body.appendChild(cv);
+  const g = cv.getContext("2d"), img = g.createImageData(W, H), fondo = panoramaCable(W, H);
+  // Ruido suave para las nubes que tapan la pantalla.
+  const vr = (i, j) => hash(i, j, 131), suave = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, a = vr(i, j), b = vr(i + 1, j), c = vr(i, j + 1), d = vr(i + 1, j + 1), sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; };
+  const nube = (x, y, t) => suave(x / 22 + t * .25, y / 16) * .6 + suave(x / 9 - t * .4, y / 7 + 9) * .4;
+  const NUBES = Array.from({ length: 9 }, (_, k) => ({ x: hash(k, 1, 141) * W, y: H * (.18 + hash(k, 2, 141) * .7), r: 9 + hash(k, 3, 141) * 14, v: 4 + hash(k, 4, 141) * 8, z: k % 3 }));
+  const T_IN = .9, T_VISTA = 4.6, T_OUT = .9, T_TOT = T_IN + T_VISTA + T_OUT + .9;
+  try { if (audio && SON.on) { const t0 = audio.currentTime; soplo(SON.bus.amb, t0, T_TOT, { tipo: "lowpass", f: 380, a: 500, q: .6, vol: .1, at: 1, sost: true }); } } catch (_) {}
+  let t0 = 0, saltado = false;
+  await new Promise(fin => {
+    const cuadro = ms => {
+      if (!t0) t0 = ms; const t = (ms - t0) / 1000;
+      // Tapado de nubes: 0 = se ve todo, 1 = todo blanco.
+      const tapa = t < T_IN ? t / T_IN : t < T_IN + T_VISTA ? Math.max(0, 1 - (t - T_IN) / .7) + Math.max(0, (t - T_IN - T_VISTA + T_OUT) / T_OUT) : t < T_IN + T_VISTA + .25 ? 1 : Math.max(0, 1 - (t - T_IN - T_VISTA - .25) / .9);
+      const verVista = t >= T_IN * .85 && t < T_IN + T_VISTA + .1;
+      if (!saltado && t >= T_IN) {   // bajo las nubes: la cabina queda casi llegando a la plaza
+        saltado = true; pareja.obj = pareja.s = Math.max(pareja.s, destino - 70); camara = false;
+        mundoEl.scrollTop = centraEn(enLinea(plano.pl, pareja.s).y - 20);
+      }
+      if (verVista) {
+        g.drawImage(fondo, 0, 0);
+        const u = Math.min(1, Math.max(0, (t - T_IN * .85) / T_VISTA));
+        for (const n of NUBES) if (n.z < 2) nubePx(g, (n.x + t * n.v) % (W + 60) - 30, n.y, n.r, n.z ? .85 : .7);
+        // Cable con su comba y torres, y la cabina que lo recorre.
+        const cx0 = -10, cy0 = H * .22, cx1 = W + 10, cy1 = H * .36, cy = x => cy0 + (cy1 - cy0) * (x - cx0) / (cx1 - cx0) + Math.sin(Math.PI * (x - cx0) / (cx1 - cx0)) * 10;
+        g.fillStyle = "#2a2a2e"; for (let x = cx0; x <= cx1; x++) { g.fillRect(x, Math.round(cy(x)), 1, 1); g.fillRect(x, Math.round(cy(x)) + 3, 1, 1); }
+        const bx = W * (.12 + u * .76), by = Math.round(cy(bx)), bal = Math.round(Math.sin(t * 2.2) * 1);
+        g.fillStyle = "#3a3a40"; g.fillRect(Math.round(bx), by, 1, 7); g.fillRect(Math.round(bx) - 2, by + 1, 5, 1);
+        cabinaPx(g, Math.round(bx) - 9 + bal, by + 7, t);
+        for (const n of NUBES) if (n.z === 2) nubePx(g, (n.x + t * n.v * 1.6) % (W + 60) - 30, n.y + 20, n.r * 1.2, .92);
+        g.fillStyle = "#2a2a33"; for (let k = 0; k < 3; k++) { const x = (W * .7 + k * 9 - t * 6) % W, y = H * .12 + k * 4, a = Math.floor(t * 4 + k) % 2; g.fillRect(x, y, 1, 1); g.fillRect(x + 1, y - 1 + a, 1, 1); g.fillRect(x - 1, y - 1 + a, 1, 1); }
+      } else { g.clearRect(0, 0, W, H); }
+      if (tapa > 0) {
+        if (!verVista) g.clearRect(0, 0, W, H);
+        const D = g.getImageData(0, 0, W, H), d = D.data, th = tapa * 1.25 - .12;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const n = nube(x, y, t), o = (y * W + x) * 4;
+          if (n < th) { const borde = th - n < .05, c = borde ? [214, 226, 238] : n < th - .25 ? [255, 255, 255] : [240, 246, 252]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; } }
+        g.putImageData(D, 0, 0);
+      }
+      if (t < T_TOT) requestAnimationFrame(cuadro); else fin();
+    };
+    requestAnimationFrame(cuadro);
+  });
+  cv.remove(); pareja.obj = destino; camara = true;
+}
+// Nube de píxeles: tres bolas blancas con sombra azulada abajo.
+function nubePx(g, x, y, r, al) {
+  g.globalAlpha = al;
+  for (const [dx, dy, k] of [[0, 0, 1], [-r * .8, r * .25, .7], [r * .8, r * .2, .75]]) { const R = r * k, Ry = Math.max(2, Math.round(R * .6));
+    for (let j = -Ry; j <= Ry; j++) { const m = Math.round(Math.sqrt(Math.max(0, 1 - (j / (Ry + .5)) ** 2)) * R * 1.5); g.fillStyle = j > Ry * .45 ? "#d4e1ee" : "#ffffff"; g.fillRect(Math.round(x + dx - m), Math.round(y + dy) + j, 2 * m + 1, 1); } }
+  g.globalAlpha = 1;
+}
+// Cabina naranja con los dos adentro mirando por la ventana.
+function cabinaPx(g, x, y, t) {
+  const R = (a, b, w, h, c) => { g.fillStyle = c; g.fillRect(x + a, y + b, w, h); };
+  R(1, 0, 16, 1, "#b8551c"); R(0, 1, 18, 13, "#e07a2a"); R(0, 13, 18, 1, "#b8551c"); R(16, 1, 2, 13, "#c4661f");
+  R(2, 3, 14, 6, "#bfe0f2"); R(2, 3, 14, 1, "#e6f4fb"); R(8, 3, 1, 6, "#c4661f");
+  R(4, 5, 3, 2, "#1e1510"); R(4, 7, 3, 2, "#9a6a44"); R(10, 4, 4, 3, "#4a2a1a"); R(11, 6, 3, 2, "#f0c49a"); R(10, 7, 1, 2, "#4a2a1a");
+  if ((t % 3) < 1.2) { const hy = Math.round(1 - (t % 3) * 2); R(8, hy, 1, 1, "#ff6f91"); R(10, hy, 1, 1, "#ff6f91"); R(8, hy + 1, 3, 1, "#ff6f91"); R(9, hy + 2, 1, 1, "#ff6f91"); }
+  R(2, 10, 14, 1, "#f2c14e");
+}
+// Manizales desde el cable: cielo, el Nevado del Ruiz al fondo, montañas verdes y la ciudad sobre la cuchilla con la catedral.
+function panoramaCable(W, H) {
+  const c = lienzoN(W, H), g = c.getContext("2d");
+  const cielo = ["#8ec9f0", "#9fd2f2", "#b2dbf4", "#c6e4f6", "#d8edf8"];
+  for (let y = 0; y < H * .55; y++) for (let x = 0; x < W; x++) { const f = y / (H * .55) * 4, k = Math.floor(f), r = f - k; g.fillStyle = cielo[Math.min(4, k + (hash(x, y, 151) < r ? 1 : 0))]; g.fillRect(x, y, 1, 1); }
+  // Nevado: cono ancho con nieve arriba y grietas.
+  const nx = W * .66, ny = H * .34;
+  for (let y = Math.round(ny); y < H * .55; y++) { const top = y - ny, m = top * 1.9 + 7;
+    for (let x = Math.round(nx - m); x <= nx + m; x++) { const nieve = top < 9 + hash(x >> 1, 0, 152) * 7 + (Math.abs(x - nx) < 4 ? 3 : 0), sombra = x > nx + m * .3;
+      g.fillStyle = nieve ? (sombra ? "#dbe6f1" : ((x * 3 + top) % 11 === 0 ? "#cbd9e8" : "#ffffff")) : sombra ? "#9aabc0" : "#aebdd0"; g.fillRect(x, y, 1, 1); } }
+  // Montañas en capas (lejos azuladas, cerca verdes).
+  const capa = (base, amp, fr, sem, col, col2) => { for (let x = 0; x < W; x++) { const h = base + Math.sin(x / fr + sem) * amp + Math.sin(x / (fr * .37) + sem * 2) * amp * .4;
+    for (let y = Math.round(H * h); y < H; y++) { g.fillStyle = (x + y) % 5 === 0 ? col2 : col; g.fillRect(x, y, 1, 1); } } };
+  capa(.5, .025, 14, 1, "#6f8fa0", "#7a99aa"); capa(.56, .03, 11, 4, "#4f8a5a", "#5a9663"); capa(.64, .035, 9, 2, "#3f7d3a", "#4a8a42");
+  // Ciudad sobre la cuchilla: casitas apretadas con techos rojos y la catedral sobresaliendo.
+  const cuchilla = x => H * (.6 - Math.exp(-(((x - W * .45) / (W * .3)) ** 2)) * .07);
+  for (let x = 0; x < W; x += 3) { const yb = cuchilla(x), h = 3 + (hash(x, 0, 153) * 5 | 0), col = ["#e8e2d4", "#efe3c8", "#d9c9a8", "#f4f0e8"][hash(x, 1, 153) * 4 | 0];
+    g.fillStyle = col; g.fillRect(x, Math.round(yb - h), 3, h + 4); g.fillStyle = ["#a5503b", "#b4603f", "#9a5a44"][hash(x, 2, 153) * 3 | 0]; g.fillRect(x, Math.round(yb - h - 1), 3, 1);
+    if (hash(x, 3, 153) < .4) { g.fillStyle = "#6e7f96"; g.fillRect(x + 1, Math.round(yb - h + 1), 1, 1); } }
+  const kx = Math.round(W * .42), ky = Math.round(cuchilla(W * .42));
+  g.fillStyle = "#b3aea6"; g.fillRect(kx - 4, ky - 10, 9, 10); g.fillRect(kx - 1, ky - 20, 3, 10); g.fillRect(kx, ky - 24, 1, 4); g.fillRect(kx - 4, ky - 14, 1, 4); g.fillRect(kx + 4, ky - 14, 1, 4);
+  g.fillStyle = "#d9a520"; g.fillRect(kx, ky - 25, 1, 1);
+  // Valle verde abajo con guaduales y caminitos.
+  for (let y = Math.round(H * .66); y < H; y++) for (let x = 0; x < W; x++) { const v = hash(x >> 2, y >> 2, 154); g.fillStyle = v < .2 ? "#2f6a2a" : v < .55 ? "#3f7d3a" : v < .85 ? "#4a8a42" : "#5ea03c"; g.fillRect(x, y, 1, 1); }
+  for (let k = 0; k < 40; k++) { const x = hash(k, 5, 155) * W | 0, y = H * (.68 + hash(k, 6, 155) * .3) | 0; g.fillStyle = "#24502a"; g.fillRect(x - 2, y, 5, 3); g.fillStyle = "#5ea03c"; g.fillRect(x - 1, y - 1, 3, 1); }
+  g.fillStyle = "#c9a878"; for (let y = Math.round(H * .7); y < H; y++) g.fillRect(Math.round(W * .3 + Math.sin(y / 9) * 8), y, 1, 1);
+  return c;
 }
 
 function pintaAbajo() {
