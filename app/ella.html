@@ -207,7 +207,7 @@
   .nocheSub { font: 500 13px/1.35 var(--mono); color: var(--muted); margin: 0 0 16px; }
   .codigo-dia { margin-top: 14px; }
   /* Menú en pixel art: botones con esquinas escalonadas (el borde se arma con cuatro sombras sin difuminar). */
-  .pxTitulo { display: block; margin: 4px auto 20px; height: 30px; shape-rendering: crispEdges; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .pxTitulo { display: block; margin: 4px auto 20px; height: auto; shape-rendering: crispEdges; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .pxMenu { display: grid; gap: 16px; padding: 3px; }
   .pxOp { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 0; background: #fffaf2; color: var(--ink);
           font: 700 15px/1.1 var(--mono); text-align: left; letter-spacing: .01em;
@@ -217,6 +217,11 @@
   .pxOp .icoSon { width: 26px; height: 20px; }
   .pxOp.verde { background: #4d8b31; color: #fff; justify-content: center; box-shadow: 0 -3px 0 #1f3a14, 0 3px 0 #1f3a14, -3px 0 0 #1f3a14, 3px 0 0 #1f3a14, inset 0 -4px 0 #356b20, 0 7px 0 rgba(43,33,28,.25); }
   .pxOp.rojo { background: #a3342c; color: #fff; justify-content: center; }
+  .pxTexto { font: 500 15.5px/1.6 var(--mono); color: var(--ink); margin: 0 0 18px; }
+  .pxCaja { display: flex; gap: 12px; align-items: flex-start; background: #fffaf2; font: 500 13.5px/1.5 var(--mono); color: var(--ink); padding: 12px 14px; margin: 0 3px 22px;
+            box-shadow: 0 -3px 0 #2b211c, 0 3px 0 #2b211c, -3px 0 0 #2b211c, 3px 0 0 #2b211c; }
+  .pxCaja svg { width: 21px; height: 27px; flex: none; shape-rendering: crispEdges; margin-top: 2px; }
+  .mapaPx { aspect-ratio: 120 / 56; box-shadow: 0 0 0 3px #2b211c, 0 6px 0 3px rgba(43,33,28,.25); margin-bottom: 18px; }
   .pxNota { font: 500 12.5px/1.45 var(--mono); color: var(--muted); margin: 18px 2px 0; }
 
   /* Splash de entrada: amanecer en la carretera en pixel art. */
@@ -2829,15 +2834,27 @@ function icoPx(filas, pal) {
 }
 const ICO = {
   foto: () => icoPx(["kkkkkkkkkk", "kwwwwwwwwk", "kwwwwwwyyk", "kwwwwwwyyk", "kwwgwwwwwk", "kwgggwwgwk", "kggggggggk", "kggggggggk", "kkkkkkkkkk"], { k: "#2b211c", w: "#9cc4e4", y: "#ffd36a", g: "#4d8b31" }),
+  cel: () => icoPx(["kkkkkkk", "kwwwwwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwwwwwk", "kwwkwwk", "kkkkkkk"], { k: "#2b211c", w: "#efe6d6", b: "#9cc4e4" }),
   ayuda: () => icoPx(["..kkkk..", ".kk..kk.", "......kk", ".....kk.", "....kk..", "...kk...", "........", "...kk...", "...kk..."], { k: "#2b211c" }),
   cerrar: () => icoPx(["w.....w", "ww...ww", ".ww.ww.", "..www..", ".ww.ww.", "ww...ww", "w.....w"], { w: "#ffffff" }),
 };
-// Texto en letras de cuadritos (3 × 5; la N de 4) como SVG nítido.
-function textoPx(txt, color = "#2b211c", sombra = "#d9a520") {
-  const L = { O: "###|#.#|#.#|#.#|###", P: "###|#.#|###|#..|#..", C: "###|#..|#..|#..|###", I: "###|.#.|.#.|.#.|###", N: "#..#|##.#|#.##|#..#|#..#", E: "###|#..|##.|#..|###", S: "###|#..|###|..#|###", " ": "..|..|..|..|.." };
+// Texto en letras de cuadritos (3 × 5; M, N y W más anchas) como SVG nítido. Las tildes y la Ñ llevan una marca arriba.
+const LETRAS_PX = { A: ".#.|#.#|###|#.#|#.#", B: "##.|#.#|##.|#.#|##.", C: "###|#..|#..|#..|###", D: "##.|#.#|#.#|#.#|##.", E: "###|#..|##.|#..|###",
+  F: "###|#..|##.|#..|#..", G: "###|#..|#.#|#.#|###", H: "#.#|#.#|###|#.#|#.#", I: "###|.#.|.#.|.#.|###", J: "..#|..#|..#|#.#|###", K: "#.#|#.#|##.|#.#|#.#",
+  L: "#..|#..|#..|#..|###", M: "#...#|##.##|#.#.#|#...#|#...#", N: "#..#|##.#|#.##|#..#|#..#", O: "###|#.#|#.#|#.#|###", P: "###|#.#|###|#..|#..",
+  Q: "###|#.#|#.#|###|..#", R: "##.|#.#|##.|#.#|#.#", S: "###|#..|###|..#|###", T: "###|.#.|.#.|.#.|.#.", U: "#.#|#.#|#.#|#.#|###", V: "#.#|#.#|#.#|#.#|.#.",
+  W: "#...#|#...#|#.#.#|##.##|#...#", X: "#.#|#.#|.#.|#.#|#.#", Y: "#.#|#.#|.#.|.#.|.#.", Z: "###|..#|.#.|#..|###",
+  "!": "#|#|#|.|#", "¡": "#|.|#|#|#", "?": "###|..#|.##|...|.#.", "¿": ".#.|...|##.|#..|###", ".": ".|.|.|.|#", ",": "..|..|..|.#|#.", " ": "..|..|..|..|.." };
+for (const [d, g] of Object.entries(GLIFOS)) LETRAS_PX[d] ??= g;
+function textoPx(txt, color = "#2b211c", sombra = "#d9a520", px = 6) {
+  const BASE = { Á: "A", É: "E", Í: "I", Ó: "O", Ú: "U", Ñ: "N" };
   let x = 0, r = "";
-  for (const ch of txt) { const f = L[ch].split("|"); f.forEach((fila, y) => [...fila].forEach((v, gx) => { if (v === "#") r += `<rect x="${x + gx + .5}" y="${y + .5}" width="1" height="1" fill="${sombra}"/><rect x="${x + gx}" y="${y}" width="1" height="1" fill="${color}"/>`; })); x += f[0].length + 1; }
-  return `<svg class="pxTitulo" viewBox="0 0 ${x} 5.5" style="width:${x * 6}px" aria-hidden="true">${r}</svg>`;
+  const pon = (X, Y) => { r += `<rect x="${X + .5}" y="${Y + .5}" width="1" height="1" fill="${sombra}"/><rect x="${X}" y="${Y}" width="1" height="1" fill="${color}"/>`; };
+  for (const ch0 of txt.toUpperCase()) { const ch = BASE[ch0] || ch0, f = (LETRAS_PX[ch] || LETRAS_PX[" "]).split("|"), w = f[0].length;
+    f.forEach((fila, y) => [...fila].forEach((v, gx) => { if (v === "#") pon(x + gx, y); }));
+    if (ch0 === "Ñ") { pon(x, -2); pon(x + 1, -2); pon(x + 2, -2); } else if (BASE[ch0]) pon(x + Math.floor(w / 2) + (w > 2 ? 1 : 0), -2);
+    x += w + 1; }
+  return `<svg class="pxTitulo" viewBox="0 -2 ${x} 7.5" style="width:min(${x * px}px,90%)" aria-hidden="true">${r}</svg>`;
 }
 function hojaMenu() {
   abreHoja(`<div id="mTitulo" role="heading" aria-level="3" aria-label="Opciones">${textoPx("OPCIONES")}</div>
@@ -3003,14 +3020,45 @@ function hojaBienvenida(primeraVez) {
   const ios = /iPhone|iPad/.test(navigator.userAgent);
   const instalada = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
   abreHoja(`<div class="bienvenida entra">
-      <h3>${esc(DATOS.bienvenidaTitulo)}</h3>
-      <p>${esc(DATOS.bienvenida)}</p>
-      ${primeraVez && ios && !instalada ? `<div class="instalar">Antes de empezar: toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>, y abre la app desde ese ícono. Así todo queda guardado en un solo lugar.</div>` : ""}
-      <button class="bloque" id="empezar">${primeraVez ? "Empezar" : "Entendido"}</button>
-    </div>`, () => $("#empezar").onclick = () => {
-      cierraHoja();
-      if (primeraVez) { est.visto = true; guarda(); entraAlDia(); }
+      <canvas class="nochePx mapaPx" id="mapaB" width="120" height="56"></canvas>
+      <div role="heading" aria-level="3" aria-label="${esc(DATOS.bienvenidaTitulo)}">${textoPx(DATOS.bienvenidaTitulo)}</div>
+      <p class="pxTexto">${esc(DATOS.bienvenida)}</p>
+      ${primeraVez && ios && !instalada ? `<div class="pxCaja">${ICO.cel()}<span>Antes de empezar: toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>, y abre la app desde ese ícono. Así todo queda guardado en un solo lugar.</span></div>` : ""}
+      <button class="pxOp verde" id="empezar">${primeraVez ? "Empezar" : "Entendido"}</button>
+    </div>`, () => {
+      $("#empezar").onclick = () => { cierraHoja(); if (primeraVez) { est.visto = true; guarda(); entraAlDia(); } };
+      animaMapa($("#mapaB"));
     });
+}
+// Mapa del tesoro: pergamino, camino punteado con tres candados y un regalo al final; un pin recorre la ruta y deja el camino pintado.
+function animaMapa(cv) {
+  const g = cv.getContext("2d"), W = 120, H = 56, P = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const ruta = []; for (let x = 10; x <= 104; x++) ruta.push([x, Math.round(30 + 11 * Math.sin(x * .075 + .4) + 3 * Math.sin(x * .19))]);
+  const candado = (x, y, abierto) => {   // abierto: el arco sube y queda colgando de la pata izquierda
+    if (abierto) { P(x - 2, y - 9, 5, 1, "#5a5f68"); P(x - 2, y - 9, 1, 5, "#5a5f68"); P(x + 2, y - 9, 1, 2, "#5a5f68"); }
+    else { P(x - 2, y - 7, 5, 1, "#5a5f68"); P(x - 2, y - 7, 1, 3, "#5a5f68"); P(x + 2, y - 7, 1, 3, "#5a5f68"); }
+    P(x - 3, y - 4, 7, 5, abierto ? "#e8a93a" : "#7d828a"); P(x - 3, y - 4, 7, 1, abierto ? "#ffd36a" : "#a3a8b2"); P(x, y - 2, 1, 2, "#2b211c"); };
+  const arbol = (x, y) => { P(x, y - 2, 1, 2, "#7a5a3a"); P(x - 2, y - 6, 5, 4, "#6b8a4a"); P(x - 1, y - 7, 3, 1, "#6b8a4a"); P(x - 1, y - 6, 2, 1, "#8aaa62"); };
+  const locks = [32, 58, 82].map(x => ruta.find(p => p[0] === x));
+  let f = 0;
+  const cuadro = () => {
+    if (!cv.isConnected) return clearInterval(reloj);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const borde = Math.min(x, y, W - 1 - x, H - 1 - y);
+      P(x, y, 1, 1, borde < 5 && BAYER[(y & 3) * 4 + (x & 3)] < (5 - borde) * 3 ? "#d9bf8c" : "#f1dfb8"); }
+    [[18, 14], [46, 50], [70, 12], [100, 48], [8, 48]].forEach(([x, y]) => arbol(x, y));
+    // rosa de los vientos
+    P(110, 6, 1, 9, "#9a5a3a"); P(106, 10, 9, 1, "#9a5a3a"); P(110, 6, 1, 3, "#c0392b"); P(109, 4, 3, 1, "#9a5a3a");
+    const u = ((f % 70) / 60), hasta = Math.min(ruta.length - 1, Math.floor(u * ruta.length));
+    ruta.forEach(([x, y], k) => { if (k <= hasta) P(x, y, 1, 1, "#c0392b"); else if (k % 4 < 2) P(x, y, 1, 1, "#9a5a3a"); });
+    locks.forEach(([x, y], k) => candado(x, y, ruta.indexOf(locks[k]) <= hasta));
+    // regalo al final, con corazón que late
+    const [gx, gy] = ruta[ruta.length - 1]; P(gx + 2, gy - 5, 8, 6, "#c0392b"); P(gx + 1, gy - 7, 10, 2, "#e0573a"); P(gx + 5, gy - 7, 2, 8, "#ffd36a"); P(gx + 3, gy - 9, 2, 2, "#ffd36a"); P(gx + 7, gy - 9, 2, 2, "#ffd36a");
+    if (f % 10 < 6) { const hx = gx + 5, hy = gy - 15; P(hx - 1, hy, 2, 1, "#ef6f8f"); P(hx + 2, hy, 2, 1, "#ef6f8f"); P(hx - 1, hy + 1, 5, 1, "#ef6f8f"); P(hx, hy + 2, 3, 1, "#ef6f8f"); P(hx + 1, hy + 3, 1, 1, "#ef6f8f"); }
+    // el pin que avanza (rebota un pelito)
+    const [px, py] = ruta[hasta], b = f % 4 < 2 ? 0 : 1; P(px - 2, py - 8 - b, 5, 4, "#c0392b"); P(px - 1, py - 9 - b, 3, 1, "#c0392b"); P(px - 1, py - 4 - b, 3, 1, "#c0392b"); P(px, py - 3 - b, 1, 2, "#c0392b"); P(px, py - 7 - b, 1, 1, "#fff6d6");
+    f++;
+  };
+  cuadro(); const reloj = setInterval(cuadro, 120);
 }
 
 function mostrarSegunEstado(conTitulo) {
