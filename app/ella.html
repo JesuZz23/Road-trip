@@ -1935,6 +1935,9 @@ const ESCENAS = {
       A.parejas(70, 150, 50, 1); A.gente(60, 228, 60, 1);
       A.act({ tipo: "pajaros", y: A.Y(60), n: 3, v: 6, off: 30, col: "#3a2a3a" });
       A.act({ tipo: "luciernagas", ...A.rect(0, 40, 192, 210), n: 6 });
+      // Mariposas revoloteando sobre las matas de flores, cerca de las piscinas y del restobar.
+      A.act({ tipo: "mariposas", x: A.X(84), y: A.Y(130), r: 14, n: 2, o: 1, cols: ["#f2a33c", "#ffffff"] });
+      A.act({ tipo: "mariposas", x: A.X(120), y: A.Y(176), r: 12, n: 2, o: 3, cols: ["#3b7fd0", "#f4d35e"] });
     } },
   velas: { base: "pastoOscuro", camino: "madera", luz: "noche", relleno: [[() => S.arbusto(), .06], [r => S.arbol(r() * 3 | 0), .05]],
     poner(A) {
