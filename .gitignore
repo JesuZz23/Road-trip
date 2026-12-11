@@ -1,6 +1,5 @@
-# Dependencias y lo que se genera con node app/build.mjs
+# Dependencias
 herramientas/node_modules/
-app/dist/
 # Llaves privadas del servidor de la casa: nunca al repositorio
 herramientas/certs/*.key
 herramientas/certs/*.srl

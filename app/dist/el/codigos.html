@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viaje">
+<meta name="theme-color" content="#f4f1ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Códigos</title>
+<style>
+  :root { --bg: #f4f1ec; --card: #fff; --ink: #1f2328; --muted: #6b6f76; --line: #e3ded6; --vino: #8c2f39;
+          --sab: #c8643b; --dom: #3f7d4e; --lun: #4a6fa5; --mar: #8a5a9e; --mie: #b07d2b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+         padding: env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom)); }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 16px; }
+  h1 { font-size: 26px; margin: 6px 0 4px; }
+  .lead { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 0 0 6px; }
+  .dia { margin-top: 22px; }
+  .dia h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px; color: var(--c); }
+  ul { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  li + li { border-top: 1px solid var(--line); }
+  label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+  input { width: 22px; height: 22px; accent-color: var(--vino); flex: none; }
+  .t { flex: 1; min-width: 0; }
+  .lugar { font-size: 15px; font-weight: 600; }
+  .pista { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .sin { color: var(--vino); }
+  label { align-items: flex-start; }
+  label input { margin-top: 2px; }
+  .acertijo { font: italic 16px/1.45 ui-serif, "New York", Georgia, serif; margin: 6px 0 8px; color: #3a2e2a; }
+  .resp { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .resp .cod { font-size: 18px; }
+  .cod { font: 700 22px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; padding: 6px 10px; border-radius: 8px; background: #f1ece4; }
+  li.dado .lugar, li.dado .cod { opacity: .45; }
+  li.dado .cod { text-decoration: line-through; }
+  .ocultar { display: block; width: 100%; margin-top: 18px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 15px inherit; color: var(--ink); }
+  .rescate { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #fff4e5; border: 1px solid #f0d9b5; font-size: 14px; line-height: 1.45; }
+  .rescate b.cod { display: inline-block; margin: 4px 0; }
+  .abrir-dia { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #eef1f8; border: 1px solid #d6dcea; font-size: 13px; line-height: 1.45; color: #3b4150; }
+  .abrir-dia .cod { font-size: 16px; padding: 3px 8px; margin-left: 4px; background: #fff; }
+  body.discreto .cod { filter: blur(7px); }
+  body.discreto li label:active .cod { filter: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Acertijos de ella</h1>
+  <p class="lead">Cuando lleguen a cada lugar, léele el acertijo; la respuesta es el código que ella escribe en el candado (si no adivina, dale pistas o dísela). Después ve dónde están y pone la foto, que le abre tu mensaje. Marca la casilla cuando se lo des: así tu app guarda hasta dónde va.</p>
+  <div class="rescate" id="rescate"></div>
+  <button class="ocultar" id="discreto">Ocultar códigos (por si mira tu pantalla)</button>
+  <div id="lista"></div>
+</main>
+<script>
+const P = {"dias":[{"id":"sab","nombre":"Día 1","codigoDia":""},{"id":"dom","nombre":"Día 2","abre":"2026-12-13T05:00","codigoDia":"BGXNXA"},{"id":"lun","nombre":"Día 3","abre":"2026-12-14T05:00","codigoDia":"SWJBUN"},{"id":"mar","nombre":"Día 4","abre":"2026-12-15T05:00","codigoDia":"SLCVWT"},{"id":"mie","nombre":"Día 5","abre":"2026-12-16T04:00","codigoDia":"VHZTNT"}],"rescates":["SOSZAVT","SOSAFBC","SOSSDXU","SOSNKNP","SOSWGYB","SOSFJNH","SOSTLYR","SOSKKMP","SOSFAHK","SOSZAAY","SOSTSJJ","SOSZUDF","SOSRBHV","SOSMBDJ","SOSMCKU","SOSGAET","SOSFVUH","SOSXGLB"],"paradas":[{"dia":"sab","codigo":"DORMIR","lugar":"Nuestra casa · el punto de partida","pista":"Lo que más disfrutas hacer...","acertijo":"En el mundo amas hacer muchas cosas, pero nada como esta.","conMensaje":true},{"dia":"sab","codigo":"YAMERITO","lugar":"Parada en la carretera","pista":"Ya casi, pero en chué","acertijo":"Si me preguntas «¿ya llegamos?», te contesto como en México: falta poquito.","conMensaje":true},{"dia":"sab","codigo":"CIELO","lugar":"Chipre · Avenida 12 de Octubre","pista":"El escenario que comparten el Sol y la Luna","acertijo":"Me pinto de naranja cuando el sol se va, y desde estos balcones me vas a mirar.","conMensaje":true},{"dia":"sab","codigo":"SUSHI","lugar":"Sushi Time","pista":"Qué hambre, aguanta un...","acertijo":"Me enrollan con arroz, alga y un poco de mar; si me pruebas con palillos, no me vas a olvidar.","conMensaje":true},{"dia":"sab","codigo":"LUCES","lugar":"La Torre del Cable","pista":"La ciudad de noche, desde arriba","acertijo":"De noche encendemos la ciudad entera; desde arriba parecemos estrellas que bajaron a la tierra.","conMensaje":true},{"dia":"sab","codigo":"COCTEL","lugar":"Pasión del Cielo","pista":"Pidamos solo uno...","acertijo":"","conMensaje":true},{"dia":"dom","codigo":"ORQUIDEA","lugar":"Recinto del Pensamiento","pista":"Mariposas y orquídeas","acertijo":"Soy la flor de Colombia, elegante y coqueta; aquí vivo con mariposas en una casa secreta.","conMensaje":true},{"dia":"dom","codigo":"MUSGO","lugar":"Ecoparque Los Yarumos","pista":"Un bosque dentro de la ciudad","acertijo":"Verde y suavecito, crezco en piedras y troncos sin flor ni raíz; en este bosque soy alfombra para ti.","conMensaje":true},{"dia":"dom","codigo":"VUELO","lugar":"El cable aéreo de Manizales","pista":"Ir al centro por el aire","acertijo":"Sin alas ni plumas lo vamos a hacer: colgados de un cable, como pájaros sobre la ciudad.","conMensaje":true},{"dia":"dom","codigo":"PLAZA","lugar":"El Dauntaun y la Plaza de Bolívar","pista":"Almuerzo junto a la catedral","acertijo":"Tengo catedral, un Bolívar con alas de cóndor y palomas; todo pueblo de Colombia tiene una como yo.","conMensaje":true},{"dia":"dom","codigo":"OCASO","lugar":"Café La Terraza","pista":"Otro atardecer, ahora en un piso 23","acertijo":"Soy el momento en que el sol se esconde, pero no me llamo atardecer.","conMensaje":true},{"dia":"lun","codigo":"NUBES","lugar":"La vía a Murillo","pista":"Todo lo que alcances con tu mirada te pertenece","acertijo":"Hoy vamos a estar más arriba que nosotras; somos blancas, flotamos y a veces lloramos.","conMensaje":true},{"dia":"lun","codigo":"BRISA","lugar":"Murillo, Tolima","pista":"Un pueblo al otro lado de la montaña","acertijo":"No me ves, pero me sientes en la cara: soy el viento suavecito que baja de la montaña.","conMensaje":true},{"dia":"lun","codigo":"VAPOR","lugar":"Termales Tierra Viva","pista":"Calor después del frío, esto parece terapia.","acertijo":"Nazco del agua caliente y me escapo en el aire frío; si me ves subir, ya llegamos al paraíso.","conMensaje":true},{"dia":"lun","codigo":"VELAS","lugar":"Cena romántica en Tierra Viva","pista":"Si tienes hambre, este es tu momento, nuestro momento","acertijo":"Pequeñas llamas sobre la mesa; esta noche alumbramos una cena para dos.","conMensaje":true},{"dia":"mar","codigo":"NIEVE","lugar":"Nevado del Ruiz","pista":"El punto más alto del viaje","acertijo":"Soy blanca y fría, cubro la cima del volcán, y hoy por fin me vas a tocar.","conMensaje":true},{"dia":"mar","codigo":"VALLE","lugar":"Hacienda en Santa Bárbara","pista":"Una casa en la montaña","acertijo":"Soy la tierra baja entre las montañas; desde esta casa me ves entero, allá abajo.","conMensaje":true},{"dia":"mie","codigo":"HOGAR","lugar":"Medellín","pista":"De vuelta","acertijo":"No es una casa: es donde estamos juntos. Después de todo el viaje, volvemos a él.","conMensaje":true}]};
+const CLAVE = "viaje-codigos-dados";
+const dados = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]"));
+const DIAS_SEM = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const cuando = iso => { const f = new Date(iso), h = f.getHours(), m = String(f.getMinutes()).padStart(2, "0");
+  return `${DIAS_SEM[f.getDay()]} ${f.getDate()} a las ${h % 12 || 12}:${m} ${h < 12 ? "a. m." : "p. m."}`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let n = 0;
+document.getElementById("lista").innerHTML = P.dias.map(d => {
+  const filas = P.paradas.map((p, i) => ({ p, i })).filter(x => x.p.dia === d.id).map(({ p, i }) => {
+    n++;
+    return `<li class="${dados.has(i) ? "dado" : ""}"><label><input type="checkbox" data-i="${i}" ${dados.has(i) ? "checked" : ""}>
+      <span class="t"><div class="lugar">${n}. ${esc(p.lugar)}</div>
+        ${p.acertijo ? `<div class="acertijo">“${esc(p.acertijo)}”</div>` : ""}
+        <div class="resp">Respuesta (${p.codigo.length} letras): <span class="cod">${esc(p.codigo)}</span></div>
+        <div class="pista">Pista en su app: ${esc(p.pista)}${p.conMensaje ? "" : ' · <span class="sin">sin mensaje tuyo</span>'}</div></span>
+      </label></li>`;
+  }).join("");
+  const abrir = d.codigoDia ? `<div class="abrir-dia">🔒 Se le abre solo el <b>${cuando(d.abre)}</b>. Para abrírselo antes, que toque “Tengo un código” en su pantalla de descanso y escriba: <span class="cod">${esc(d.codigoDia)}</span></div>` : "";
+  return `<section class="dia" style="--c: var(--${d.id})"><h2>${esc(d.nombre)}</h2>${abrir}<ul>${filas}</ul></section>`;
+}).join("");
+function pintaRescate() {
+  const max = Math.max(-1, ...dados);
+  const box = document.getElementById("rescate");
+  if (max < 0) { box.innerHTML = "<b>Rescate:</b> cuando le des el primer código, aquí aparecerá un código por si su app pierde los datos."; return; }
+  box.innerHTML = `<b>Si su app pierde los datos</b> (borró Safari, cambió de celular…), dile que en el candado que le aparezca escriba:<br>
+    <b class="cod">${esc(P.rescates[max])}</b><br>Eso le abre de nuevo todo hasta la parada ${max + 1}. Las fotos que no haya respaldado quedan con un corazón.`;
+}
+pintaRescate();
+document.getElementById("lista").addEventListener("change", e => {
+  const i = +e.target.dataset.i;
+  e.target.checked ? dados.add(i) : dados.delete(i);
+  e.target.closest("li").classList.toggle("dado", e.target.checked);
+  localStorage.setItem(CLAVE, JSON.stringify([...dados]));
+  pintaRescate();
+});
+const bd = document.getElementById("discreto");
+const pon = on => { document.body.classList.toggle("discreto", on); bd.textContent = on ? "Mostrar códigos (mantén presionado uno para verlo)" : "Ocultar códigos (por si mira tu pantalla)"; localStorage.setItem("viaje-discreto", on ? "1" : ""); };
+pon(!!localStorage.getItem("viaje-discreto"));
+bd.onclick = () => pon(!document.body.classList.contains("discreto"));
+</script>
+<a href="./" style="position:fixed;z-index:9999;left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));background:#2b1d1f;color:#fff;font:600 14px -apple-system,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Inicio</a>
+</body>
+</html>
