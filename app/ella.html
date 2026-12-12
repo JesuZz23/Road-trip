@@ -1078,6 +1078,22 @@ const S = {
     for (const x of [4, 14, 30]) { R(x, 13, 7, 6, "#2e2a28"); E(x + 1, 14, 5, 4, "#ffd38a"); R(x + 3, 14, 1, 4, "#2e2a28"); }
     R(22, 15, 6, 12, "#5e3c20"); P(26, 21, "#e2b04a"); R(20, 10, 10, 3, "#e9dfcc"); for (let x = 21; x < 29; x++) if (x % 2) P(x, 11, "#3f6a4a");
     R(0, 27, 44, 3, "#6e6a62"); }),
+  // Taquilla de la entrada del parque: casetica de madera con ventanilla, techo verde y letrero.
+  taquilla: () => hazSprite("taquilla", 26, 24, ({ R, E, P }) => { for (let y = 0; y < 6; y++) R(y < 2 ? 2 - y : 0, y, 26 - (y < 2 ? (2 - y) * 2 : 0), 1, y % 2 ? "#3f6a4a" : "#4a7a56"); R(0, 6, 26, 1, "#2a4a34");
+    R(2, 7, 22, 15, "#8a5a32"); for (let x = 3; x < 24; x += 3) R(x, 7, 1, 15, "#7a4e2a"); R(5, 10, 10, 6, "#2e2a28"); E(6, 11, 8, 4, "#ffe3a0"); R(5, 16, 10, 1, "#c8a86a");
+    R(17, 11, 5, 11, "#5e3c20"); P(21, 16, "#e2b04a"); R(3, 2, 20, 3, "#f1ece4"); for (let x = 5; x < 21; x++) if ((x * 3) % 4) P(x, 3, "#3f6a4a"); R(0, 22, 26, 2, "#6e6a62"); }),
+  // Talanquera de la entrada: poste y brazo a rayas rojas y blancas.
+  talanquera: () => hazSprite("talanquera", 24, 10, ({ R }) => { R(0, 3, 3, 7, "#4a4a52"); R(0, 2, 3, 1, "#2a2a2e"); for (let x = 3; x < 24; x++) R(x, 4, 1, 2, ((x >> 2) & 1) ? "#f1ece4" : "#c8463c"); R(22, 6, 1, 4, "#4a4a52"); }),
+  // Carro parqueado visto de lado.
+  carroP: v => hazSprite("carroP" + v % 4, 20, 11, ({ R, O, P, E }) => { const c = ["#c8463c", "#3b6fb0", "#f1ece4", "#4a4a52"][v % 4];
+    R(5, 1, 10, 4, c); R(6, 2, 3, 2, "#9fc4ea"); R(10, 2, 4, 2, "#9fc4ea"); R(1, 5, 18, 3, c); R(1, 7, 18, 1, "rgba(0,0,0,.25)"); E(18, 5, 1, 1, "#fff6c8"); P(1, 5, "#e0403a");
+    for (const x of [5, 15]) { O(x, 8, 2, 2, "#1a1a1e"); P(x, 8, "#8a8a8a"); } }),
+  // Cafecito de montaña en la entrada: cabaña de madera con chimenea, ventanas con luz y letrero de café.
+  cafeNevado: () => hazSprite("cafeNevado", 40, 30, ({ R, E, P }) => { R(30, 0, 4, 6, "#6e6a62"); R(29, 0, 6, 1, "#4a4640");
+    for (let y = 2; y < 11; y++) R(y < 4 ? 4 - y : 0, y, 40 - (y < 4 ? (4 - y) * 2 : 0), 1, y % 2 ? "#7a3a2a" : "#8a4a34"); R(0, 11, 40, 1, "#4a2a1e");
+    R(1, 12, 38, 15, "#a8784a"); for (let y = 13; y < 27; y += 3) R(1, y, 38, 1, "#8a5a32");
+    for (const x of [4, 26]) { R(x, 15, 9, 6, "#3e2a1e"); E(x + 1, 16, 7, 4, "#ffcf8a"); R(x + 4, 16, 1, 4, "#3e2a1e"); }
+    R(16, 16, 7, 11, "#5e3c20"); P(21, 21, "#e2b04a"); R(14, 12, 11, 3, "#f1ece4"); P(16, 13, "#6b4426"); R(18, 13, 3, 1, "#6b4426"); P(22, 13, "#6b4426"); R(0, 27, 40, 3, "#6e6a62"); }),
   // Carpa de camping común del viejo campamento de Arenales.
   carpa: v => hazSprite("carpa" + v % 3, 18, 12, ({ R, P }) => { const [a, b] = [["#e07a2a", "#b85a1a"], ["#3b6fb0", "#2a5088"], ["#4d8b31", "#386a22"]][v % 3];
     for (let y = 0; y < 10; y++) { const m = Math.round(y * .8) + 1; R(9 - m, y, m, 1, a); R(9, y, m, 1, b); } R(7, 5, 4, 5, "#2a2420"); P(9, 0, "#e8e8e4"); R(0, 10, 18, 2, "rgba(0,0,0,.25)"); }),
@@ -1357,6 +1373,8 @@ function colorSuelo(t, x, y, h) {
     case "arenaRoja": { const v = ruidoPx(x, y, 5, 115) * .7 + ruidoPx(x, y, 1.8, 116) * .3; if (h < .05) return 0x4a2e24;
       return v < .3 ? 0x7a4a36 : v < .55 ? 0x8a5640 : v < .8 ? 0x9a644a : 0xa87456; }
     // Mezclas con manchas naturales (ruido grande) para que no queden parches cuadrados.
+    case "brisas": { const n = ruidoPx(x, y, 17, 126); return n > .6 ? colorSuelo("ceniza", x, y, h) : n > .45 && ruidoPx(x, y, 6, 127) > .6 ? colorSuelo("cojinal", x, y, h) : colorSuelo("pajonal", x, y, h); }
+    case "parqueadero": { if ((lx === 0 && ly > 2 && ly < 13) || (ly === 15 && h < .9)) return 0xe8e4da; const v = ruidoPx(x, y, 2, 128); return h < .05 ? 0x3e3834 : v < .4 ? 0x6a625a : v < .75 ? 0x766e64 : 0x82796e; }
     case "paramoCojin": return ruidoPx(x, y, 16, 121) > .66 ? colorSuelo("cojinal", x, y, h) : colorSuelo("pajonal", x, y, h);
     case "arenalGris": return ruidoPx(x, y, 18, 122) > .58 ? colorSuelo("ceniza", x, y, h) : colorSuelo("arenaAmarilla", x, y, h);
     case "arenaLunar": { const n = ruidoPx(x, y, 20, 123); return n > .62 ? colorSuelo("arenaRoja", x, y, h) : n > .58 ? 0x6e4a3a : colorSuelo("arenaVolcanica", x, y, h); }
@@ -1398,7 +1416,7 @@ function colorSuelo(t, x, y, h) {
   }
 }
 // Cielo de atardecer (para los miradores): franjas con tramado, como en los juegos viejos.
-const DURO = new Set(["trocha", "parquet", "laja", "viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
+const DURO = new Set(["parqueadero", "trocha", "parquet", "laja", "viaNegra", "alfombra", "anden", "adoquin", "baldosa", "madera", "piedras", "viaA", "viaB", "cebra", "tejados", "ciudadAbajo"]);
 const mezclaCol = (a, b, f) => [16, 8, 0].reduce((s, k) => s | Math.round((a >> k & 255) * (1 - f) + (b >> k & 255) * f) << k, 0);
 const REDONDO = new Set(["cojinal", "arenaRoja", "aguaNegra", "turbera", "agua", "aguaOscura", "termal", "hielo", "piedra", "nieve"]);
 const CIELO = [0x4b3f7a, 0x7a4a86, 0xb4567e, 0xe0705a, 0xf59a55, 0xffc46b, 0xffdc8f];
@@ -2133,13 +2151,38 @@ const ESCENAS = {
       A.act({ tipo: "luciernagas", ...A.rect(0, 40, 192, 210), n: 14 });
       A.act({ tipo: "mariposas", x: A.X(70), y: A.Y(130), r: 12, n: 2, o: 2, cols: ["#ffffff", "#f2d6e0"] });
     } },
-  nevado: { base: "ceniza", camino: "grava", luz: "dia", relleno: [[() => S.roca(0), .08], [() => S.roca(1), .03]],
+  // Entrada al Nevado del Ruiz (sector Brisas, ~4.000 m): pajonal con manchas de arena volcánica y cojines, abajo el parqueadero
+  // con la taquilla, la talanquera y los guardaparques; más arriba un cafecito de montaña con mesas afuera; rocas, troncos como
+  // banquitas, frailejones, parches pequeños de nieve, conejos, venado, colibrí, cóndor y neblina.
+  nevado: { base: "brisas", camino: "trocha", luz: "frio", relleno: [[r => S.frailejon(r() * 3 | 0), .1], [() => S.paja(), .08], [r => S.cojin(r() * 2 | 0), .06], [() => S.roca(0), .04], [() => S.arbusto(), .03]],
     poner(A) {
-      A.spr(S.volcan(), 90, 40); A.act({ tipo: "humo", x: A.X(138), y: A.Y(40), col: "#d9d6d0" });
-      A.suelo(5, 12, 6, 13, "nieve"); A.suelo(9, 7, 10, 8, "nieve"); A.suelo(10, 13, 11, 14, "hielo");
-      A.spr(S.refugio(), 70, 116); A.spr(S.roca(1), 150, 120); A.spr(S.roca(0), 160, 180); A.spr(S.roca(1), 120, 222);
-      A.act({ tipo: "nieve", ...A.rect(0, -40, 192, 300), n: 22 });
-      A.act({ tipo: "nubes", ...A.rect(0, 100, 192, 100), n: 2, v: 4, off: 20, col: "#ffffff", al: .5 });
+      A.suelo(4, 12, 9, 15, "parqueadero");
+      A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
+        // Parchecitos de nieve con borde irregular.
+        for (const [cx, cy, rx, ry] of [[150, 70, 9, 4], [176, 110, 7, 3], [20, 92, 7, 3], [168, 150, 5, 2], [14, 170, 5, 2]]) for (let y = cy - ry - 1; y <= cy + ry + 1; y++) for (let x = cx - rx - 2; x <= cx + rx + 2; x++) {
+          const d = Math.hypot((x - cx) / rx, (y - cy) / ry) * (1 + .15 * Math.sin(x * 1.3 + y * .7)); if (d < 1) P_(x, y, d > .75 ? "#dfe8f0" : hash(x, y, 129) < .1 ? "#c8d8e6" : "#f4f8fb"); } });
+      // Parqueadero abajo: carros, la taquilla, la talanquera y los guardaparques.
+      [[100, 196, 3], [124, 196, 0], [68, 216, 0], [92, 216, 2], [116, 216, 1], [138, 216, 3], [80, 236, 1], [112, 236, 2]].forEach(([x, y, v]) => A.spr(S.carroP(v), x, y));
+      const taq = A.spr(S.taquilla(), 66, 184); A.spr(S.talanquera(), 64, 170);
+      A.act({ tipo: "guardaparques", lista: [[taq.x + (taq.x > ANCHO / 2 ? 15 : 10), taq.y + 12, "ventana"], [A.X(98), A.Y(182)], [A.X(70), A.Y(176)]], y0: A.Y(160), y1: A.Y(210) });
+      A.spr(S.letreroParque(), 98, 168);
+      // Cafecito con mesas afuera, gente tomando algo caliente y humo de la chimenea.
+      const cafe = A.spr(S.cafeNevado(), 110, 50);
+      A.act({ tipo: "humo", x: A.X(142), y: A.Y(48), col: "#e6e3de" });
+      for (const [x, y] of [[100, 90], [130, 92]]) A.spr(S.mesaCena(1), x, y);
+      A.act({ tipo: "sentados", lista: [[A.X(102), A.Y(101), 1], [A.X(120), A.Y(101), -1], [A.X(132), A.Y(103), 1]], y0: A.Y(80), y1: A.Y(115) });
+      A.act({ tipo: "vapor", pts: A.pts([[110, 92], [140, 94]]) });
+      // Decoración natural: troncos como banquitas, rocas, arbustos y una apacheta.
+      A.spr(S.tronco(), 150, 124); A.spr(S.tronco(), 80, 128); A.spr(S.tocon(), 172, 130); A.spr(S.apacheta(), 176, 70);
+      for (const [x, y] of [[72, 60], [96, 116], [160, 176], [184, 196], [16, 120], [14, 228]]) A.spr(S.roca(0), x, y);
+      A.act({ tipo: "mirones", pts: A.pts([[154, 128], [162, 128]]) });
+      A.act({ tipo: "conejo", lista: [[A.X(176), A.Y(160)], [A.X(16), A.Y(200)]] });
+      A.act({ tipo: "venado", lista: [[A.X(170), A.Y(98), -1]].map(([x, y, d]) => [x, y, A.X(1) > A.X(0) ? d : -d]) });
+      A.act({ tipo: "colibri", x: A.X(84), y: A.Y(80), r: 12, n: 1 });
+      A.act({ tipo: "condor", ...A.rect(0, 40, 192, 10), o: 0 });
+      A.act({ tipo: "nieve", ...A.rect(0, -40, 192, 300), n: 10 });
+      A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 3, al: .3 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 2, v: 3, off: 20, col: "#ffffff", al: .3 });
     } },
   hacienda: { base: "pasto", camino: "tierra", luz: "tarde", relleno: [[r => S.flores(r() * 4 | 0), .1], [() => S.platano(), .05], [() => S.frutal(), .04]],
     poner(A) {
@@ -2557,6 +2600,11 @@ Object.assign(ACT, {
       F.pxA(x - 2, y, 6, 1, "#000000", .25); persona(F, x, y, { pelo: ["#1e1510", "#4a2a1a"][i % 2], piel: ["#c99a6e", "#f0c49a", "#9a6a44"][i % 3], ropa: "#f4f1ea", mujer: false, paso });
       F.px(x - 2, y - 6, 1, 4, "#1e1e22"); F.px(x + 2, y - 6, 1, 4, "#1e1e22"); F.px(x, y - 6, 1, 1, "#1e1e22"); F.px(x - 2, y - 2, 5, 1, "#1e1e22");
       const bx = x + d * 3; F.px(bx - 1, y - 7, 4, 1, "#cfd4d8"); if (ida) { F.px(bx, y - 9, 1, 2, "#e8f0f4"); F.px(bx + 1, y - 8, 1, 1, "#a8323c"); } }); },
+  // Guardaparques de uniforme: uno en la ventanilla de la taquilla y otros que saludan o revisan las boletas.
+  guardaparques(a, t, F) { a.lista.forEach(([x, y, modo], i) => { if (modo === "ventana") { F.px(x - 1, y - 3, 3, 2, "#2a1d16"); F.px(x - 1, y - 1, 3, 2, "#c99a6e"); F.px(x - 2, y + 1, 5, 2, "#6e6a3a"); return; }
+      const saluda = Math.sin(t * 1.4 + i * 2) > .5, mira = Math.floor(t * .5 + i) % 2;
+      persona(F, x, y, { pelo: "#2a1d16", piel: ["#c99a6e", "#9a6a44"][i % 2], ropa: "#6e6a3a", mujer: i % 2 === 1, paso: 0 }); F.px(x - 2, y - 11, 5, 1, "#4a4a2a"); F.px(x - 1, y - 12, 3, 1, "#4a4a2a");
+      F.px(x - 2, y - 5, 5, 1, "#e07a2a"); if (saluda) F.px(x + 3, y - 9, 1, 3, "#c99a6e"); else if (mira) F.px(x + 3, y - 6, 2, 2, "#f1ece4"); }); },
   // Rover lunar de seis ruedas que va y viene despacio, con su antenita y huellas de llanta detrás.
   rover(a, t, F) { const per = 26, u = ((t + a.o) % per) / per, ida = u < .5, f = ida ? u * 2 : 2 - u * 2, x = Math.round(a.x + f * a.r), y = a.y, d = ida ? 1 : -1;
     for (let k = 0; k < 14; k++) { const xx = a.x + k * a.r / 14; F.pxA(xx, y + 2, 2, 1, "#4a2e24", .35); F.pxA(xx, y - 2, 2, 1, "#4a2e24", .35); }
