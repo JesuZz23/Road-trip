@@ -2148,19 +2148,31 @@ const ESCENAS = {
   valleTumbas: { base: "arenaVolcanica", camino: "trocha", luz: "frio", relleno: [[() => S.roca(0), .1], [r => S.rocaRojiza(1), .04]],
     poner(A) {
       A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
-        // La Olleta: cono rojizo con su cráter, en la esquina de arriba.
-        for (let y = 48; y < 136; y++) for (let x = 104; x < 192; x++) { const d = Math.hypot(x - 168, (y - 84) * 1.2);
-          if (d < 10) P_(x, y, "#2a1e1a"); else if (d < 14) P_(x, y, y < 84 ? "#5a3a2e" : "#9a644a"); else if (d < 44) { const v = hash(x >> 1, y >> 1, 119); P_(x, y, d < 30 ? (v < .5 ? "#7a4a36" : "#8a5640") : (v < .5 ? "#6e5a4e" : "#7a6658")); }
-          if (d >= 14 && d < 44 && (Math.atan2(y - 84, x - 168) * 6 | 0) % 2 === 0 && hash(x, y, 120) < .25) P_(x, y, "#5a3a2e"); } });
+        // La Olleta vista de lado al fondo: cono truncado en capas de ceniza (rojizo, ocre, gris), cárcavas que bajan, borde del cráter arriba.
+        const OX = 172, YT = 58, YB = 94;
+        for (let y = YT; y <= YB; y++) { const h = (y - YT) / (YB - YT), w = 9 + h * 30 + Math.sin(y * .9) * .6;
+          for (let x = Math.round(OX - w); x <= Math.round(OX + w); x++) { const f = (x - OX) / w, q = hash(x >> 1, y, 131);
+            const banda = Math.floor(h * 6 + Math.sin(x * .25) * .35), c = ["#9a6448", "#b07a54", "#8e6a58", "#a08470", "#7e6a5e", "#867466", "#7a6a60"][Math.min(6, banda)];
+            const carcava = h > .15 && Math.abs(((f * (1 + h * .4)) * 6 + 60) % 1 - .5) < .05, sombra = f > .35 + q * .1, luz = f < -.55 + q * .1;
+            P_(x, y, y === YT ? "#5a3a2e" : y === YT + 1 ? "#c8a888" : carcava ? "#5e463c" : sombra ? "#6a5246" : luz ? "#c09a7a" : c); } }
+        for (let y = YB + 1; y <= YB + 4; y++) for (let x = OX - 42; x <= OX + 42; x++) if (hash(x, y, 134) < .5 - (y - YB) * .11) P_(x, y, hash(x, y, 135) < .5 ? "#7a6a60" : "#6a5a50");
+        // Borde del glaciar del Ruiz asomándose en la esquina y parchecitos de nieve.
+        for (const [cx, cy, rx, ry] of [[186, 34, 16, 8], [164, 26, 10, 4], [120, 60, 6, 2], [60, 120, 5, 2], [150, 130, 7, 3], [30, 190, 6, 2], [100, 238, 6, 2]]) for (let y = cy - ry - 1; y <= cy + ry + 1; y++) for (let x = cx - rx - 2; x <= cx + rx + 2; x++) {
+          const d = Math.hypot((x - cx) / rx, (y - cy) / ry) * (1 + .15 * Math.sin(x * 1.3 + y * .7)); if (d < 1) P_(x, y, d > .75 ? "#dfe8f0" : hash(x, y, 129) < .1 ? "#c8d8e6" : "#f4f8fb"); } });
       for (const [x, y, v] of [[72, 150, 0], [96, 158, 1], [76, 176, 1], [104, 182, 0], [126, 168, 0], [150, 196, 1], [120, 214, 0], [90, 230, 1]]) A.spr(S.losa(v), x, y);
       A.spr(S.apacheta(), 140, 140); A.spr(S.apacheta(), 70, 206);
       for (const [x, y] of [[80, 110], [124, 120], [170, 150], [176, 236], [14, 200], [16, 130]]) A.spr(S.roca(0), x, y);
       A.act({ tipo: "condor", ...A.rect(0, 40, 192, 10), o: 110 });
       A.act({ tipo: "conejo", lista: [[A.X(160), A.Y(226)]] });
       A.act({ tipo: "lagartija", lista: [[A.X(100), A.Y(160)], [A.X(124), A.Y(216)]] });
-      A.act({ tipo: "humo", x: A.X(168), y: A.Y(80), col: "#cfc8c0" });
+      A.act({ tipo: "humo", x: A.X(172), y: A.Y(57), col: "#cfc8c0" });
+      A.act({ tipo: "vapor", pts: A.pts([[140, 110], [150, 100], [60, 150]]) });
+      A.spr(S.letreroParque(), 96, 196);
+      A.act({ tipo: "posando", lista: [[A.X(84), A.Y(134), 1], [A.X(130), A.Y(150), -1], [A.X(110), A.Y(226), 1]] });
+      A.act({ tipo: "aguilas", x: A.X(110), y: A.Y(100), r: 34, n: 2 });
+      A.act({ tipo: "nieve", ...A.rect(0, 20, 192, 230), n: 12 });
       A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 5, al: .45 });
-      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 3, off: 10, col: "#ffffff", al: .35 });
+      A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 5, v: 3, off: 10, col: "#ffffff", al: .4 });
     } },
   // Cena romántica en el restaurante junto al río: piso de madera fina, barra de donde salen la comida y los tragos, meseros,
   // mesitas con velas y otras parejas, músicos tocando y cantando a un lado, camino de pétalos hasta nuestra mesa, luz cálida y tenue.
@@ -2810,6 +2822,13 @@ Object.assign(ACT, {
     F.px(x - 3, y - 8, 7, 7, "#f1f1ee"); F.px(x - 2, y - 9, 5, 1, "#f1f1ee"); F.px(x - 3, y - 2, 7, 1, "#cfd0cc"); F.px(x - 2, y - 7, 5, 3, "#2f9aa0");
     const ojo = Math.floor(t * 1.3) % 6 === 0; F.px(x + d - (ojo ? 0 : 0), y - 6, ojo ? 2 : 1, ojo ? 1 : 2, "#c8fff6"); F.px(x, y - 11, 1, 2, "#8a8f99"); F.px(x, y - 12, 1, 1, Math.floor(t * 2) % 2 ? "#e0403a" : "#ff8a7a");
     const alza = para ? 2 : 0; F.px(x + d * 4 - (d < 0 ? 1 : 0), y - 5 - alza, 2, 1, "#cfd0cc"); F.px(x + d * 5 - (d < 0 ? 1 : 0), y - 7 - alza, 2, 2, "#b8603a"); F.px(x + d * 5 - (d < 0 ? 1 : 0), y - 9 - alza, 2, 2, "#4aa83a"); F.px(x + d * 5 + (d < 0 ? 0 : 1) - (d < 0 ? 1 : 0), y - 10 - alza, 1, 1, "#ef6f8f"); },
+  // Gente tomándose fotos: uno sostiene el celular (con su flash) y el otro posa haciendo la V o abriendo los brazos.
+  posando(a, t, F) { const ROPA = ["#d8442a", "#2f6fb0", "#e8b030", "#3f8a4a", "#8a5a9e", "#e07a2a"], PIEL = ["#f0c49a", "#c99a6e", "#9a6a44"];
+    a.lista.forEach(([x, y, d], i) => { const pose = Math.floor(t * .5 + i) % 2, flash = (t * .5 + i) % 1 < .06, fx = x + d * 7;
+      const cuerpo = (cx, c, p) => { F.pxA(cx - 2, y, 5, 1, "#2e2a20", .25); F.px(cx - 1, y - 2, 1, 2, "#2a2a30"); F.px(cx + 1, y - 2, 1, 2, "#2a2a30"); F.px(cx - 1, y - 6, 3, 4, c); F.px(cx, y - 8, 2, 2, p); F.px(cx - 1, y - 9, 3, 1, "#2a1d16"); };
+      cuerpo(x, ROPA[i * 2 % 6], PIEL[i % 3]); F.px(x + d * 2 - (d < 0 ? 1 : 0), y - 7, 2, 1, PIEL[i % 3]); F.px(x + d * 3 - (d < 0 ? 0 : 0), y - 8, 1, 2, "#2a2a2e"); if (flash) F.luz(x + d * 3, y - 8, 3, 1, "#ffffff", .9);
+      cuerpo(fx, ROPA[(i * 2 + 1) % 6], PIEL[(i + 1) % 3]);
+      if (pose) { F.px(fx - 2, y - 9, 1, 3, PIEL[(i + 1) % 3]); F.px(fx + 2, y - 9, 1, 3, PIEL[(i + 1) % 3]); } else { F.px(fx + 2, y - 10, 1, 4, PIEL[(i + 1) % 3]); F.px(fx + 1, y - 11, 1, 1, PIEL[(i + 1) % 3]); F.px(fx + 3, y - 11, 1, 1, PIEL[(i + 1) % 3]); } }); },
   // Conejos del páramo: saltitos cortos y pausas.
   conejo(a, t, F) { a.lista.forEach(([x0, y0], i) => { const ph = (t * .5 + i * .37) % 1, salto = ph > .7 ? Math.sin((ph - .7) / .3 * Math.PI) * 3 : 0, x = Math.round(x0 + Math.sin(t * .1 + i) * 8), y = Math.round(y0 - salto);
       F.pxA(x - 2, y0 + 1, 5, 1, "#2e2a20", .2); F.px(x - 2, y - 3, 4, 3, "#8a7a62"); F.px(x + 1, y - 5, 2, 2, "#8a7a62"); F.px(x + 1, y - 7, 1, 2, "#6e604c"); F.px(x - 3, y - 2, 1, 1, "#e8e2d4"); }); },
