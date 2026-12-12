@@ -1131,6 +1131,12 @@ const S = {
   // Telescopio sobre trípode.
   telescopio: () => hazSprite("telescopio", 10, 12, ({ R, L, P }) => { L(5, 6, 1, 11, "#5a5f69"); L(5, 6, 9, 11, "#5a5f69"); L(5, 6, 5, 11, "#5a5f69");
     L(1, 6, 8, 1, "#f1f1ee"); L(1, 7, 8, 2, "#cfd0cc"); P(9, 1, "#2a2a2e"); P(0, 7, "#7fd0ff"); }),
+  // Asoleadora blanca de piscina.
+  asoleadora: () => hazSprite("asoleadora", 8, 12, ({ R, P }) => { R(1, 11, 7, 1, "rgba(0,0,0,.2)"); R(1, 3, 6, 8, "#f1ece4"); R(1, 0, 6, 3, "#dcd6cc"); for (let y = 4; y < 11; y += 2) R(1, y, 6, 1, "#e0d8ca"); P(1, 11, "#8a8f99"); P(6, 11, "#8a8f99"); }),
+  // Manta de picnic a cuadros con canasta, vino y frutas.
+  mantaPicnic: () => hazSprite("mantaPicnic", 22, 14, ({ R, P }) => { R(1, 13, 21, 1, "rgba(0,0,0,.18)");
+    for (let y = 0; y < 13; y++) for (let x = 0; x < 22; x++) P(x, y, ((x >> 2) + (y >> 2)) % 2 ? "#f1ece4" : "#d8443a");
+    R(14, 3, 6, 4, "#a8763c"); R(14, 2, 6, 1, "#7a5228"); R(15, 1, 4, 1, "#7a5228"); R(4, 4, 1, 4, "#5a1e2a"); P(4, 3, "#2a2a2e"); P(7, 8, "#e0405a"); P(8, 8, "#f2a33c"); P(8, 9, "#6aba4a"); }),
   // Antena parabólica del campamento.
   antena: () => hazSprite("antena", 10, 14, ({ R, P, O }) => { R(4, 7, 1, 7, "#8a8f99"); R(2, 13, 5, 1, "#5a5f69"); O(5, 4, 4, 3, "#e8e8e4"); O(5, 4, 2, 1, "#cfd0cc"); P(5, 4, "#2a2a2e"); P(8, 1, "#e0403a"); }),
   // Bandera clavada en la arena con un corazón.
@@ -2249,16 +2255,50 @@ const ESCENAS = {
       A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 3, al: .3 });
       A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 2, v: 3, off: 20, col: "#ffffff", al: .3 });
     } },
-  hacienda: { base: "pasto", camino: "tierra", luz: "tarde", relleno: [[r => S.flores(r() * 4 | 0), .1], [() => S.platano(), .05], [() => S.frutal(), .04]],
+  // Hacienda Adrenalina (vereda Cordoncillo, Santa Bárbara): arriba de la montaña con vista de 360° sobre el cañón del Cauca y La Pintada.
+  // Llegamos al atardecer: a la derecha el valle con sus filos en capas, el río brillando abajo y las lucecitas del pueblo;
+  // piscina infinita al borde con jacuzzi, asoleadoras, faroles que se prenden, manta de picnic, vaquitas con garcitas, parapentes.
+  hacienda: { base: "prado", camino: "tierra", luz: "tarde", relleno: [[r => S.mataFlor(r() * 4 | 0), .05], [r => S.flores(r() * 8 | 0), .05], [() => S.helecho(), .02]],
     poner(A) {
-      A.spr(S.hacienda(), 72, 94); A.suelo(5, 9, 9, 12, "piedra"); A.suelo(6, 10, 8, 11, "agua");
-      A.suelo(10, 10, 11, 15, "dosel"); A.suelo(9, 13, 9, 15, "dosel"); A.suelo(0, 0, 1, 3, "dosel");
-      A.spr(S.palma(), 162, 40); A.spr(S.palma(), 140, 150); A.vacas([{ esp: "caballo", x: 100, y: 234, modo: "camina", r: 14, col: 0 }, { esp: "caballo", x: 122, y: 244, modo: "come", col: 1 }]);
-      A.gato(A.spr(S.frutal(), 130, 60)); A.perro(120, 140, 18, "#a5703f"); A.spr(S.platano(), 66, 70); A.spr(S.platano(), 150, 140); A.spr(S.frutal(), 66, 214);
-      A.spr(S.arbol(1), 6, 40); A.spr(S.arbol(0), 6, 140); A.spr(S.pino(), 8, 214);
-      A.act({ tipo: "brillos", pts: A.puntosDe("agua", 10) }); A.act({ tipo: "pajaros", y: A.Y(30), n: 3, v: 8, off: 60 });
-      A.act({ tipo: "mariposas", x: A.X(140), y: A.Y(110), r: 20, n: 3, o: 4, cols: ["#f4d35e", "#ef6f8f"] });
-      A.act({ tipo: "palomas", pts: A.pts([[70, 140], [80, 150], [64, 160], [150, 120], [160, 128]]), col: "#a5703f", cabeza: "#8a5a32", cresta: true }); A.act({ tipo: "colibri", x: A.X(150), y: A.Y(80), r: 16, n: 1 });
+      A.suelo(8, 3, 11, 15, "cielo"); A.suelo(5, 7, 7, 9, "laja");
+      A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
+        // Cielo del atardecer en franjas: lavanda arriba, rosado y durazno cerca del sol.
+        const cielo = ["#9a86b8", "#a88cb6", "#bc92b0", "#d49ca8", "#e8a89c", "#f4b890", "#fac888"];
+        for (let y = 48; y < 128; y++) for (let x = 128; x < 192; x++) P_(x, y, cielo[Math.min(6, (y - 48) / 12 | 0)]);
+        for (let y = 100; y < 136; y++) for (let x = 150; x < 192; x++) { const d = Math.hypot(x - 170, (y - 120) * 1.6); if (d < 5) P_(x, y, "#fff6d6"); else if (d < 8) P_(x, y, "#ffe9a8"); else if (d < 12) P_(x, y, "#ffcf7a"); }
+        // Filos de montaña en capas, de lejos (morado) a cerca (verde oscuro).
+        const capas = [[124, 6, .07, "#9a7aa8"], [140, 8, .09, "#7e6a9a"], [158, 9, .11, "#5e6a86"], [180, 8, .13, "#4a6a5e"]];
+        for (const [base, amp, f, c] of capas) for (let x = 128; x < 192; x++) { const top = base - Math.round(amp * Math.abs(Math.sin(x * f + base)) + 3 * Math.sin(x * .3 + base)); for (let y = top; y < 256; y++) P_(x, y, c); }
+        // Fondo del valle con el río Cauca brillando y las lucecitas de La Pintada.
+        for (let y = 184; y < 222; y++) for (let x = 128; x < 192; x++) if (y >= 189 + Math.round(3 * Math.sin(x * .17) + 2 * Math.sin(x * .41))) P_(x, y, hash(x >> 1, y >> 1, 141) < .5 ? "#5a7a4a" : "#668650");
+        for (let y = 190; y < 224; y++) { const cx = 160 + Math.sin(y * .22) * 14; for (let x = Math.round(cx - 2); x <= Math.round(cx + 2); x++) P_(x, y, Math.abs(x - cx) < 1 ? "#ffe0a0" : "#e8a070"); }
+        for (const [x, y] of [[140, 206], [144, 210], [147, 204], [176, 200], [180, 212], [150, 216]]) P_(x, y, "#ffe9a8");
+        for (let y = 222; y < 256; y++) for (let x = 128; x < 192; x++) { const top = 222 + Math.round(4 * Math.sin(x * .2)); if (y >= top) P_(x, y, hash(x >> 1, y >> 1, 142) < .5 ? "#2e4a2e" : "#365634"); }
+        // Baranda de madera al borde del filo.
+        for (let y = 48; y < 256; y++) P_(128, y, y % 8 < 2 ? "#3a2e26" : "#6b5442");
+        // Piscina infinita: el borde de la derecha se pierde en la vista; jacuzzi redondo al lado.
+        for (let y = 118; y < 144; y++) for (let x = 90; x < 127; x++) { const borde = x < 92 || y < 120 || y > 141;
+          P_(x, y, borde ? "#e8e0d0" : x > 124 ? "#9ad8e8" : hash(x, y, 143) < .06 ? "#c8f0ff" : ((x + y) % 7 === 0 ? "#4ab0d0" : "#3a9ac0")); }
+        for (let y = 120; y < 142; y++) P_(127, y, "#cfeef8");
+        for (let y = 118; y < 140; y++) for (let x = 70; x < 90; x++) { const d = Math.hypot(x - 80, (y - 128) * 1.3); if (d < 9) P_(x, y, d > 7.5 ? "#e8e0d0" : hash(x, y, 144) < .12 ? "#e8fbff" : "#5ac0d8"); }
+      });
+      A.spr(S.hacienda(), 74, 58);
+      A.act({ tipo: "brillos", pts: A.pts([[100, 126], [112, 132], [120, 124], [96, 138], [80, 128]]), col: "#ffffff" });
+      A.act({ tipo: "banistas", pts: A.pts([[104, 130], [110, 132], [78, 128], [84, 130]]) });
+      A.act({ tipo: "vapor", pts: A.pts([[78, 124], [84, 126]]) });
+      for (const x of [94, 104, 114]) A.spr(S.asoleadora(), x, 146);
+      for (const [x, y] of [[70, 112], [126, 112], [70, 148]]) { A.spr(S.farolPueblo(), x, y); A.luz(x + 2, y + 2, 12, "#ffd38a"); }
+      A.spr(S.mantaPicnic(), 82, 178);
+      A.act({ tipo: "sentados", lista: [[A.X(86), A.Y(186), 1], [A.X(100), A.Y(186), -1]], y0: A.Y(170), y1: A.Y(200) });
+      A.vacas([{ x: 82, y: 220, modo: "come", col: 0, ubre: true }, { x: 108, y: 236, modo: "echada", col: 2 }, { esp: "caballo", x: 118, y: 212, modo: "camina", r: 8, col: 1 }]);
+      A.act({ tipo: "palomas", pts: A.pts([[90, 226], [96, 230], [112, 240]]), col: "#f1ece4", cabeza: "#f1ece4" });
+      A.spr(S.arbolGrande(0), 0, 40); A.spr(S.arbolOrq(1), 4, 110); A.spr(S.arbolGrande(1), 2, 190); A.spr(S.arbolOrq(0), 100, 24);
+      A.gato(A.spr(S.frutal(), 66, 196)); A.perro(108, 100, 16, "#a5703f"); A.spr(S.platano(), 112, 160); A.spr(S.bromelia(0), 70, 100);
+      A.act({ tipo: "parapentes", lista: [[150, 70, "#e0405a"], [176, 92, "#f2c43c"], [140, 150, "#3b8fd0"]].map(([x, y, c]) => [A.X(x), A.Y(y), c]) });
+      A.act({ tipo: "pajaros", y: A.Y(80), n: 4, v: 6, off: 30, col: "#3a2848" });
+      A.act({ tipo: "mariposas", x: A.X(96), y: A.Y(170), r: 22, n: 4, o: 4, cols: ["#f4d35e", "#ef6f8f", "#9b7fd0"] });
+      A.act({ tipo: "colibri", x: A.X(72), y: A.Y(96), r: 12, n: 1 });
+      A.act({ tipo: "nubes", ...A.rect(128, 50, 64, 80), n: 2, v: 3, off: 13, col: "#ffd7c8", al: .8, clip: A.rect(129, 48, 63, 208) });
     } },
   hogar: { base: "anden", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
@@ -2829,6 +2869,10 @@ Object.assign(ACT, {
       cuerpo(x, ROPA[i * 2 % 6], PIEL[i % 3]); F.px(x + d * 2 - (d < 0 ? 1 : 0), y - 7, 2, 1, PIEL[i % 3]); F.px(x + d * 3 - (d < 0 ? 0 : 0), y - 8, 1, 2, "#2a2a2e"); if (flash) F.luz(x + d * 3, y - 8, 3, 1, "#ffffff", .9);
       cuerpo(fx, ROPA[(i * 2 + 1) % 6], PIEL[(i + 1) % 3]);
       if (pose) { F.px(fx - 2, y - 9, 1, 3, PIEL[(i + 1) % 3]); F.px(fx + 2, y - 9, 1, 3, PIEL[(i + 1) % 3]); } else { F.px(fx + 2, y - 10, 1, 4, PIEL[(i + 1) % 3]); F.px(fx + 1, y - 11, 1, 1, PIEL[(i + 1) % 3]); F.px(fx + 3, y - 11, 1, 1, PIEL[(i + 1) % 3]); } }); },
+  // Parapentes de colores planeando sobre el valle.
+  parapentes(a, t, F) { a.lista.forEach(([x0, y0, c], i) => { const x = Math.round(x0 + Math.sin(t * .15 + i * 2) * 10), y = Math.round(y0 + Math.sin(t * .23 + i) * 4);
+      F.px(x - 4, y, 9, 1, c); F.px(x - 3, y - 1, 7, 1, c); F.px(x - 5, y + 1, 2, 1, c); F.px(x + 4, y + 1, 2, 1, c); F.px(x - 1, y - 1, 1, 1, "#f1ece4");
+      F.pxA(x - 3, y + 2, 1, 3, "#2a2a2e", .4); F.pxA(x + 3, y + 2, 1, 3, "#2a2a2e", .4); F.px(x, y + 5, 1, 2, "#2a2a30"); }); },
   // Conejos del páramo: saltitos cortos y pausas.
   conejo(a, t, F) { a.lista.forEach(([x0, y0], i) => { const ph = (t * .5 + i * .37) % 1, salto = ph > .7 ? Math.sin((ph - .7) / .3 * Math.PI) * 3 : 0, x = Math.round(x0 + Math.sin(t * .1 + i) * 8), y = Math.round(y0 - salto);
       F.pxA(x - 2, y0 + 1, 5, 1, "#2e2a20", .2); F.px(x - 2, y - 3, 4, 3, "#8a7a62"); F.px(x + 1, y - 5, 2, 2, "#8a7a62"); F.px(x + 1, y - 7, 1, 2, "#6e604c"); F.px(x - 3, y - 2, 1, 1, "#e8e2d4"); }); },
