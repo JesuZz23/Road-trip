@@ -1069,6 +1069,16 @@ const S = {
   cojin: v => hazSprite("cojin" + v % 2, 14, 8, ({ O, P }) => { O(7, 5, 6, 2, "#2e5a26"); O(7, 4, 6, 2, v % 2 ? "#5a9e3e" : "#4a8a34"); O(6, 3, 4, 1, "#7ab850");
     for (const [x, y] of [[3, 4], [6, 3], [9, 4], [11, 5], [5, 5], [8, 2]]) P(x, y, "#9ad06a"); }),
   // Letrero de madera del parque con su techito.
+  // Siete cueros (Polylepis): arbolito torcido de corteza rojiza que se pela en láminas y copa de hojitas oscuras.
+  sieteCueros: v => hazSprite("sieteC" + v % 2, 20, 22, ({ R, O, P, L }) => { R(4, 21, 12, 1, "rgba(46,40,30,.25)");
+    L(10, 21, 9, 13, "#8a3e26"); L(11, 21, 10, 13, "#a8553a"); L(9, 15, 5, 10, "#8a3e26"); L(10, 14, 14, 9, "#a8553a"); if (v % 2) L(10, 17, 15, 13, "#8a3e26");
+    P(10, 18, "#d08a62"); P(9, 16, "#d08a62"); P(11, 20, "#c87a54");
+    O(5, 9, 4, 3, "#2a4a28"); O(14, 8, 5, 3, "#2a4a28"); O(10, 5, 5, 4, "#2f5a2c"); O(5, 8, 3, 2, "#3e6e38"); O(14, 7, 4, 2, "#3e6e38"); O(10, 4, 4, 2, "#4a7e40");
+    for (const [x, y] of [[8, 3], [13, 5], [4, 7], [16, 6], [11, 2]]) P(x, y, "#6a9a52"); }),
+  // Puya: roseta espinosa y su espiga alta de flores verde azuladas.
+  puya: v => hazSprite("puya" + v % 2, 11, 20, ({ R, P, L }) => { R(1, 19, 9, 1, "rgba(46,40,30,.25)"); const h = v % 2 ? 6 : 2;
+    for (const [x0, x1] of [[5, 0], [5, 10], [5, 2], [5, 8], [5, 4], [5, 6]]) L(x0, 19, x1, 15, x0 === x1 ? "#7a8a50" : "#8a9a5a");
+    L(5, 18, 5, h, "#6a6a3a"); for (let y = h; y < 15; y++) { const w = y < h + 2 || y > 13 ? 0 : 1; R(5 - w, y, 2 * w + 1, 1, y % 2 ? "#4a8a7a" : "#6ab0a0"); if (y % 3 === 0) P(5 + (y % 2 ? 2 : -2), y, "#c8e0b0"); } }),
   letreroParque: () => hazSprite("letreroParque", 20, 18, ({ R, P }) => { R(0, 0, 20, 2, "#5e3c20"); R(2, 8, 2, 10, "#5e3c20"); R(16, 8, 2, 10, "#5e3c20"); R(1, 2, 18, 7, "#3f6a3a");
     R(1, 2, 18, 1, "#5a8a50"); for (let x = 3; x < 17; x++) if ((x * 3) % 5 > 1) P(x, 4, "#f1ece4"); for (let x = 5; x < 15; x++) if ((x * 7) % 4 > 0) P(x, 6, "#f1ece4"); }),
   // Refugio de Arenales con cafetería: muros de piedra, techo verde, ventanas y letrero; afuera, mesitas.
@@ -2045,10 +2055,18 @@ const ESCENAS = {
         for (const [cx, cy, rx, ry] of CHARCAS) for (let y = cy - ry - 1; y <= cy + ry + 1; y++) for (let x = cx - rx - 2; x <= cx + rx + 2; x++) { const d = Math.hypot((x - cx) / rx, (y - cy) / ry) * (1 + .1 * Math.sin(x * .7 + y));
           if (d < 1) P_(x, y, d > .8 ? "#3f6a80" : hash(x, y, 118) < .1 ? "#c8dce6" : "#5f8fa8"); else if (d < 1.3) P_(x, y, "#4a8a34"); } });
       A.spr(S.letreroParque(), 68, 52);
+      for (const [x, y, v] of [[118, 50, 1], [172, 30, 0], [6, 148, 1], [168, 196, 1], [148, 218, 0]]) A.spr(S.sieteCueros(v), x, y);
+      for (const [x, y, v] of [[96, 66, 0], [184, 108, 1], [12, 196, 0], [80, 150, 1], [120, 222, 1]]) A.spr(S.puya(v), x, y);
+      for (const [x, y, v] of [[156, 80, 0], [100, 108, 1], [186, 150, 2], [70, 186, 3], [128, 184, 1], [20, 100, 0]]) A.spr(S.mataFlor(v), x, y);
+      for (const [x, y, v] of [[126, 80, 0], [176, 112, 1], [86, 210, 1]]) A.spr(S.bromelia(v), x, y);
+      A.act({ tipo: "patos", x: A.X(140), y: A.Y(92), rx: 6, ry: 2, n: 2 });
+      A.act({ tipo: "danta", lista: [[A.X(150), A.Y(192), 1]] });
+      A.act({ tipo: "oso", x: A.X(152), y: A.Y(64) });
+      A.act({ tipo: "periquitos", y: A.Y(70), n: 6, off: 0 });
       A.act({ tipo: "corriente", pts: A.pts(HILO), vel: 9, n: 8 }); A.act({ tipo: "brillos", pts: A.pts([[138, 92], [144, 90], [110, 200], [172, 166]]), col: "#e8f4ff" });
       A.act({ tipo: "venado", lista: [[A.X(150), A.Y(130), 1], [A.X(176), A.Y(230), -1]].map(([x, y, d]) => [x, y, A.X(1) > A.X(0) ? d : -d]) });
       A.act({ tipo: "conejo", lista: [[A.X(16), A.Y(120)], [A.X(96), A.Y(232)]] });
-      A.act({ tipo: "colibri", x: A.X(96), y: A.Y(80), r: 14, n: 1 });
+      A.act({ tipo: "colibri", x: A.X(96), y: A.Y(80), r: 14, n: 1 }); A.act({ tipo: "colibri", x: A.X(80), y: A.Y(140), r: 12, n: 1 });
       A.act({ tipo: "aguilas", x: A.X(130), y: A.Y(150), r: 30, n: 1 });
       A.act({ tipo: "neblina", ...A.rect(0, 30, 192, 220), n: 5, al: .42 });
       A.act({ tipo: "nubes", ...A.rect(0, 20, 192, 220), n: 3, v: 3, off: 40, col: "#ffffff", al: .35 });
@@ -2729,6 +2747,19 @@ Object.assign(ACT, {
       for (const lx of [-3, -1, 2, 4]) F.px(x + lx, y - 3, 1, 3, C2);
       const hx = x + d * 5, hy = come ? y - 3 : y - 9; F.px(hx - (d > 0 ? 1 : 1), hy, 3, 2, C); F.px(hx + d, hy + 1, 1, 1, "#2a2220"); F.px(x + d * 4, Math.min(hy, y - 6), 1, Math.abs(hy - (y - 6)) + 1, C);
       if (i % 2 === 0) { F.px(hx - 1, hy - 2, 1, 2, "#d8c9a8"); F.px(hx + 1, hy - 2, 1, 2, "#d8c9a8"); } }); },
+  // Danta de páramo: lenta, lanuda y oscura, con su trompita y el borde blanco del labio; camina y se detiene a comer.
+  danta(a, t, F) { a.lista.forEach(([x0, y, d], i) => { const ph = (t * .08 + i * .5) % 1, x = Math.round(x0 + Math.sin(ph * Math.PI * 2) * 10 * d), dd = Math.cos(ph * Math.PI * 2) * d >= 0 ? 1 : -1, pa = Math.floor(t * 3) % 2, C = "#3a2e2a", C2 = "#2a201e";
+      F.pxA(x - 7, y + 1, 15, 1, "#2e2a20", .25); F.px(x - 6, y - 8, 12, 5, C); F.px(x - 5, y - 9, 10, 1, C); F.px(x - 6, y - 4, 12, 1, C2);
+      for (const lx of [-5, -2, 2, 4]) F.px(x + lx, y - 3, 2, 3 - ((lx > 0) === !!pa ? 1 : 0), C2);
+      F.px(x + dd * 6 - (dd < 0 ? 3 : 0), y - 8, 4, 4, C); F.px(x + dd * 9 - (dd < 0 ? 1 : 0), y - 6, 2, 2, C2); F.px(x + dd * 6 - (dd < 0 ? 3 : 0), y - 5, 3, 1, "#e8e2d4"); F.px(x + dd * 6 + (dd < 0 ? -1 : 1), y - 10, 1, 2, "#e8e2d4"); }); },
+  // Oso de anteojos: negro, con el antifaz claro alrededor de los ojos; se sienta y se asoma entre los arbolitos.
+  oso(a, t, F) { const sube = Math.sin(t * .4) > .3 ? 2 : 0, x = a.x, y = a.y, C = "#1e1a1a";
+    F.pxA(x - 5, y + 1, 11, 1, "#2e2a20", .25); F.px(x - 4, y - 7 - sube, 9, 8 + sube, C); F.px(x - 5, y - 2, 11, 3, C);
+    F.px(x - 3, y - 12 - sube, 7, 5, C); F.px(x - 3, y - 13 - sube, 2, 1, C); F.px(x + 2, y - 13 - sube, 2, 1, C);
+    F.px(x - 2, y - 11 - sube, 2, 2, "#e8d6a8"); F.px(x + 1, y - 11 - sube, 2, 2, "#e8d6a8"); F.px(x - 1, y - 9 - sube, 3, 2, "#c8b088"); F.px(x, y - 9 - sube, 1, 1, C); F.px(x - 2, y - 6 - sube, 5, 2, "#d8c498"); },
+  // Bandada de periquitos de los nevados: verdes, cruzan rápido y en zigzag.
+  periquitos(a, t, F) { const W = ANCHO + 60, x0 = ((t * 30 + a.off) % W) - 30; for (let i = 0; i < a.n; i++) { const x = Math.round(x0 - i * 5 - (i % 2) * 2), y = Math.round(a.y + Math.sin(t * 3 + i) * 2 + (i % 3) * 3), al = Math.floor(t * 9 + i) % 2;
+      F.px(x - 1, y, 3, 2, "#4a9a3a"); F.px(x + 2, y, 1, 1, "#c8a04a"); F.px(x - 2, y + 1, 1, 1, "#2f6a28"); F.px(x - 1, y - al, 1, 1, "#6aba4a"); F.px(x, y - al, 1, 1, "#6aba4a"); } },
   // Conejos del páramo: saltitos cortos y pausas.
   conejo(a, t, F) { a.lista.forEach(([x0, y0], i) => { const ph = (t * .5 + i * .37) % 1, salto = ph > .7 ? Math.sin((ph - .7) / .3 * Math.PI) * 3 : 0, x = Math.round(x0 + Math.sin(t * .1 + i) * 8), y = Math.round(y0 - salto);
       F.pxA(x - 2, y0 + 1, 5, 1, "#2e2a20", .2); F.px(x - 2, y - 3, 4, 3, "#8a7a62"); F.px(x + 1, y - 5, 2, 2, "#8a7a62"); F.px(x + 1, y - 7, 1, 2, "#6e604c"); F.px(x - 3, y - 2, 1, 1, "#e8e2d4"); }); },
