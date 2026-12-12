@@ -2116,8 +2116,14 @@ const ESCENAS = {
     poner(A) {
       A.dibuja((g, M) => { const P_ = (x, y, c) => { g.fillStyle = c; g.fillRect(x, M(y), 1, Math.max(1, M(y + 1) - M(y))); };
         // Cráteres: borde claro, hondo oscuro.
-        for (const [cx, cy, r] of [[150, 140, 12], [96, 82, 8], [172, 220, 9], [120, 236, 6], [76, 176, 5]]) for (let y = cy - r - 2; y <= cy + r + 2; y++) for (let x = cx - r - 3; x <= cx + r + 3; x++) {
-          const d = Math.hypot(x - cx, (y - cy) * 1.4) / r; if (d < .75) P_(x, y, y < cy ? "#3a302a" : "#5a4a40"); else if (d < 1.05) P_(x, y, y < cy ? "#5e4e44" : "#a8907a"); }
+        // Cráteres de luna: cuenco poco hondo, luz desde arriba a la izquierda (pared de adentro en sombra arriba, iluminada abajo),
+        // borde levantado más claro y salpicado de piedritas alrededor.
+        for (const [cx, cy, r] of [[150, 140, 12], [96, 82, 8], [172, 220, 9], [120, 236, 6], [76, 176, 5], [182, 104, 3], [112, 150, 3], [70, 220, 4], [124, 66, 3]])
+          for (let y = cy - r - 3; y <= cy + r + 3; y++) for (let x = cx - r - 3; x <= cx + r + 3; x++) {
+            const dx = x - cx, dy = (y - cy) * 1.7, d = Math.hypot(dx, dy) / r, lado = (dx + dy) / (Math.hypot(dx, dy) || 1);
+            if (d < 1) { const pared = d > .55; P_(x, y, pared && lado < -.3 ? "#4e4844" : pared && lado > .3 ? "#a49c94" : hash(x, y, 77) < .08 ? "#5e5852" : "#77706a"); }
+            else if (d < 1.25) P_(x, y, lado < 0 ? "#b4aca2" : "#625a54");
+            else if (d < 1.9 && hash(x, y, 91) < .07) P_(x, y, "#9a928a"); }
         // Huellas de bota lunar que van del transbordador a las carpas.
         for (let k = 0; k < 18; k++) { const u = k / 18, x = 112 + u * 38 + Math.sin(u * 5) * 6, y = 196 - u * 70; P_(x | 0, y | 0, "#3a2e28"); P_((x | 0) + 1, y | 0, "#3a2e28"); P_((x | 0) + (k % 2 ? 3 : -2), (y | 0) + 1, "#3a2e28"); }
       });
