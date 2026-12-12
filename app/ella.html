@@ -102,10 +102,22 @@
   .escena { position: absolute; left: 50%; top: calc(64px + var(--sat)); transform: translateX(-50%); }
   .escena canvas { display: block; }
   .escena svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-  .escena .nodo { width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 7px; }
+  .escena .nodo { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 6px; }
   .escena .nodo.completo { padding: 2px; }
   .escena .nodo.completo img { left: 2px; top: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 5px; }
   .anim-camara { transition: transform 3.2s cubic-bezier(.6,0,.2,1); }
+  .escena .nodo.oculto { opacity: 0; transform: scale(.3); }
+  .escena .nodo.pop { animation: popNodo .5s cubic-bezier(.2,1.6,.4,1) both; }
+  .escena .nodo.ola { animation: olaNodo .55s ease both; }
+  @keyframes popNodo { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+  @keyframes olaNodo { 0%, 100% { transform: none; } 45% { transform: translateY(-7px) scale(1.14); } }
+  .chispaRuta { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; pointer-events: none; z-index: 3;
+                background: radial-gradient(#fff 0 25%, #ffd36a 45%, rgba(255,211,106,0) 72%); filter: drop-shadow(0 0 6px #ffd36a); }
+  .anilloRuta { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 2px solid #ffd36a; border-radius: 9px; pointer-events: none;
+                animation: anilloRuta .65s ease-out forwards; }
+  @keyframes anilloRuta { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+  .trazo.brilla { animation: brillaTrazo 1.6s ease-in-out 2; }
+  @keyframes brillaTrazo { 50% { filter: drop-shadow(0 0 14px rgba(255,220,120,1)); stroke: #ffe28a; } }
   .trazo { fill: none; stroke: var(--oro); stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(242,193,78,.8)); }
   .pie-premio { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
                 background: linear-gradient(transparent, rgba(20,16,12,.92) 28%); color: #fff; text-align: center;
@@ -428,43 +440,35 @@ const diaCompleto = d => porDia[d].every(completa);
 // =====================================================================
 // Geometría del camino (en unidades; el recorrido completo dibuja la forma final)
 // =====================================================================
+// El 2: arco redondo arriba, cuello que baja en curva suave hasta abajo a la izquierda y base con una onda leve.
+const CURVAS_2 = [
+  [[250, 300], [250, 140], [380, 56], [515, 56]],
+  [[515, 56], [672, 56], [792, 168], [792, 318]],
+  [[792, 318], [792, 470], [690, 582], [560, 702]],
+  [[560, 702], [430, 822], [276, 948], [240, 1072]],
+  [[240, 1072], [430, 1052], [620, 1092], [820, 1062]],
+];
 const RUTA = (() => {
-  const curvas = [
-    [[250, 330], [250, 160], [380, 70], [515, 70]],
-    [[515, 70], [665, 70], [775, 170], [775, 320]],
-    [[775, 320], [775, 440], [710, 530], [610, 640]],
-  ];
   const pts = [];
   const bez = (c, t) => { const u = 1 - t; return [0, 1].map(k => u*u*u*c[0][k] + 3*u*u*t*c[1][k] + 3*u*t*t*c[2][k] + t*t*t*c[3][k]); };
-  curvas.forEach((c, j) => { for (let s = j ? 1 : 0; s <= 80; s++) pts.push(bez(c, s / 80)); });
-  const recta = (a, b, n) => { for (let s = 1; s <= n; s++) pts.push([a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n]); };
-  recta([610, 640], [250, 1080], 140);
-  recta([250, 1080], [800, 1080], 140);
+  CURVAS_2.forEach((c, j) => { for (let s = j ? 1 : 0; s <= 120; s++) pts.push(bez(c, s / 120)); });
   const acum = [0];
   for (let i = 1; i < pts.length; i++) acum.push(acum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   return { pts, acum, total: acum[acum.length - 1] };
 })();
-const D_PATH = "M 250 330 C 250 160 380 70 515 70 C 665 70 775 170 775 320 C 775 440 710 530 610 640 L 250 1080 L 800 1080";
+const D_PATH = "M " + CURVAS_2[0][0].join(" ") + CURVAS_2.map(c => " C " + c.slice(1).map(q => q.join(" ")).join(" ")).join("");
 const FRANJAS_Y = [20, 380, 640, 860, 1040, 1140];   // cinco franjas horizontales, una por día
 const X0 = 150, X1 = 870;                             // ancho útil en unidades
 
-// Cortes del recorrido: dónde entra cada franja (después de la cima, el camino solo baja).
-const CORTES = (() => {
-  let cima = 0; RUTA.pts.forEach((p, i) => { if (p[1] < RUTA.pts[cima][1]) cima = i; });
-  const c = [0];
-  for (const y of FRANJAS_Y.slice(1, -1)) { let i = cima; while (RUTA.pts[i][1] < y) i++; c.push(RUTA.acum[i]); }
-  c.push(RUTA.total);
-  return c;
-})();
 function puntoEn(s) {
   const a = RUTA.acum; let lo = 0, hi = a.length - 1;
   while (hi - lo > 1) { const m = (lo + hi) >> 1; (a[m] < s ? lo = m : hi = m); }
   const t = (s - a[lo]) / ((a[hi] - a[lo]) || 1), p = RUTA.pts[lo], q = RUTA.pts[hi];
   return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 }
-// Posición (en unidades) de cada parada: repartidas a lo largo del tramo de su día.
-const POS = new Array(N);
-porDia.forEach((lista, d) => lista.forEach((i, k) => { POS[i] = puntoEn(CORTES[d] + (k + 0.5) / lista.length * (CORTES[d + 1] - CORTES[d])); }));
+// Posición (en unidades) de cada parada: todas repartidas parejo a lo largo del 2, para que ningún corazón se monte en otro.
+const S_POS = Array.from({ length: N }, (_, i) => (i + 0.5) / N * RUTA.total);
+const POS = S_POS.map(puntoEn);
 
 // =====================================================================
 // Texturas de bloques (8×8, originales, generadas con ruido)
@@ -4434,23 +4438,32 @@ function medidasPremio() {
   const k = Math.min((W - 24) / (X1 - X0), (H - 64 - 230) / (FRANJAS_Y[5] - FRANJAS_Y[0]));
   return { k, w: (X1 - X0) * k, h: (FRANJAS_Y[5] - FRANJAS_Y[0]) * k };
 }
-// Dibuja las cinco franjas juntas en ctx, con origen (ox, oy) y escala k.
-function pintaFranjas(ctx, ox, oy, k, bloque) {
-  const w = (X1 - X0) * k;
-  for (let d = 0; d < 5; d++) {
-    const y0 = (FRANJAS_Y[d] - FRANJAS_Y[0]) * k, hh = (FRANJAS_Y[d + 1] - FRANJAS_Y[d]) * k;
-    const fr = document.createElement("canvas"); fr.width = Math.ceil(w); fr.height = Math.ceil(hh);
-    const u = p => [(p[0] - X0) * k, (p[1] - FRANJAS_Y[0]) * k - y0];
-    const ruta = RUTA.pts.map(u).filter(p => p[1] > -bloque * 3 && p[1] < hh + bloque * 3);
-    pintaMundo(fr, 0, 0, w, hh, d, bloque, ruta, porDia[d].map(i => u(POS[i])), 5000 + d * 77);
-    ctx.drawImage(fr, ox, oy + Math.round(y0));
+// Fondo del final: un collage con la escena de verdad de cada parada (suelo, cosas y luz de su momento del día),
+// en orden de lectura, un poco oscurecido para que el 2 dorado resalte.
+let collageCache = null;
+function pintaFranjas(ctx, ox, oy, k) {
+  const w = Math.round((X1 - X0) * k), h = Math.round((FRANJAS_Y[5] - FRANJAS_Y[0]) * k), clave = w + "x" + h;
+  if (!collageCache || collageCache.clave !== clave) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+    const fotos = []; porDia.forEach((lista, d) => { const pl = planoDia(d), img = pintaPlano(pl); pl.zonas.forEach(z => { fotos[z.i] = { img, z }; }); });
+    const cols = 4, filas = Math.ceil(N / cols), alto = h / filas;
+    for (let f = 0; f < filas; f++) { const ini = f * cols, cuantos = Math.min(cols, N - ini), ancho = w / cuantos;
+      for (let j = 0; j < cuantos; j++) { const { img, z } = fotos[ini + j], zy = z.top * TL, zh = ZH * TL, s2 = Math.max(ancho / ANCHO, alto / zh), sw = ancho / s2, sh = alto / s2;
+        const sx = (ANCHO - sw) / 2, sy = Math.max(zy, Math.min(zy + zh - sh, z.Y - sh * .55));
+        g.drawImage(img, sx, sy, sw, sh, Math.round(j * ancho), Math.round(f * alto), Math.ceil(ancho), Math.ceil(alto)); } }
+    g.fillStyle = "rgba(20,14,10,.28)"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "rgba(20,14,10,.55)"; for (let f = 1; f < filas; f++) g.fillRect(0, Math.round(f * alto), w, 1);
+    for (let f = 0; f < filas; f++) { const cuantos = Math.min(cols, N - f * cols); for (let j = 1; j < cuantos; j++) g.fillRect(Math.round(j * w / cuantos), Math.round(f * alto), 1, Math.ceil(alto)); }
+    const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); g.fillStyle = v; g.fillRect(0, 0, w, h);
+    collageCache = { clave, c };
   }
+  ctx.drawImage(collageCache.c, ox, oy);
 }
 function pintaPremio(animar) {
   const { k, w, h } = medidasPremio(), dpr = Math.min(devicePixelRatio || 1, 3), escena = $("#escena");
   const u = p => [(p[0] - X0) * k, (p[1] - FRANJAS_Y[0]) * k];
   const tmp = document.createElement("canvas"); tmp.width = Math.ceil(w); tmp.height = Math.ceil(h);
-  pintaFranjas(tmp.getContext("2d"), 0, 0, k, Math.max(6, Math.round(w / 40)));
+  pintaFranjas(tmp.getContext("2d"), 0, 0, k);
   const c = document.createElement("canvas"); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
   c.style.width = w + "px"; c.style.height = h + "px";
   const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(tmp, 0, 0, c.width, c.height);
@@ -4483,19 +4496,29 @@ async function irAlPremio(animar) {
   const { k } = medidasPremio(), ult = POS[N - 1];
   escena.style.transformOrigin = `${(ult[0] - X0) * k}px ${(ult[1] - FRANJAS_Y[0]) * k}px`;
   escena.style.transform = "translateX(-50%) scale(3.2)";
-  escena.querySelectorAll(".nodo").forEach(n => { n.style.opacity = 0; n.style.transition = "opacity .5s ease, transform .5s cubic-bezier(.2,1.4,.4,1)"; n.style.transform = "scale(.4)"; });
+  const nodos = [...escena.querySelectorAll(".nodo")]; nodos.forEach(n => n.classList.add("oculto"));
   await espera(500);
   escena.classList.add("anim-camara");
   escena.style.transform = "translateX(-50%) scale(1)";
   await espera(3300);
-  const trazo = $("#trazo");
-  trazo.style.transition = "stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1)";
-  trazo.style.strokeDashoffset = 0;
-  await espera(2600);
-  for (const n of escena.querySelectorAll(".nodo")) { n.style.opacity = 1; n.style.transform = "scale(1)"; await espera(90); }
-  await espera(500);
-  pie.classList.add("on");
   escena.classList.remove("anim-camara");
+  // El trazo dorado se va dibujando con una chispa en la punta; cada corazón aparece con un saltito y un anillo cuando la chispa pasa.
+  const trazo = $("#trazo"), chispa = document.createElement("i"); chispa.className = "chispaRuta"; escena.appendChild(chispa);
+  const u = p => [(p[0] - X0) * k, (p[1] - FRANJAS_Y[0]) * k], DUR = 5200, t0 = performance.now(), suave = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+  let sig = 0;
+  await new Promise(fin => { const paso = ahora => { const a = Math.min(1, (ahora - t0) / DUR), f = suave(a), sAct = f * RUTA.total, [x, y] = u(puntoEn(sAct));
+      trazo.style.strokeDashoffset = 1 - f; chispa.style.left = x + "px"; chispa.style.top = y + "px";
+      while (sig < N && S_POS[sig] <= sAct + 1) { const n = nodos[sig]; n.classList.remove("oculto"); n.classList.add("pop");
+        const an = document.createElement("i"); an.className = "anilloRuta"; an.style.left = n.style.left; an.style.top = n.style.top; escena.appendChild(an); setTimeout(() => an.remove(), 700);
+        try { SON.ui("toque"); } catch (e) {} sig++; }
+      if (a < 1) requestAnimationFrame(paso); else fin(); }; requestAnimationFrame(paso); });
+  chispa.remove();
+  await espera(350);
+  // Ola de corazones de principio a fin y el 2 brilla.
+  trazo.classList.add("brilla");
+  nodos.forEach((n, j) => setTimeout(() => { n.classList.remove("pop", "ola"); void n.offsetWidth; n.classList.add("ola"); }, j * 60));
+  await espera(N * 60 + 500);
+  pie.classList.add("on");
 }
 
 async function exportar() {
@@ -4504,7 +4527,7 @@ async function exportar() {
   g.fillStyle = "#1d1a17"; g.fillRect(0, 0, W, H);
   const k = Math.min(940 / (X1 - X0), 1160 / (FRANJAS_Y[5] - FRANJAS_Y[0]));
   const w = (X1 - X0) * k, ox = Math.round((W - w) / 2), oy = 170;
-  pintaFranjas(g, ox, oy, k, Math.round(w / 40));
+  const cg = document.createElement("canvas"), kk = w / (X1 - X0); cg.width = Math.round(w); cg.height = Math.round((FRANJAS_Y[5] - FRANJAS_Y[0]) * kk); pintaFranjas(cg.getContext("2d"), 0, 0, kk); g.imageSmoothingEnabled = false; g.drawImage(cg, ox, oy);
   g.save(); g.translate(ox - X0 * k, oy - FRANJAS_Y[0] * k); g.scale(k, k);
   g.strokeStyle = "#f2c14e"; g.lineWidth = 16; g.lineCap = "round"; g.lineJoin = "round"; g.shadowColor = "rgba(242,193,78,.8)"; g.shadowBlur = 14;
   g.stroke(new Path2D(D_PATH)); g.restore();

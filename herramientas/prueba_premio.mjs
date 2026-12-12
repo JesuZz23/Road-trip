@@ -12,7 +12,8 @@ await ctx.addInitScript(() => { const r = {}, p = {}; for (let i = 0; i < 40; i+
 const pag = await ctx.newPage(); const errores = []; pag.on("pageerror", e => errores.push(e.stack || e.message)); pag.on("console", m => { if (m.type() === "error") errores.push(m.text()); });
 await pag.goto(`http://127.0.0.1:${PUERTO}/`); await pag.waitForTimeout(1200); if (await pag.$("#splash")) { await pag.click("#splash"); await pag.waitForTimeout(1800); }
 console.log("botón:", !!(await pag.$("#btnPremio")));
-if (await pag.$("#btnPremio")) { await pag.click("#btnPremio"); await pag.waitForTimeout(12000); }
+if (await pag.$("#btnPremio")) { await pag.click("#btnPremio"); let t0 = 0;
+  for (const [k, t] of (process.argv[3] || "14000").split(",").map(Number).entries()) { await pag.waitForTimeout(t - t0); t0 = t; await pag.screenshot({ path: salida.replace(/\.png$/, `-${k}.png`) }); } }
 console.log("premio on:", await pag.evaluate(() => document.querySelector("#premio")?.classList.contains("on")));
 await pag.screenshot({ path: salida }); console.log("errores:", errores);
 await nav.close(); srv.kill();
