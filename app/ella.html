@@ -3282,6 +3282,28 @@ function dibujaCapa(t, quieto) {
   }
 }
 
+// Textura de la bruma: fondo claro con nubes esponjosas apiladas (sombra azulada abajo, luz arriba).
+// Mide 2 pantallas de ancho y se repite, para que pueda deslizarse sin cortes.
+let brumaTex = null;
+function texturaBruma(alto) {
+  if (brumaTex && brumaTex.height === alto) return brumaTex;
+  const TW = ANCHO * 2, c = document.createElement("canvas"); c.width = TW; c.height = alto;
+  const g = c.getContext("2d"), P = (x, y, w, h, col) => { g.fillStyle = col; for (const o of [0, -TW, TW]) g.fillRect(Math.round(x + o), Math.round(y), w, h); };
+  g.fillStyle = "#e9eef3"; g.fillRect(0, 0, TW, alto);
+  const bola = (x, y, r, fase) => { for (let dy = -r; dy <= r; dy++) { const m = Math.round(Math.sqrt(r * r - dy * dy));
+      const col = fase === 0 ? "#cfd8e3" : dy < -r * .45 ? "#ffffff" : dy < r * .3 ? "#f4f7fa" : "#e1e7ee"; P(x - m + (fase === 0 ? 2 : 0), y + dy + (fase === 0 ? 3 : 0), 2 * m + 1, 1, col); } };
+  // tres capas: nubes grandes al fondo, medianas y pequeñas encima
+  for (const [n, r0, r1, sem] of [[Math.ceil(alto / 40), 12, 18, 81], [Math.ceil(alto / 22), 7, 12, 82], [Math.ceil(alto / 14), 4, 7, 83]]) {
+    for (let k = 0; k < n; k++) {
+      const cx = hash(k, 1, sem) * TW, cy = hash(k, 2, sem) * alto, r = r0 + Math.round(hash(k, 3, sem) * (r1 - r0)), cuantas = 3 + (hash(k, 4, sem) * 3 | 0);
+      const bolas = Array.from({ length: cuantas }, (_, j) => [cx + (j - (cuantas - 1) / 2) * r * .9, cy + (j % 2 ? -r * .35 : 0) + hash(k, j + 5, sem) * 3, Math.round(r * (j === (cuantas >> 1) ? 1 : .6 + hash(k, j + 9, sem) * .3))]);
+      bolas.forEach(([x, y, rr]) => bola(x, y, rr, 0));
+      bolas.forEach(([x, y, rr]) => bola(x, y, rr, 1));
+      P(cx - r * .3, cy - r * .7, Math.max(2, r * .5 | 0), 1, "#ffffff");   // brillo arriba
+    }
+  }
+  return (brumaTex = c);
+}
 // Bruma del lugar que viene: lo tapa todo menos un claro con el candado y la pareja; al abrir el candado
 // el claro crece con un borde de nubecitas y chispas doradas hasta destapar la escena.
 function pintaBruma(g, F, tt, quieto, y0, y1) {
@@ -3295,14 +3317,19 @@ function pintaBruma(g, F, tt, quieto, y0, y1) {
   if (bot < y0 - 10 || top > y1 + 10) return;
   const pc = enLinea(plano.pl, objetivoPareja()), cx = (z.X + pc.x) / 2, cy = (z.Y + pc.y) / 2;
   const rx = (22 + Math.abs(z.X - pc.x) / 2) * bruma.r, ry = (20 + Math.abs(z.Y - pc.y) / 2) * bruma.r;
-  const ya = Math.max(top, Math.floor(y0) - 2), yb = Math.min(bot, Math.ceil(y1) + 2);
-  for (let y = ya; y < yb; y++) {
-    const dy = (y - cy) / ry, w = 2.5 * Math.sin(y * .45 + tt * .9) + 2 * Math.sin(y * .13 - tt * .5);
-    const m = Math.abs(dy) < 1 ? rx * Math.sqrt(1 - dy * dy) + w : -1;
-    const blanca = (y & 3) === 0 ? "#f3f6f9" : "#eef2f6";
-    if (m < 0) { g.fillStyle = blanca; g.fillRect(0, y, ANCHO, 2); continue; }   // 2 de alto: sin rendijas entre filas
-    const a = Math.round(cx - m), b = Math.round(cx + m);
-    g.fillStyle = blanca; if (a > 0) g.fillRect(0, y, a, 2); if (b < ANCHO) g.fillRect(b, y, ANCHO - b, 2);
+  // Colchón de nubes (textura que se desliza despacio) con el claro recortado; luego el borde esponjoso.
+  const alto = Math.ceil(bot - top), tex = texturaBruma(alto), wc = bruma.wc || (bruma.wc = document.createElement("canvas"));
+  if (wc.width !== ANCHO || wc.height !== alto) { wc.width = ANCHO; wc.height = alto; }
+  const wg = wc.getContext("2d"), dx = Math.round((tt * 2.2) % tex.width);
+  wg.clearRect(0, 0, ANCHO, alto); wg.drawImage(tex, -dx, 0); wg.drawImage(tex, tex.width - dx, 0);
+  const borde = [];
+  for (let y = 0; y < alto; y++) {
+    const yy = top + y, dy = (yy - cy) / ry; if (Math.abs(dy) >= 1) continue;
+    const w = 2.5 * Math.sin(yy * .45 + tt * .9) + 2 * Math.sin(yy * .13 - tt * .5), m = rx * Math.sqrt(1 - dy * dy) + w;
+    const a = Math.round(cx - m), b = Math.round(cx + m); if (b > a) { wg.clearRect(a, y, b - a, 1); borde.push([a, b, yy]); }
+  }
+  g.drawImage(wc, 0, Math.round(top));
+  for (const [a, b, y] of borde) {
     g.fillStyle = "#ffffff"; g.fillRect(a - 2, y, 3, 1); g.fillRect(b - 1, y, 3, 1);   // borde esponjoso
     g.fillStyle = "rgba(120,140,170,.18)"; g.fillRect(a + 1, y, 2, 1); g.fillRect(b - 3, y, 2, 1);
   }
