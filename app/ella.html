@@ -3007,6 +3007,11 @@ function chip() { const d = est.dia; $("#chipDia").innerHTML = `${esc(DATOS.dias
 const zonaActual = () => { const d = est.dia; return diaCompleto(d) ? porDia[d].length - 1 : porDia[d].indexOf(activaDelDia(d)); };
 const objetivoNiebla = () => diaCompleto(est.dia) ? -400 : plano.zonas[zonaActual()].top * TL - 4;
 const objetivoPareja = () => diaCompleto(est.dia) ? plano.pl.total - 6 : plano.pl.ac[plano.zonas[zonaActual()].idx] - 31;
+// Bruma sobre el lugar al que van: hasta que ella mete el código solo se ve un claro alrededor del candado.
+// r = tamaño del claro (1 = cerrado; crece al abrir el candado hasta destapar toda la escena).
+const bruma = { zona: -1, r: 1, abriendo: false, t0: 0 };
+const zonaBrumosa = () => { const d = est.dia; if (diaCompleto(d)) return -1; const act = activaDelDia(d); return estado(act) === "cerrado" ? zonaActual() : -1; };
+function fijaBruma() { const zb = zonaBrumosa(); bruma.zona = zb >= 0 ? zb : zonaActual(); bruma.r = zb >= 0 ? 1 : 99; bruma.abriendo = false; }
 function ajustaOculto(mantener) {
   const margen = mundoEl.clientHeight / escala - ZH * TL + 12;
   const nuevo = Math.max(0, Math.round((nieblaObj - margen) * escala)), delta = oculto - nuevo;
@@ -3033,6 +3038,7 @@ function pintaDia() {
   const q = Math.min(devicePixelRatio || 1, 2);
   part.width = Math.round(W * q); part.height = Math.round(H * q); part.style.width = W + "px"; part.style.height = H + "px"; part.style.marginBottom = -H + "px";
   zonaVisible = zonaActual(); niebla = nieblaObj = objetivoNiebla(); pareja.s = pareja.obj = objetivoPareja(); camara = false;
+  fijaBruma();
   ajustaOculto(false);
   mundoEl.scrollTop = vistaZona();
   pintaNodos(); pintaAbajo(); chip();
@@ -3233,19 +3239,20 @@ function dibujaCapa(t, quieto) {
   const tt = quieto ? 0 : t;
   // Escena que se está viendo (la del centro de la pantalla; si está bajo la niebla, la actual). Solo suenan sus actores.
   const yc = (y0 + y1) / 2, zv = yc < niebla ? plano.zonas[zonaVisible] : plano.zonas.find(z => yc >= z.top * TL && yc < (z.top + ZH) * TL) || plano.zonas[zonaVisible];
-  const zvA = zv.top * TL, zvB = (zv.top + ZH) * TL;
+  const zvA = zv.top * TL, zvB = (zv.top + ZH) * TL, tapada = bruma.r < 3 && plano.zonas[bruma.zona] === zv;
   for (const a of plano.actores) {
     if (a.y1 < y0 || a.y0 > y1 || a.y1 < niebla - 30) continue;
     if (a.clip) { g.save(); g.beginPath(); g.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); g.clip(); }
     ACT[a.tipo](a, tt, F);
     if (a.clip) g.restore();
-    if (!quieto && audio) { const cy = (a.y0 + a.y1) / 2; if (!(cy >= zvA && cy < zvB)) continue; SON.actor(a, tt, (a.x ?? ANCHO / 2) / ANCHO * 2 - 1); }
+    if (!quieto && audio && !tapada) { const cy = (a.y0 + a.y1) / 2; if (!(cy >= zvA && cy < zvB)) continue; SON.actor(a, tt, (a.x ?? ANCHO / 2) / ANCHO * 2 - 1); }
   }
   const pp = enLinea(plano.pl, pareja.s);
   const andando = pareja.s !== pareja.obj, zq = plano.zonas[zonaVisible];
   if (viajando === 2 && !andando && !vueloActivo && !quieto) { viajando = 0; setTimeout(() => { pintaAbajo(); $("#abajo").firstElementChild?.classList.add("sube"); }, 500); }
   if (!andando && grupoFase === null && pareja.modo === "jeep" && llegoAndando) grupoFase = { tipo: "baja", t0: performance.now() / 1000 }, setTimeout(() => { grupoFase = null; }, 1700);
   llegoAndando = andando;
+  pintaBruma(g, F, tt, quieto, y0, y1);
   dibujaGrupo(F, tt, andando, pp);
   const subido = grupoFase && grupoFase.tipo === "sube" && performance.now() / 1000 - grupoFase.t0 > 1.1;
   if (andando && pareja.modo === "jeep") {}
@@ -3256,7 +3263,7 @@ function dibujaCapa(t, quieto) {
   else { if (!andando && (zq.llegada === "moto" || (est.dia === 0 && zq.k === 0))) F.spr(S.motoSola(), pp.x + 9, pp.y - 8, false); dibujaPareja(F, pp.x, pp.y, tt, andando); }
   if (!quieto) revisaFiesta();
   if (!quieto && audio) {
-    SON.escenaVisible(zv.nombre); SON.sueltos();
+    SON.escenaVisible(tapada ? "bruma" : zv.nombre); SON.sueltos();
     SON.mover(andando ? pareja.modo : null);
   }
   // Niebla (nubes blancas) sobre lo que no se ha descubierto.
@@ -3272,6 +3279,45 @@ function dibujaCapa(t, quieto) {
       const L = ANCHO + 60, x = ((k * 61 + tt * (3 + k % 3)) % L) - 30, alto = Math.max(30, niebla - arriba - 20), y = niebla - 22 - ((k * 89) % alto);
       if (y > arriba) { g.fillStyle = "rgba(205,215,228,.55)"; g.fillRect(Math.round(x), Math.round(y), 22 + (k % 3) * 8, 2); g.fillRect(Math.round(x) + 6, Math.round(y) - 2, 12, 2); }
     }
+  }
+}
+
+// Bruma del lugar que viene: lo tapa todo menos un claro con el candado y la pareja; al abrir el candado
+// el claro crece con un borde de nubecitas y chispas doradas hasta destapar la escena.
+function pintaBruma(g, F, tt, quieto, y0, y1) {
+  const zb = zonaBrumosa();
+  if (zb >= 0 && zb !== bruma.zona) { bruma.zona = zb; bruma.r = 1; bruma.abriendo = false; }
+  if (bruma.abriendo) { const k = Math.min(1, (performance.now() / 1000 - bruma.t0) / 2); bruma.r = 1 + 18 * (k * k * (3 - 2 * k)); if (k >= 1) { bruma.abriendo = false; bruma.r = 99; } }
+  if (quieto && zb < 0) bruma.r = 99;
+  if (bruma.r >= 99) return;
+  const z = plano.zonas[bruma.zona]; if (!z) return;
+  const top = z.top * TL - 6, bot = (z.top + ZH) * TL + 2;
+  if (bot < y0 - 10 || top > y1 + 10) return;
+  const pc = enLinea(plano.pl, objetivoPareja()), cx = (z.X + pc.x) / 2, cy = (z.Y + pc.y) / 2;
+  const rx = (22 + Math.abs(z.X - pc.x) / 2) * bruma.r, ry = (20 + Math.abs(z.Y - pc.y) / 2) * bruma.r;
+  const ya = Math.max(top, Math.floor(y0) - 2), yb = Math.min(bot, Math.ceil(y1) + 2);
+  for (let y = ya; y < yb; y++) {
+    const dy = (y - cy) / ry, w = 2.5 * Math.sin(y * .45 + tt * .9) + 2 * Math.sin(y * .13 - tt * .5);
+    const m = Math.abs(dy) < 1 ? rx * Math.sqrt(1 - dy * dy) + w : -1;
+    const blanca = (y & 3) === 0 ? "#f3f6f9" : "#eef2f6";
+    if (m < 0) { g.fillStyle = blanca; g.fillRect(0, y, ANCHO, 2); continue; }   // 2 de alto: sin rendijas entre filas
+    const a = Math.round(cx - m), b = Math.round(cx + m);
+    g.fillStyle = blanca; if (a > 0) g.fillRect(0, y, a, 2); if (b < ANCHO) g.fillRect(b, y, ANCHO - b, 2);
+    g.fillStyle = "#ffffff"; g.fillRect(a - 2, y, 3, 1); g.fillRect(b - 1, y, 3, 1);   // borde esponjoso
+    g.fillStyle = "rgba(120,140,170,.18)"; g.fillRect(a + 1, y, 2, 1); g.fillRect(b - 3, y, 2, 1);
+  }
+  // Hilos de nube que pasan despacio sobre la bruma.
+  for (let k = 0; k < 6; k++) {
+    const L = ANCHO + 60, x = ((k * 53 + tt * (3 + k % 3)) % L) - 30, y = top + 14 + ((k * 97) % Math.max(20, bot - top - 28));
+    const dx = (x + 12 - cx) / rx, dy = (y - cy) / ry; if (dx * dx + dy * dy < 1.3) continue;
+    g.fillStyle = "rgba(205,215,228,.6)"; g.fillRect(Math.round(x), Math.round(y), 24 + (k % 3) * 8, 2); g.fillRect(Math.round(x) + 6, Math.round(y) - 2, 12, 2);
+  }
+  // Mientras se abre: chispas doradas en el borde del claro.
+  if (bruma.abriendo) for (let k = 0; k < 26; k++) {
+    const an = k / 26 * Math.PI * 2 + tt * .7, j = .9 + .15 * Math.sin(tt * 9 + k * 2.3);
+    const x = cx + Math.cos(an) * rx * j, y = cy + Math.sin(an) * ry * j;
+    if (y < top || y > bot) continue;
+    F.luz(x, y, 1, 1, "#ffe9a0", .95); if (k % 3 === 0) { F.luz(x - 1, y, 3, 1, "#ffd36a", .6); F.luz(x, y - 1, 1, 3, "#ffd36a", .6); }
   }
 }
 
@@ -3406,7 +3452,11 @@ function hojaCodigo(i) {
         if (r.tipo === "rescate") return aplicaRescate(r.info);
         est.abiertas[i] = { ...r.info, fecha: new Date().toISOString() }; guarda(); SON.ui("abre");
         pintaNodos(); pintaAbajo();
-        hojaLugar(i, true);
+        if (bruma.r < 99 && !sinMovimiento()) {   // se abre la bruma desde el candado y luego aparece el lugar
+          cierraHoja(); camara = true; bruma.abriendo = true; bruma.t0 = performance.now() / 1000;
+          setTimeout(() => SON.ui("toque"), 250);
+          setTimeout(() => hojaLugar(i, true), 2300);
+        } else { bruma.r = 99; hojaLugar(i, true); }
       });
     });
 }
