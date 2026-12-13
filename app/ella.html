@@ -307,6 +307,7 @@
   .bloque.vino { --b: #3e0f1c; --luz: #b2475e; --som: #5a1828; }
   .bloque.oro { background: #f0b93a; color: #4a2c03; --b: #4a2c03; --luz: #fff0a8; --som: #c4861c; }
   .bloque.claro { background: #fffaf2; --b: #2b211c; --luz: #ffffff; --som: #e3d6c5; }
+  .bloque.verde { background: #5aa83c; color: #ffffff; --b: #1f3a14; --luz: #8fd46a; --som: #3d7a26; }
   #bSi { --b: #4a120e; --luz: #d0564c; --som: #7a2018; }
   .botones { gap: 14px; }
   /* Hoja: esquinas rectas, borde de cuadritos arriba y asa pixel */
@@ -3200,11 +3201,11 @@ function pintaAbajo() {
   if (diaCompleto(d)) {
     const ultimo = d === DATOS.dias.length - 1, libre = ultimo || diaDisponible(d + 1);
     ab.innerHTML = ultimo ? `<button class="pxAvanza oro" id="btnPremio" aria-label="Ir por la recompensa">${ICO.regalo()}${textoPx("Ir por la recompensa", "#4a2c03", "#fff3c0", 3)}<i class="brillo b1"></i><i class="brillo b2"></i><i class="brillo b3"></i></button>`
-      : libre ? `<button class="pxAvanza" id="btnAvanzar" aria-label="Avanzar al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())}">${textoPx(`Avanzar al ${DATOS.dias[d + 1].nombre}`, "#ffffff", "#1f3a14", 3)}<span class="chev" aria-hidden="true">${ICO.chev()}${ICO.chev()}${ICO.chev()}</span></button>`
+      : libre ? `<button class="pxAvanza" id="btnAvanzar" aria-label="${est.paseo ? "Ir" : "Avanzar"} al ${esc(DATOS.dias[d + 1].nombre.toLowerCase())}">${textoPx(`${est.paseo ? "Ir" : "Avanzar"} al ${DATOS.dias[d + 1].nombre}`, "#ffffff", "#1f3a14", 3)}<span class="chev" aria-hidden="true">${ICO.chev()}${ICO.chev()}${ICO.chev()}</span></button>`
       : `<button class="pxBtn" id="btnDescanso">${icoLuna()}<span>El ${esc(DATOS.dias[d + 1].nombre.toLowerCase())} se abre ${cuandoAbre(d + 1).cuando}</span></button>`;
     $("#btnAvanzar")?.addEventListener("click", hojaAvanzar);
     $("#btnDescanso")?.addEventListener("click", () => { SON.ui("noche"); hojaDescanso(); });
-    $("#btnPremio")?.addEventListener("click", () => irAlPremio(true));
+    $("#btnPremio")?.addEventListener("click", () => irAlPremio(!est.fin));
   } else if (estado(act) === "foto-pendiente") {
     ab.innerHTML = `<div class="pista-flotante">Cuando encuentres un lugar bonito, toca la cámara para tomar una foto o subirla; tendrás una recompensa y podrás avanzar al siguiente punto.</div>`;
   } else {
@@ -3617,7 +3618,7 @@ $("#archivo").addEventListener("change", async e => {
   if (confirma !== "si") return;
   await fotoPut(i, blob); await cargaImagen(i);
   est.fotos[i] = true; delete est.rescatadas[i]; guarda();
-  if (est.fin) { pintaPremio(false); hojaRecuerdo(i, false); return; }
+  if (est.fin && !est.paseo) { pintaPremio(false); hojaRecuerdo(i, false); return; }
   if (primera && !diaCompleto(est.dia)) viajando = 1;
   pintaNodos(); pintaAbajo(); chip();
   hojaRecuerdo(i, primera, primera ? revelar : null);
@@ -4353,6 +4354,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 
 // Avanzar de día (sin vuelta atrás).
 function hojaAvanzar() {
+  if (est.paseo) { SON.ui("sigue"); est.dia++; guarda(); entraAlDia(); return; }   // de paseo: sin preguntar, todo ya está abierto
   if (!diaDisponible(est.dia + 1)) return hojaDescanso();
   const sig = DATOS.dias[est.dia + 1].nombre;
   abreHoja(`<div class="entra">
@@ -4431,7 +4433,7 @@ function animaRuta(cv, d) {
 async function entraAlDia() {
   const d = est.dia, td = $("#titulo-dia");
   $("#tdH").textContent = DATOS.dias[d].nombre;
-  $("#tdP").textContent = `${porDia[d].length} ${porDia[d].length === 1 ? "candado" : "candados"} por abrir`;
+  $("#tdP").textContent = est.paseo ? `${porDia[d].length} ${porDia[d].length === 1 ? "recuerdo" : "recuerdos"}` : `${porDia[d].length} ${porDia[d].length === 1 ? "candado" : "candados"} por abrir`;
   td.style.background = ["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][d];
   td.classList.add("on");
   await espera(80);
@@ -4505,6 +4507,7 @@ function hojaMenu() {
     <div class="pxMenu">
       <button class="pxOp" id="mSon">${icoSon(SON.on)}<span>${SON.on ? "Sonido encendido" : "Sonido apagado"}</span></button>
       <button class="pxOp" id="mRespaldo">${ICO.foto()}<span>Respaldar mis fotos</span></button>
+      ${est.paseo ? DATOS.dias.map((x, k) => `<button class="pxOp" data-dia="${k}"><i style="width:18px;height:18px;flex:none;background:${["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][k]};box-shadow:0 0 0 2px #2b211c"></i><span>${esc(x.nombre)}</span></button>`).join("") + `<button class="pxOp" id="mDos">${ICO.regalo()}<span>Ver el 2</span></button>` : ""}
       <button class="pxOp" id="mAyuda">${ICO.ayuda()}<span>¿Cómo se juega?</span></button>
       <button class="pxOp verde" id="mCerrar">${ICO.cerrar()}<span>Cerrar</span></button>
     </div>
@@ -4512,6 +4515,8 @@ function hojaMenu() {
       $("#mSon").onclick = () => { sonido(); SON.activa(!SON.on); if (SON.on) SON.ui("toque"); };
       $("#mRespaldo").onclick = respaldar;
       $("#mAyuda").onclick = () => hojaBienvenida(false);
+      document.querySelectorAll("[data-dia]").forEach(b => b.onclick = () => { cierraHoja(); est.dia = +b.dataset.dia; guarda(); entraAlDia(); });
+      if ($("#mDos")) $("#mDos").onclick = () => { cierraHoja(); irAlPremio(false); };
       $("#mCerrar").onclick = cierraHoja;
       // Escondido para pruebas: mantener presionado el título 2 segundos muestra "Empezar de cero".
       let reloj = null; const tit = $("#mTitulo"), suelta = () => clearTimeout(reloj);
@@ -4686,13 +4691,19 @@ function pintaPremio(animar) {
     <div id="nodosPremio">${nodos}</div>`);
   const pie = $("#piePremio");
   pie.innerHTML = `${tituloPx(DATOS.recompensa.titulo, "#ffd36a", "#7a3a1a", 5)}<p>${esc(DATOS.recompensa.texto)}</p>
-    <div class="fila"><button class="bloque oro" id="pGuardar">Guardar imagen</button><button class="bloque claro" id="pRespaldo">Respaldar fotos</button></div>`;
-  $("#pGuardar").onclick = exportar; $("#pRespaldo").onclick = respaldar;
+    <div class="fila"><button class="bloque oro" id="pGuardar">Guardar imagen</button><button class="bloque claro" id="pRespaldo">Respaldar fotos</button></div>
+    <div class="fila" style="margin-top:14px"><button class="bloque verde" id="pVolver" style="grid-column:1/-1">Volver al juego</button></div>`;
+  $("#pGuardar").onclick = exportar; $("#pRespaldo").onclick = respaldar; $("#pVolver").onclick = volverAlJuego;
   $("#nodosPremio").onclick = e => { const b = e.target.closest(".nodo"); if (b) hojaRecuerdo(+b.dataset.i, false); };
   return { escena, pie };
 }
+// Después del 2: el juego queda abierto para pasearse por todo lo recorrido, día por día, como recuerdo.
+function volverAlJuego() {
+  SON.ui("sigue"); est.paseo = true; est.dia = 0; guarda();
+  $("#premio").classList.remove("on"); $("#dia").hidden = false; entraAlDia();
+}
 async function irAlPremio(animar) {
-  est.fin = true; guarda();
+  est.fin = true; est.paseo = false; guarda();
   cancelAnimationFrame(animId);
   $("#dia").hidden = true; $("#premio").classList.add("on");
   const anima = animar && !sinMovimiento();
@@ -4805,7 +4816,7 @@ function animaMapa(cv) {
 }
 
 function mostrarSegunEstado(conTitulo) {
-  if (est.fin) {
+  if (est.fin && !est.paseo) {
     cancelAnimationFrame(animId);
     $("#dia").hidden = true; $("#premio").classList.add("on");
     pintaPremio(false).pie.classList.add("on"); return;
