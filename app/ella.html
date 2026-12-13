@@ -3820,7 +3820,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { nevado: "cumbre", aguacerales: "cumbre", arenales: "cumbre", valleLunar: "cumbre", valleTumbas: "cumbre", hacienda: "cumbre", termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
+const CANCION_DE = { bruma: "misterio", nevado: "cumbre", aguacerales: "cumbre", arenales: "cumbre", valleLunar: "cumbre", valleTumbas: "cumbre", hacienda: "cumbre", termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -3841,6 +3841,9 @@ const CANCIONES = {
   // bordón grave, viento que sopla de vez en cuando y una campana lejana.
   paramo: { bpm: 60, swing: 0, mel: "A4 - - - C5 - E5 -|D5 - - - C5 - A4 -|G4 - - - E4 - G4 -|A4 - - - - - . .|E5 - - - D5 - C5 -|B4 - - - G4 - E4 -|F4 - A4 - C5 - D5 -|E5 - - - - - . .",
     acordes: ["A2 E3 A3 C4", "F2 C3 F3 A3", "C3 G3 C4 E4", "G2 D3 G3 B3", "A2 E3 A3 C4", "E2 B2 E3 G3", "F2 C3 F3 A3", "E2 B2 E3 G#3"], estilo: "frio" },
+  // Niebla: misterio en re menor armónico, muy lenta. Cajita de música con eco, colchón oscuro, bordón grave y viento.
+  misterio: { bpm: 54, swing: 0, mel: "D5 - - F5 E5 - - -|A4 - - - . . . .|Bb4 - - A4 G#4 - - -|A4 - - - - - . .|D5 - - F5 A5 - G#5 -|F5 - - E5 - - . .|C#5 - - D5 E5 - F5 -|E5 - - - - - . .",
+    acordes: ["D2 A2 D3 F3", "D2 A2 C#3 F3", "Bb1 F2 Bb2 D3", "A1 E2 A2 C#3", "D2 A2 D3 F3", "Bb1 F2 Bb2 D3", "G1 D2 G2 Bb2", "A1 E2 A2 C#3"], estilo: "niebla" },
   // Atardecer en los termales: lenta y cálida en re mayor con séptimas; piano eléctrico suave, colchón, melodía de seno y gotitas de agua.
   termales: { bpm: 64, swing: 0, mel: "F#5 - - - E5 - D5 -|A4 - - - - - . .|B4 - D5 - E5 - F#5 -|E5 - - - - - . .|A5 - - - F#5 - E5 -|D5 - - - B4 - A4 -|G4 - B4 - D5 - E5 -|D5 - - - - - . .",
     acordes: ["D3 F#3 A3 C#4", "B2 D3 F#3 A3", "G2 B2 D3 F#3", "A2 C#3 E3 G3", "D3 F#3 A3 C#4", "B2 D3 F#3 A3", "G2 B2 D3 F#3", "A2 D3 E3 G3"], estilo: "spa" },
@@ -3877,6 +3880,8 @@ function tocaPaso(c, bus, paso, t, dur8) {
       tono(bus, f, t, d + .15, { tipo: "triangle", vol: .07, at: .05, sost: true, rel: .2 });
       soplo(bus, t, .12, { tipo: "bandpass", f: f * 3, q: 1.5, vol: .02, at: .03 }); }
     else if (c.estilo === "spa") tono(bus, f, t, d + .6, { tipo: "sine", vol: .09, at: .06, vib: 4, vibP: .004, sost: true, rel: .5 });
+    else if (c.estilo === "niebla") {   // cajita de música: campanita que se apaga sola, con dos ecos que se alejan
+      [[0, .14, 0], [.48, .055, -.5], [.96, .025, .5]].forEach(([dt, v, p]) => { tono(bus, f, t + dt, 2.2, { tipo: "sine", vol: v, at: .004, pan: p }); tono(bus, f * 3, t + dt, .5, { tipo: "sine", vol: v * .12, at: .002, pan: p }); }); }
     else if (c.estilo === "frio") {   // quena suave: soplo con aire y vibrato lento
       tono(bus, f, t, d + .25, { tipo: "sine", vol: .12, at: .09, vib: 4.2, vibP: .006, sost: true, rel: .25 });
       tono(bus, f * 2, t, d, { tipo: "sine", vol: .012, at: .1, sost: true, rel: .2 });
@@ -3927,6 +3932,11 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 0 || i === 5) ac.forEach((m, k) => { tono(bus, hz(m + 12), t + k * .02, 1.4, { tipo: "sine", vol: .028, at: .005 }); tono(bus, hz(m + 12) * 1.004, t + k * .02, 1, { tipo: "triangle", vol: .01, at: .005 }); });   // piano eléctrico
     if (i === 0) tono(bus, hz(ac[0] - 12), t, tc * 4, { tipo: "triangle", vol: .1, at: .02 });
     if (i === 3 && compas % 2 === 0) tono(bus, 1800 + (compas % 3) * 300, t, .25, { tipo: "sine", a: 700, glide: .08, vol: .02, at: .002 });                 // gotita
+  } else if (c.estilo === "niebla") {
+    if (i === 0) ac.forEach((m, k) => tono(bus, hz(m + 12), t, tc * 8.6, { tipo: k ? "triangle" : "sine", vol: k ? .02 : .07, at: 1.6, sost: true, rel: 1.8, filtro: 650, vib: .3, vibP: .004 }));   // colchón oscuro que respira
+    if (i === 0 && compas % 2 === 0) tono(bus, hz(38), t, tc * 16.5, { tipo: "sine", vol: .1, at: 2, sost: true, rel: 2 });   // bordón grave en re
+    if (i === 4 && compas % 2) soplo(bus, t, tc * 7, { f: 420, a: 750, q: .7, vol: .035, at: 1.4, sost: true });                         // viento entre la niebla
+    if (i === 6 && compas % 4 === 3) tono(bus, 880, t, 2.4, { tipo: "sine", a: 740, glide: 1.8, vol: .012, at: .4 });                // suspiro que baja
   } else if (c.estilo === "frio") {
     if (i === 0) ac.forEach((m, k) => tono(bus, hz(m), t, tc * 8.4, { tipo: k ? "triangle" : "sine", vol: k ? .022 : .09, at: 1.2, sost: true, rel: 1.5, filtro: 900 }));   // colchón y bordón
     if (i % 2 === 0) tono(bus, hz(ac[1 + (i / 2) % 3] + 12), t, 1.6, { tipo: "triangle", vol: .035, at: .003, pan: (i / 2 - 1.5) * .3 });   // arpa
