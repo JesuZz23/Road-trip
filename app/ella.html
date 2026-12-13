@@ -1239,7 +1239,17 @@ const S = {
     R(26, 12, 13, 3, "#6f6a62"); for (let x = 27; x < 38; x += 2) E(x, 13, 1, 1, "#ffe3a0"); R(25, 15, 15, 1, l);
     R(28, 16, 9, 22, c); R(34, 16, 3, 22, s); E(30, 19, 2, 5, "#9fc4ea"); E(30, 27, 2, 5, "#9fc4ea"); R(28, 16, 9, 1, l);
     // torres laterales
-    for (const x of [6, 50]) { for (let j = 0; j < 7; j++) R(x + 4 - (j >> 1), 20 + j, 1 + (j >> 1) * 2, 1, c); P(x + 4, 19, "#d9a520"); R(x, 27, 9, 14, c); R(x + 6, 27, 3, 14, s); E(x + 3, 30, 2, 5, "#9fc4ea"); }
+    { const x = 50; for (let j = 0; j < 7; j++) R(x + 4 - (j >> 1), 20 + j, 1 + (j >> 1) * 2, 1, c); P(x + 4, 19, "#d9a520"); R(x, 27, 9, 14, c); R(x + 6, 27, 3, 14, s); E(x + 3, 30, 2, 5, "#9fc4ea"); }
+    // Torre Santa Inés (noreste): quedó ladeada hacia la nave central con el terremoto de 2026, sin su estatua y con grietas.
+    { const px = 10.5, py = 39, cs = Math.cos(.36), sn = Math.sin(.36);
+      const forma = (a, b) => { const u = Math.round(a + 4.5), v = Math.round(b + 39);   // la torre derecha, en coordenadas propias
+        if (v >= 27 && v <= 40 && u >= 0 && u <= 8) {
+          if ((u === 2 && (v === 29 || v === 30)) || (u === 3 && v === 31) || (u === 5 && v >= 35 && v <= 37) || (u === 4 && v === 38)) return "#5e5a54";   // grietas
+          return u >= 3 && u <= 4 && v >= 29 && v <= 33 ? "#9fc4ea" : u >= 6 ? s : c; }
+        const j = v - 20; if (j >= 1 && j < 7 && Math.abs(u - 4) <= (j >> 1)) return j === 1 ? "#7a756d" : c;   // punta mocha: sin estatua
+        return null; };
+      for (let Y = 14; Y <= 40; Y++) for (let X = 0; X <= 24; X++) { const dx = X - px, dy = Y - py, col = forma(dx * cs + dy * sn, -dx * sn + dy * cs); if (col) P(X, Y, col); }
+      for (const [dx, dy, k] of [[15, 37, 0], [17, 37, 0], [16, 36, 1], [20, 37, 0], [22, 37, 0], [18, 36, 1], [5, 37, 0]]) P(dx, dy, k ? "#a39e98" : "#8a857d"); }   // escombros sobre la nave
     // nave con contrafuertes, rosetón y portadas
     R(4, 38, 56, 28, c); R(4, 38, 56, 2, l); R(52, 38, 8, 28, s);
     for (const x of [4, 14, 26, 38, 50]) R(x, 40, 2, 26, s);
