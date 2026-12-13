@@ -3431,6 +3431,12 @@ document.addEventListener("click", e => {
   if (b.id === "empezar") { SON.ui(txt.startsWith("Empezar") ? "sigue" : "confirma"); return; }
   SON.ui(SON_BOTON[b.id] || "toque");
 }, true);
+// Espera a que el teclado termine de bajar (o hasta 0,7 s) para que la hoja se cierre de una sola vez, sin saltos.
+function tecladoAbajo() {
+  const vv = window.visualViewport; if (!vv) return Promise.resolve();
+  return new Promise(ok => { const t0 = performance.now(), mira = () => {
+    if (innerHeight - vv.height - vv.offsetTop < 60 || performance.now() - t0 > 700) setTimeout(ok, 60); else requestAnimationFrame(mira); }; mira(); });
+}
 // Safari no achica la pantalla al abrir el teclado: medimos cuánto tapa y subimos la hoja esa altura.
 function ajustaTeclado() {
   const vv = window.visualViewport; if (!vv) return;
@@ -3510,10 +3516,11 @@ function hojaCodigo(i) {
         e.preventDefault();
         const v = $("#inCodigo").value; if (normaliza(v).length < n) { $("#err").textContent = `Faltan letras: son ${n}.`; return; }
         $("#btnAbrir").disabled = true; $("#btnAbrir").lastElementChild.textContent = "Abriendo…"; $("#err").textContent = "";
-        const r = await intenta(i, v);
+        $("#inCodigo").blur();   // el teclado baja mientras se revisa el código, no después
+        const [r] = await Promise.all([intenta(i, v), tecladoAbajo()]);
         if (!r) {
           $("#btnAbrir").disabled = false; $("#btnAbrir").lastElementChild.textContent = "Abrir el candado";
-          $("#err").textContent = "Ese código no abre este candado. Pídemelo otra vez."; SON.ui("error");
+          $("#err").textContent = "Ese código no abre este candado. Pídemelo otra vez y toca las casillas para escribirlo."; SON.ui("error");
           const cas = $("#casillas"); cas.classList.remove("sacudir"); void cas.offsetWidth; cas.classList.add("sacudir");
           $("#inCodigo").value = ""; [...cas.querySelectorAll(".casilla")].forEach(c => { c.textContent = ""; c.classList.remove("llena"); });
           $("#inCodigo").focus();
@@ -4507,7 +4514,7 @@ function hojaMenu() {
     <div class="pxMenu">
       <button class="pxOp" id="mSon">${icoSon(SON.on)}<span>${SON.on ? "Sonido encendido" : "Sonido apagado"}</span></button>
       <button class="pxOp" id="mRespaldo">${ICO.foto()}<span>Respaldar mis fotos</span></button>
-      ${est.paseo ? DATOS.dias.map((x, k) => `<button class="pxOp" data-dia="${k}"><i style="width:18px;height:18px;flex:none;background:${["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][k]};box-shadow:0 0 0 2px #2b211c"></i><span>${esc(x.nombre)}</span></button>`).join("") + `<button class="pxOp" id="mDos">${ICO.regalo()}<span>Ver el 2</span></button>` : ""}
+      ${est.paseo ? DATOS.dias.map((x, k) => `<button class="pxOp" data-dia="${k}"><i style="width:18px;height:18px;flex:none;background:${["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][k]};box-shadow:0 0 0 2px #2b211c"></i><span>${esc(x.nombre)}</span></button>`).join("") + `<button class="pxOp" id="mDos">${ICO.regalo()}<span>Ver recompensa</span></button>` : ""}
       <button class="pxOp" id="mAyuda">${ICO.ayuda()}<span>¿Cómo se juega?</span></button>
       <button class="pxOp verde" id="mCerrar">${ICO.cerrar()}<span>Cerrar</span></button>
     </div>
