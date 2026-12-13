@@ -3313,8 +3313,15 @@ function pintaBruma(g, F, tt, quieto, y0, y1) {
   if (quieto && zb < 0) bruma.r = 99;
   if (bruma.r >= 99) return;
   const z = plano.zonas[bruma.zona]; if (!z) return;
-  const top = z.top * TL - 6, bot = (z.top + ZH) * TL + 2;
+  const E = 16, top = z.top * TL - 6 - E, bot = (z.top + ZH) * TL + 2 + E;   // E: margen para el borde ondulado
   if (bot < y0 - 10 || top > y1 + 10) return;
+  // Borde de niebla: hilera de bolas de nube de distinto tamaño que se desliza despacio (arriba y abajo distinto).
+  const orilla = (x, lado) => { const S = 18, dr = tt * (lado ? 1.6 : -1.3), k0 = Math.floor((x - dr) / S); let h = 0;
+    for (let k = k0 - 3; k <= k0 + 3; k++) { const r = 6 + hash(k, lado, 171) * 12, d = x - (k * S + dr + hash(k, lado + 2, 171) * 12);
+      h += (5 + hash(k, lado + 4, 171) * 11) * Math.exp(-(d * d) / (r * r)); }
+    return Math.min(22, h) + 1.5 * Math.sin(x * .21 + tt * .7 + lado * 2); };
+  const yAbajo = new Float32Array(ANCHO), yArriba = new Float32Array(ANCHO);
+  for (let x = 0; x < ANCHO; x++) { yAbajo[x] = Math.round(bot - E - 8 + orilla(x, 0)); yArriba[x] = Math.round(top + E + 8 - orilla(x, 1)); }
   const pc = enLinea(plano.pl, objetivoPareja()), cx = (z.X + pc.x) / 2, cy = (z.Y + pc.y) / 2;
   const rx = (22 + Math.abs(z.X - pc.x) / 2) * bruma.r, ry = (20 + Math.abs(z.Y - pc.y) / 2) * bruma.r;
   // Colchón de nubes (textura que se desliza despacio) con el claro recortado; luego el borde esponjoso.
@@ -3322,6 +3329,7 @@ function pintaBruma(g, F, tt, quieto, y0, y1) {
   if (wc.width !== ANCHO || wc.height !== alto) { wc.width = ANCHO; wc.height = alto; }
   const wg = wc.getContext("2d"), dx = Math.round((tt * 2.2) % tex.width);
   wg.clearRect(0, 0, ANCHO, alto); wg.drawImage(tex, -dx, 0); wg.drawImage(tex, tex.width - dx, 0);
+  for (let x = 0; x < ANCHO; x++) { wg.clearRect(x, yAbajo[x] - top, 1, bot - yAbajo[x]); wg.clearRect(x, 0, 1, yArriba[x] - top); }
   const borde = [];
   for (let y = 0; y < alto; y++) {
     const yy = top + y, dy = (yy - cy) / ry; if (Math.abs(dy) >= 1) continue;
@@ -3329,13 +3337,27 @@ function pintaBruma(g, F, tt, quieto, y0, y1) {
     const a = Math.round(cx - m), b = Math.round(cx + m); if (b > a) { wg.clearRect(a, y, b - a, 1); borde.push([a, b, yy]); }
   }
   g.drawImage(wc, 0, Math.round(top));
+  // Orillas: la niebla se deshace en tres velos ondulados hacia afuera, con luz arriba y sombra azulada abajo.
+  for (let x = 0; x < ANCHO; x++) {
+    const ya = yAbajo[x], yb = yArriba[x], ond = k => Math.max(1, Math.round(3 + 2 * Math.sin(x * (.29 + k * .07) + tt * (1 + k * .3) + k) + 1.5 * Math.sin(x * .09 - tt * .5 + k * 2)));
+    let da = 0, db = 0;
+    for (const [k, al] of [[0, .6], [1, .38], [2, .18]]) { const w = ond(k); g.fillStyle = `rgba(233,238,243,${al})`; g.fillRect(x, ya + da, 1, w); g.fillRect(x, yb - db - w, 1, w); da += w; db += w; }
+    g.fillStyle = "#dfe6ee"; g.fillRect(x, ya - 2, 1, 2);
+    g.fillStyle = "#ffffff"; g.fillRect(x, yb, 1, 1);
+  }
+  // Motas de niebla sueltas que flotan junto a las orillas.
+  for (let k = 0; k < 9; k++) {
+    const lado = k % 2, L = ANCHO + 40, x = ((k * 61 + tt * (lado ? 2.4 : -1.9)) % L + L) % L - 20, xi = Math.max(0, Math.min(ANCHO - 1, Math.round(x)));
+    const y = lado ? yArriba[xi] - 14 - (k * 7) % 10 : yAbajo[xi] + 10 + (k * 5) % 10, w = 8 + (k * 13) % 12;
+    g.fillStyle = "rgba(240,244,248,.22)"; for (const [o, dw] of [[-2, 8], [-1, 4], [0, 0], [1, 2], [2, 7]]) g.fillRect(Math.round(x) + dw / 2, y + o, w - dw, 1);
+  }
   for (const [a, b, y] of borde) {
     g.fillStyle = "#ffffff"; g.fillRect(a - 2, y, 3, 1); g.fillRect(b - 1, y, 3, 1);   // borde esponjoso
     g.fillStyle = "rgba(120,140,170,.18)"; g.fillRect(a + 1, y, 2, 1); g.fillRect(b - 3, y, 2, 1);
   }
   // Hilos de nube que pasan despacio sobre la bruma.
   for (let k = 0; k < 6; k++) {
-    const L = ANCHO + 60, x = ((k * 53 + tt * (3 + k % 3)) % L) - 30, y = top + 14 + ((k * 97) % Math.max(20, bot - top - 28));
+    const L = ANCHO + 60, x = ((k * 53 + tt * (3 + k % 3)) % L) - 30, y = top + E + 14 + ((k * 97) % Math.max(20, bot - top - 2 * E - 28));
     const dx = (x + 12 - cx) / rx, dy = (y - cy) / ry; if (dx * dx + dy * dy < 1.3) continue;
     g.fillStyle = "rgba(205,215,228,.6)"; g.fillRect(Math.round(x), Math.round(y), 24 + (k % 3) * 8, 2); g.fillRect(Math.round(x) + 6, Math.round(y) - 2, 12, 2);
   }
