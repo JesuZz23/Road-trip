@@ -4466,6 +4466,7 @@ function icoPx(filas, pal) {
 const ICO = {
   foto: () => icoPx(["kkkkkkkkkk", "kwwwwwwwwk", "kwwwwwwyyk", "kwwwwwwyyk", "kwwgwwwwwk", "kwgggwwgwk", "kggggggggk", "kggggggggk", "kkkkkkkkkk"], { k: "#2b211c", w: "#9cc4e4", y: "#ffd36a", g: "#4d8b31" }),
   cel: () => icoPx(["kkkkkkk", "kwwwwwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwbbbwk", "kwwwwwk", "kwwkwwk", "kkkkkkk"], { k: "#2b211c", w: "#efe6d6", b: "#9cc4e4" }),
+  campana: () => icoPx(["....k....", "...kyk...", "..kyyyk..", "..kywyk..", ".kyywyyk.", ".kyyyyyk.", "kyyyyyyyk", "kkkkkkkkk", "...kok..."], { k: "#2b211c", y: "#f0b93a", w: "#fff3c0", o: "#c4861c" }),
   ayuda: () => icoPx(["..kkkk..", ".kk..kk.", "......kk", ".....kk.", "....kk..", "...kk...", "........", "...kk...", "...kk..."], { k: "#2b211c" }),
   // regalo dorado con moño rojo y corazón
   regalo: () => icoPx(["...rr.rr...", "..r.rrr.r..", "...rrrrr...", "kkkkkrkkkkk", "kyyyyryyyyk", "kkkkkrkkkkk", ".kyyyrwyyk.", ".kyyyryyyk.", ".kowwrwwok.", ".kyyyryyyk.", ".kkkkkkkkk."],
@@ -4513,12 +4514,13 @@ function hojaMenu() {
   abreHoja(`<div id="mTitulo" role="heading" aria-level="3" aria-label="Opciones">${textoPx("OPCIONES")}</div>
     <div class="pxMenu">
       <button class="pxOp" id="mSon">${icoSon(SON.on)}<span>${SON.on ? "Sonido encendido" : "Sonido apagado"}</span></button>
+      <a class="pxOp" id="mAvisos" href="avisos.ics" style="text-decoration:none;color:inherit">${ICO.campana()}<span>Activar avisos</span></a>
       <button class="pxOp" id="mRespaldo">${ICO.foto()}<span>Respaldar mis fotos</span></button>
       ${est.paseo ? DATOS.dias.map((x, k) => `<button class="pxOp" data-dia="${k}"><i style="width:18px;height:18px;flex:none;background:${["#141b2e", "#2f5a24", "#5c5a32", "#6d7f93", "#a8552f"][k]};box-shadow:0 0 0 2px #2b211c"></i><span>${esc(x.nombre)}</span></button>`).join("") + `<button class="pxOp" id="mDos">${ICO.regalo()}<span>Ver recompensa</span></button>` : ""}
       <button class="pxOp" id="mAyuda">${ICO.ayuda()}<span>¿Cómo se juega?</span></button>
       <button class="pxOp verde" id="mCerrar">${ICO.cerrar()}<span>Cerrar</span></button>
     </div>
-    <p class="pxNota">Las fotos viven solo en este celular. De vez en cuando respáldalas en Fotos.</p>`, () => {
+    <p class="pxNota">Las fotos viven solo en este celular. De vez en cuando respáldalas en Fotos. "Activar avisos" pone en tu calendario un aviso cada vez que haya un candadito por abrir; toca "Agregar todo".</p>`, () => {
       $("#mSon").onclick = () => { sonido(); SON.activa(!SON.on); if (SON.on) SON.ui("toque"); };
       $("#mRespaldo").onclick = respaldar;
       $("#mAyuda").onclick = () => hojaBienvenida(false);

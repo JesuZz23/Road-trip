@@ -102,6 +102,8 @@ writeFileSync(dE + "index.html", plantilla.replace("/*__DATOS__*/null", JSON.str
 writeFileSync(dE + "manifest.webmanifest", manifest(fuente.titulo, fuente.titulo, "#f6efe6"));
 writeFileSync(dE + "sw.js", sw(["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"]));
 for (const f of ["icon-180.png", "icon-512.png"]) copyFileSync(aqui + "iconos/ella-" + f, dE + f);
+// Avisos del día en calendario (los arma calendario/hacer.py); el menú de ella tiene "Activar avisos".
+try { copyFileSync(aqui + "../calendario/avisos.ics", dE + "avisos.ics"); } catch {}
 
 // ---- Él ----
 const dL = aqui + "dist/el/";
