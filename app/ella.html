@@ -99,6 +99,7 @@
   /* ---------- Recompensa ---------- */
   #premio { background: #1d1a17; display: none; }
   #premio.on { display: block; }
+  .capaPremio { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
   .escena { position: absolute; left: 50%; top: calc(64px + var(--sat)); transform: translateX(-50%); }
   .escena canvas { display: block; }
   .escena svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
@@ -374,6 +375,7 @@
 
 <section id="premio" aria-label="Recompensa">
   <div class="escena" id="escena"></div>
+  <canvas class="capaPremio" id="fuegosPremio"></canvas><canvas class="capaPremio" id="brilloPremio"></canvas>
   <div class="barra"><span class="chip">RoadTrip</span><button class="chip menu" id="btnMenu2" aria-label="Opciones">⋯</button></div>
   <div class="pie-premio" id="piePremio"></div>
 </section>
@@ -1325,6 +1327,32 @@ const S = {
     R(1, 4, 26, 9, "#f4ecdf"); R(1, 12, 26, 1, "#d8cbb5"); R(1, 7, 26, 2, "#a8323c");
     O(7, 9, 2, 1, "#ffffff"); O(21, 9, 2, 1, "#ffffff");
     for (const [x, h] of [[11, 4], [14, 5], [17, 4]]) { R(x, 8 - h, 1, h, "#fff4d6"); E(x, 7 - h, 1, 1, "#ffb347"); }
+  }),
+  // Hogar (Medellín en diciembre): cerca blanca de tablitas, jardín de flores en forma de corazón, árbol de luces del barrio y carrito de buñuelos.
+  cercaBlanca: w => hazSprite("cercaBlanca" + w, w, 6, ({ R, P }) => {
+    R(0, 2, w, 1, "#e2dacb"); R(0, 4, w, 1, "#d2c9b8");
+    for (let x = 0; x < w - 1; x += 3) { R(x, 0, 2, 6, "#f7f3ea"); P(x, 0, "#ffffff"); R(x + 1, 1, 1, 5, "#d8d0c0"); }
+  }),
+  corazonFlores: () => hazSprite("corazonFlores", 15, 13, ({ R, P }) => {
+    const den = (x, y) => { const a = (x - 7) / 7.2, b = (6.2 - y) / 6.4 * 1.15; return (a * a + b * b - 1) ** 3 - a * a * b ** 3 <= 0; };
+    for (let y = 0; y < 13; y++) for (let x = 0; x < 15; x++) if (den(x, y)) {
+      const borde = !den(x - 1, y) || !den(x + 1, y) || !den(x, y - 1) || !den(x, y + 1);
+      P(x, y, borde ? "#6b4a2b" : ((x + y) % 2 ? "#3f8a35" : ["#e0405a", "#ff8fb0", "#e0405a", "#ffffff"][(x * 3 + y) % 4]));
+    }
+  }),
+  arbolLuces: () => hazSprite("arbolLuces", 26, 40, ({ R, P }) => {
+    R(5, 38, 16, 2, "rgba(0,0,0,.22)"); R(11, 33, 4, 5, "#5b3e24"); R(8, 36, 10, 3, "#9a2f28"); R(8, 36, 10, 1, "#c8463c");
+    for (let y = 5; y < 34; y++) { const w = Math.round((y - 4) / 29 * 12); R(13 - w, y, 2 * w + 1, 1, "#245a32"); R(13, y, w + 1, 1, "#2f6b3a");
+      for (let x = 13 - w; x <= 13 + w; x++) if ((((x + y * 1.4) | 0) % 9) === 0) P(x, y, "#f2c14e"); }
+    R(13, 0, 1, 5, "#ffd36a"); R(11, 2, 5, 1, "#ffd36a"); P(13, 2, "#fff6d6");
+  }),
+  carritoBunuelos: () => hazSprite("carritoBunuelos", 26, 22, ({ R, P }) => {
+    for (let x = 0; x < 20; x += 4) { R(x, 1, 2, 3, "#f2c14e"); R(x + 2, 1, 2, 3, "#f4ecdf"); } R(0, 4, 20, 1, "#9a6a2a"); R(9, 0, 2, 1, "#9a6a2a"); R(9, 5, 1, 4, "#6b6b6b");
+    R(1, 9, 11, 5, "#dfe9ee"); R(1, 9, 11, 1, "#ffffff");
+    for (const [x, y] of [[2, 11], [5, 12], [8, 11], [3, 13], [7, 13]]) { R(x, y, 2, 2, "#d99a3c"); P(x, y, "#f2c46a"); }
+    R(13, 10, 5, 4, "#9a9a9a"); R(12, 9, 7, 1, "#c8c8c8"); R(14, 10, 3, 1, "#f4e3b0");
+    R(0, 14, 19, 5, "#c8463c"); R(0, 14, 19, 1, "#e66a5a"); R(0, 18, 19, 1, "#8a2a24"); R(3, 15, 13, 2, "#f4ecdf"); R(2, 19, 3, 3, "#222"); R(14, 19, 3, 3, "#222");
+    R(21, 7, 3, 2, "#f4ecdf"); R(21, 9, 3, 2, "#2a1d16"); R(21, 11, 3, 2, "#c99a6e"); R(20, 13, 5, 5, "#f4ecdf"); R(20, 13, 1, 3, "#c99a6e"); R(21, 18, 1, 4, "#2b2b33"); R(23, 18, 1, 4, "#2b2b33");
   }),
 };
 
@@ -2323,21 +2351,45 @@ const ESCENAS = {
       A.act({ tipo: "colibri", x: A.X(72), y: A.Y(96), r: 12, n: 1 });
       A.act({ tipo: "nubes", ...A.rect(128, 50, 64, 80), n: 2, v: 3, off: 13, col: "#ffd7c8", al: .8, clip: A.rect(129, 48, 63, 208) });
     } },
+  // Llegada a casa en Medellín el 16 de diciembre, primer día de la novena: el barrio con alumbrados, la casa con luces, humo y el perro esperando.
   hogar: { base: "anden", camino: "adoquin", luz: "dia", relleno: [],
     poner(A) {
-      A.suelo(4, 6, 6, 9, "pasto"); A.suelo(0, 12, 11, 12, "viaA", true); A.suelo(0, 13, 11, 13, "viaB", true);
-      A.spr(S.casa(), 70, 112); A.gato(A.spr(S.arbol(1), 104, 122)); A.perro(140, 186, 28, "#f1ece4", { dueno: true, manchas: true, ropa: "#d9443a" }); A.spr(S.flores(1), 66, 146); A.spr(S.flores(3), 100, 100);
-      A.spr(S.edificio(56, 3), 118, 64); A.spr(S.edificio(68, 3), 142, 52); A.spr(S.edificio(44, 1), 166, 76);
-      A.spr(S.palma(), 6, 50); A.spr(S.arbol(0), 8, 120);
+      const izq = A.X(0) === 0, en = (o, dx, dy) => [o.x + (izq ? dx : o.s.w - 1 - dx), o.y + dy];
+      A.suelo(4, 6, 6, 9, "pasto"); A.suelo(0, 12, 11, 12, "viaA", true); A.suelo(0, 13, 11, 13, "viaB", true); A.suelo(4, 16, 11, 20, "pasto");
+      // La casa: luces en el alero, humo y corazoncitos por la chimenea, el gato en el techo.
+      const casa = A.spr(S.casa(), 70, 106); A.gato(casa, "#3a3a3a");
+      const [hx, hy] = en(casa, 23, 1); A.act({ tipo: "humo", x: hx, y: hy, col: "#e8e4de" }); A.act({ tipo: "corazonesCasa", x: hx, y: hy });
+      const alero = A.linea(0, 0, 0, 0, "#2a2420", 1); [alero.x0, alero.y0] = en(casa, 0, 16); [alero.x1, alero.y1] = en(casa, 31, 16);
+      A.act({ tipo: "focos", l: alero, n: 11, cols: ["#ff4f6d", "#ffd36a", "#5fd38a", "#6fb8ff"] });
+      A.dibuja((g, M) => { g.fillStyle = "#cfc6b4"; for (const y of [138, 143, 148]) g.fillRect(84, M(y), 4, 3); g.fillStyle = "#b9474a"; g.fillRect(83, M(136), 6, 2); });
+      A.spr(S.corazonFlores(), 66, 137); A.spr(S.flores(1), 94, 140); A.spr(S.flores(5), 100, 146); A.spr(S.arbusto(), 64, 98); A.spr(S.flores(3), 100, 100);
+      A.spr(S.cercaBlanca(19), 64, 153); A.spr(S.cercaBlanca(19), 94, 153);
+      A.perro(88, 168, 12, "#d9a520");
+      // Edificios con guirnaldas en las terrazas.
+      const ed = [A.spr(S.edificio(56, 3), 118, 64), A.spr(S.edificio(68, 3), 142, 52), A.spr(S.edificio(44, 1), 166, 76)];
+      ed.forEach((o, k) => { const l = A.linea(0, 0, 0, 0, "#2a2420", 1); [l.x0, l.y0] = en(o, 1, 3); [l.x1, l.y1] = en(o, 22, 3);
+        A.act({ tipo: "focos", l, n: 8, cols: [["#ff4f6d", "#ffd36a"], ["#6fb8ff", "#ffffff"], ["#5fd38a", "#ff4f6d"]][k] }); });
+      // Arriba: el árbol de luces del barrio con bancas y la tienda de la esquina.
+      const arb = A.spr(S.arbolLuces(), 144, 6);
+      A.act({ tipo: "lucesNavidad", pts: Array.from({ length: 16 }, (_, i) => { const y = 8 + (i * 11) % 25, w = Math.round((y - 4) / 29 * 12), x = 13 - w + (i * 7) % (2 * w + 1); return en(arb, x, y); }) });
+      A.spr(S.banca(), 124, 40); A.spr(S.banca(), 174, 40); A.spr(S.tienda(), 70, 26);
+      A.gente(66, 56, 120, 3); A.spr(S.palma(), 6, 50);
+      A.spr(S.frutal(), 68, 70); A.spr(S.arbol(2), 98, 76); A.spr(S.flores(4), 88, 86); A.gente(66, 92, 50, 1); A.spr(S.arbol(0), 8, 120);
       for (const x of [72, 112, 150, 184]) A.spr(S.farol(), x, 172);
-      A.spr(S.arbol(2), 70, 230); A.spr(S.edificio(40, 3), 110, 236); A.spr(S.palma(), 160, 232);
-      A.dibuja((g, M) => { g.fillStyle = "#8a8f96"; for (let x = 4; x < 192; x += 30) g.fillRect(x, M(300), 4, 50); g.fillStyle = "#a7acb3"; g.fillRect(0, M(292), 192, 8); g.fillStyle = "#6d7278"; g.fillRect(0, M(299), 192, 2); });
-      A.act({ tipo: "tren", y: A.Y(285), off: 0, y0: A.Y(240), y1: A.Y(330) });
-      A.spr(S.arbol(1), 74, 318); A.spr(S.edificio(40, 0), 130, 312); A.spr(S.arbol(0), 8, 318);
+      // Alumbrado que cruza la calle y tráfico con motos.
+      for (const x of [104, 160]) { const l = A.linea(x, 184, x, 226, "#2a2420", 0); A.act({ tipo: "lucesNavidad", pts: Array.from({ length: 7 }, (_, i) => [l.x0, l.y0 + Math.round((l.y1 - l.y0) * (i + 1) / 8)]) }); }
       for (let k = 0; k < 3; k++) A.act({ tipo: "carro", s: S.carro(k * 2), x: k * 77, y: A.Y(195), v: 24 + k * 3 });
-      for (let k = 0; k < 3; k++) A.act({ tipo: "carro", s: S.carro(k * 2 + 1), x: k * 81 + 20, y: A.Y(212), v: -(20 + k * 4) });
+      for (let k = 0; k < 2; k++) A.act({ tipo: "carro", s: S.carro(k * 2 + 1), x: k * 101 + 20, y: A.Y(212), v: -(20 + k * 4) });
+      A.act({ tipo: "carro", s: S.motoH(), x: 50, y: A.Y(198), v: 30 }); A.act({ tipo: "carro", s: S.motoH(), x: 140, y: A.Y(214), v: -27 });
+      // Abajo: el parque con el carrito de buñuelos y natilla, niños con globos y palomas.
+      const car = A.spr(S.carritoBunuelos(), 118, 234); A.act({ tipo: "vapor", pts: [en(car, 15, 9)] });
+      A.spr(S.arbol(2), 70, 230); A.spr(S.palma(), 166, 232); A.gente(66, 248, 120, 2);
+      A.spr(S.globos(), 96, 268); A.spr(S.banca(), 140, 282); A.spr(S.frutal(), 166, 266);
+      A.spr(S.arbol(1), 74, 300); A.spr(S.arbol(0), 8, 300); A.spr(S.flores(0), 120, 300); A.spr(S.flores(6), 150, 306); A.spr(S.flores(2), 176, 300);
+      A.act({ tipo: "palomas", pts: A.pts([[124, 296], [132, 300], [116, 304]]) });
+      A.act({ tipo: "mariposas", x: A.X(86), y: A.Y(126), r: 14, n: 2, o: 3, cols: ["#f4d35e", "#ef6f8f"] });
       A.act({ tipo: "pajaros", y: A.Y(36), n: 4, v: 9, off: 20 });
-      A.gente(0, 236, 192, 3); A.gente(66, 180, 120, 2);
+      A.gente(66, 180, 120, 2); A.perro(140, 186, 28, "#f1ece4", { dueno: true, manchas: true, ropa: "#d9443a" });
     } },
 };
 const ESCENA_POR_DIA = ["ciudad", "bosque", "paramo", "nevado", "hogar"];
@@ -2905,6 +2957,12 @@ Object.assign(ACT, {
       const u = (d - L[j - 1]) / (L[j] - L[j - 1]), x = P_[j - 1][0] + (P_[j][0] - P_[j - 1][0]) * u, y = P_[j - 1][1] + (P_[j][1] - P_[j - 1][1]) * u;
       F.px(x - 2, y - 2, 4, 3, ["#c8463c", "#f1ece4", "#3b6fb0"][k % 3]); F.px(x - 1, y - 2, 2, 1, "#9ec4e0"); F.luz(x - 2, y + 1, 1, 1, "#fff6c8", .8); F.luz(x + 1, y + 1, 1, 1, "#fff6c8", .8); } },
   // Estrellitas que empiezan a titilar en el cielo del anochecer.
+  // Bombillos navideños que se prenden en cadena por colores (a.pts = puntos ya en el mundo).
+  lucesNavidad(a, t, F) { const C = a.cols || ["#ff4f6d", "#ffd36a", "#5fd38a", "#6fb8ff", "#ffffff"];
+    a.pts.forEach(([x, y], i) => { const b = .45 + .55 * Math.max(0, Math.sin(t * 3 - i * .9)), c = C[i % C.length]; F.luz(x - 1, y - 1, 3, 3, c, .18 * b); F.luz(x, y, 1, 1, c, .55 + .45 * b); }); },
+  // Corazoncitos que salen de la chimenea de vez en cuando, entre el humo.
+  corazonesCasa(a, t, F) { for (let i = 0; i < 2; i++) { const e = (t * .22 + i * .5) % 1; if (e > .7) continue; const q = e / .7, x = Math.round(a.x + Math.sin(q * 6 + i) * 2 + q * 6), y = Math.round(a.y - 4 - q * 30), al = Math.min(1, (1 - q) * 2.2);
+    for (const [dx, dy, w] of [[0, 0, 1], [2, 0, 1], [0, 1, 3], [1, 2, 1]]) F.pxA(x + dx, y + dy, w, 1, "#ef5f84", al); } },
   titilan(a, t, F) { for (let i = 0; i < a.n; i++) { const x = a.x + hash(i, 1, 171) * a.w, y = a.y + hash(i, 2, 171) * a.h, b = .35 + .65 * Math.max(0, Math.sin(t * (1 + hash(i, 3, 171)) + i * 2.3));
     F.luz(x, y, 1, 1, "#fff6d6", b); if (b > .9) { F.luz(x - 1, y, 3, 1, "#fff6d6", .35); F.luz(x, y - 1, 1, 3, "#fff6d6", .35); } } },
   // Escalador que sube por el muro y baja de nuevo, con la cuerda desde arriba.
@@ -3838,7 +3896,7 @@ const SUELTOS = {
   pueblo: [["pajarito", 4, 9], ["ladrido", 12, 25]], termales: [["burbuja", 3, 7], ["pajarito", 6, 12]], velas: [["grillo", 1.5, 4]],
   nevado: [["pajarito", 20, 40]], hacienda: [["muu", 12, 24], ["pajarito", 4, 9], ["grillo", 3, 7]], hogar: [["pito", 10, 20], ["ladrido", 12, 25], ["pajarito", 6, 12]],
 };
-const CANCION_DE = { bruma: "misterio", nevado: "cumbre", aguacerales: "cumbre", arenales: "cumbre", valleLunar: "cumbre", valleTumbas: "cumbre", hacienda: "cumbre", termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
+const CANCION_DE = { hogar: "navidad", bruma: "misterio", nevado: "cumbre", aguacerales: "cumbre", arenales: "cumbre", valleLunar: "cumbre", valleTumbas: "cumbre", hacienda: "cumbre", termales: "termales", paramo: "paramo", lagunaNegra: "paramo", mirador: "atardecer", atardecer: "atardecer", oriental: "oriental", terraza: "bar", velas: "romance", orquideas: "cafetero", bosque: "cafetero", cable: "cafetero", plaza: "cafetero" };
 
 // --- Música: secuenciador con canciones propias -----------------------------
 // Melodías en corcheas: nota, "-" sostiene, "." silencio. Acordes por compás.
@@ -3873,6 +3931,9 @@ const CANCIONES = {
     acordes: ["D3 A3 D4 F4", "C3 G3 C4 E4", "Bb2 F3 Bb3 D4", "C3 G3 C4 E4", "D3 A3 D4 F4", "F2 C3 F3 A3", "G2 D3 G3 Bb3", "D3 A3 D4 F4"], estilo: "cumbre" },
   bar: { bpm: 82, swing: .6, mel: "D5 - F5 - A5 - G5 -|E5 - - - G5 - Bb5 -|A5 - - - - - . .|C5 - D5 - E5 - F5 -|F5 - A5 - C6 - A5 -|B5 - - - G5 - F5 -|Bb5 - A5 - G5 - F5 -|E5 - - - . . . .",
     acordes: ["G3 Bb3 D4 F4", "C3 E3 G3 Bb3", "F3 A3 C4 E4", "F3 A3 C4 E4", "D3 F3 A3 C4", "G3 B3 D4 F4", "G3 Bb3 D4 F4", "C3 E3 G3 Bb3"], estilo: "bar" },
+  // Día 5, de vuelta a casa en diciembre: alegre y cálida en re mayor. Celesta con brillo, tiple a contratiempo, bajo, cascabeles y campanita.
+  navidad: { bpm: 104, swing: 0, mel: "D5 - F#5 A5 B5 - A5 -|G5 - - E5 F#5 - - .|E5 - F#5 G5 A5 - D6 -|C#6 - B5 - A5 - - .|B5 - - A5 G5 - E5 -|F#5 - A5 - D6 - - .|E5 - G5 - F#5 - E5 -|D5 - - - - - . .",
+    acordes: ["D3 F#3 A3", "G3 B3 D4", "A3 C#4 E4", "A3 C#4 E4", "G3 B3 D4", "D3 F#3 A3", "A3 C#4 E4", "D3 F#3 A3"], estilo: "navidad" },
 };
 for (const c of Object.values(CANCIONES)) { c.notas = c.mel.split("|").map(b => b.trim().split(/\s+/)); c.acordes = c.acordes.map(AC); }
 
@@ -3908,6 +3969,8 @@ function tocaPaso(c, bus, paso, t, dur8) {
       tono(bus, f, t, d * .95 + .08, { tipo: "sine", vol: .17, at: .035, vib: 5, vibP: .008, sost: true, rel: .08 });
       tono(bus, f * 2, t, d * .9, { tipo: "sine", vol: .02, at: .04, sost: true, rel: .06 });
       soplo(bus, t, .06, { tipo: "bandpass", f: f * 2, q: 3, vol: .025 }); }
+    else if (c.estilo === "navidad") {   // celesta: campanita redonda con un brillo arriba que se apaga rápido
+      tono(bus, f, t, d + .6, { tipo: "sine", vol: .19, at: .004 }); tono(bus, f * 2, t, .5, { tipo: "triangle", vol: .035, at: .002 }); tono(bus, f * 4, t, .15, { tipo: "sine", vol: .012, at: .001 }); }
     else tono(bus, f, t, d + .5, { tipo: "sine", vol: .09, at: .01, vib: 5.5, vibP: .01 }); }
   // acompañamiento
   if (c.estilo === "arcade") {
@@ -3968,6 +4031,11 @@ function tocaPaso(c, bus, paso, t, dur8) {
     if (i === 4) tono(bus, hz(ac[2] - 24), t, tc * 2, { tipo: "triangle", vol: .16, at: .01 });
     soplo(bus, t, i % 2 ? .03 : .05, { tipo: "highpass", f: 5200, vol: i % 3 === 0 ? .05 : .026 });      // guacharaca
     if (i === 7 && compas % 2) tono(bus, 1568, t, .5, { tipo: "sine", vol: .012, at: .002 });            // pajarito-campanita
+  } else if (c.estilo === "navidad") {
+    if (i === 0 || i === 4) tono(bus, hz((i ? ac[2] - 12 : raiz) - 12), t, tc * 2.6, { tipo: "triangle", vol: .26, at: .01 });                 // bajo
+    if (i === 2 || i === 6) ac.forEach((m, k) => tono(bus, hz(m + 12), t + k * .012, .35, { tipo: "triangle", vol: .06, at: .002 }));    // tiple a contratiempo
+    soplo(bus, t, i % 2 ? .05 : .09, { tipo: "highpass", f: 7500, vol: i % 2 ? .022 : .04 });                                             // cascabeles
+    if (i === 0 && compas % 4 === 3) tono(bus, 2349, t, 1.4, { tipo: "sine", vol: .015, at: .002 });                                      // campanita
   } else { // bar: piano eléctrico a contratiempo + contrabajo caminando + escobillas
     if (i === 2 || i === 6) ac.forEach(m => { tono(bus, hz(m + 12), t, tc * 1.4, { tipo: "sine", vol: .03, at: .005 }); tono(bus, hz(m + 12) * 1.003, t, tc * 1.4, { tipo: "triangle", vol: .012, at: .005 }); });
     if (i % 2 === 0) { const cam = [raiz, ac[1], ac[2], raiz + 1 + (i === 6 ? 0 : 1)]; tono(bus, hz(cam[i / 2] - 12), t, tc * 1.8, { tipo: "triangle", vol: .15, at: .01 }); }
@@ -4102,14 +4170,39 @@ function fanfarria() {
   [[76, .75], [79, .75]].forEach(([m, d]) => tono(B, f(m), t + d, 1.1, { tipo: "triangle", vol: .08 }));
   [[48, 0, .35], [55, .39, .3], [48, .75, 1.2]].forEach(([m, d, l]) => tono(B, f(m), t + d, l, { tipo: "triangle", vol: .16 }));
 }
+// Recompensa: cada foto que toca el trazo suena una nota más aguda (pentatónica de sol, dos octavas), como una cajita que se va llenando.
+function notaRuta(i, n) {
+  if (!listo()) return; const B = SON.bus.fx, t = audio.currentTime + .01;
+  const ESC = [0, 2, 4, 7, 9], gr = Math.round(i * 12 / Math.max(1, n - 1)), f = hz(67 + 12 * Math.floor(gr / 5) + ESC[gr % 5]);
+  tono(B, f, t, .9, { tipo: "triangle", vol: .09, at: .003 });
+  tono(B, f * 2, t, .35, { tipo: "sine", vol: .035, at: .002 });
+  tono(B, f * 4, t + .01, .12, { tipo: "sine", vol: .012, at: .001 });
+}
+// Felicitaciones al completar el 2: redoble, fanfarria de metales, acorde final con platillo, cascada de campanitas y aplausos.
+function felicitaciones() {
+  if (!listo()) return; const B = SON.bus.fx, t = audio.currentTime + .05;
+  SON.agacha(.1, 9);
+  for (let k = 0; k < 14; k++) soplo(B, t + k * .045, .06, { f: 1800, q: .8, vol: .03 + k * .004 });
+  const t1 = t + .65, fin = 1.26;
+  [[67, 0, .16], [72, .18, .16], [76, .36, .16], [79, .54, .3], [76, .9, .16], [79, 1.08, .16], [84, fin, 1.6]].forEach(([m, d, l]) => {
+    tono(B, hz(m), t1 + d, l + .08, { tipo: "square", vol: .06, filtro: 2800, sost: true, rel: .06 });
+    tono(B, hz(m - 12), t1 + d, l + .08, { tipo: "sawtooth", vol: .03, filtro: 1400, sost: true, rel: .06 }); });
+  [72, 76, 79].forEach(m => tono(B, hz(m), t1 + fin, 1.8, { tipo: "triangle", vol: .07, at: .02 }));
+  [[48, 0, .5], [55, .54, .35], [48, .9, .3], [48, fin, 1.8]].forEach(([m, d, l]) => tono(B, hz(m), t1 + d, l, { tipo: "triangle", vol: .16 }));
+  tono(B, 110, t1 + fin, .5, { tipo: "sine", a: 45, vol: .28 });
+  soplo(B, t1 + fin, 1.4, { tipo: "highpass", f: 5000, vol: .07 });
+  [84, 88, 91, 96, 100, 103, 108].forEach((m, k) => tono(B, hz(m), t1 + fin + .25 + k * .07, .8, { tipo: "sine", vol: .03, at: .002 }));
+  for (let k = 0; k < 150; k++) { const d = Math.random() ** 1.6 * 3.2; soplo(B, t1 + fin + .05 + d, .03, { f: azarEn(1200, 2600), q: 1.2, vol: .12 * (1 - d / 3.6), pan: azarEn(-.8, .8) }); }
+}
 function estallido(fuerza) {
   if (!listo()) return;
   soplo(SON.bus.fx, audio.currentTime, .6, { tipo: "lowpass", f: azarEn(700, 2100), a: 200, q: .7, vol: .2 * fuerza, vel: azarEn(.7, 1.3), pan: azarEn(-.6, .6) });
 }
 
 let fuegosId = 0;
-function fuegos() {
-  const cv = $("#fuegos"), PX = 3, g = cv.getContext("2d");
+// dur = segundos lanzando cohetes (0 = sin fin); mientras() = deja de pintar en cuanto devuelve false.
+function fuegos(cv = $("#fuegos"), dur = 0, mientras = () => true) {
+  const PX = 3, g = cv.getContext("2d"), propio = cv.id === "fuegos";
   const W = cv.width = Math.ceil(innerWidth / PX), H = cv.height = Math.ceil(innerHeight / PX);
   const COL = ["#ffd75e", "#ff6b8b", "#7fe0ff", "#b48cff", "#8dff9a", "#ffffff", "#ff9a52", "#ff4f6d"];
   const cohetes = [], chispas = [];
@@ -4123,7 +4216,9 @@ function fuegos() {
   };
   const paso = now => {
     const t = now / 1000, dt = tPrev ? Math.min(.05, t - tPrev) : 0; tPrev = t; if (!inicio) inicio = t;
-    if (t >= prox) { lanza(); if (t - inicio < 2) lanza(); prox = t + .3 + Math.random() * .55; }
+    const lanzando = !dur || t - inicio < dur;
+    if (!mientras() || (!lanzando && !cohetes.length && !chispas.length)) { g.clearRect(0, 0, W, H); return; }
+    if (lanzando && t >= prox) { lanza(); if (t - inicio < 2) lanza(); prox = t + .3 + Math.random() * .55; }
     g.globalCompositeOperation = "destination-out"; g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over";
     for (let i = cohetes.length; i--;) {
       const r = cohetes[i]; r.vy += H * .9 * dt; r.x += r.vx * dt; r.y += r.vy * dt;
@@ -4137,9 +4232,9 @@ function fuegos() {
       if (p.vida < .45 && Math.random() < .5) continue;   // titilan al apagarse
       g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, 1, 1);
     }
-    fuegosId = requestAnimationFrame(paso);
+    const id = requestAnimationFrame(paso); if (propio) fuegosId = id; else cv._raf = id;
   };
-  cancelAnimationFrame(fuegosId); fuegosId = requestAnimationFrame(paso);
+  if (propio) { cancelAnimationFrame(fuegosId); fuegosId = requestAnimationFrame(paso); } else { cancelAnimationFrame(cv._raf); cv._raf = requestAnimationFrame(paso); }
 }
 
 // Pieza del rompecabezas en pixel art: cuadrícula de 76×76 (cada píxel = 3 px en pantalla) con rayos, halo y la pieza dorada.
@@ -4704,12 +4799,45 @@ function pintaPremio(animar) {
     <div class="fila" style="margin-top:14px"><button class="bloque verde" id="pVolver" style="grid-column:1/-1">Volver al juego</button></div>`;
   $("#pGuardar").onclick = exportar; $("#pRespaldo").onclick = respaldar; $("#pVolver").onclick = volverAlJuego;
   $("#nodosPremio").onclick = e => { const b = e.target.closest(".nodo"); if (b) hojaRecuerdo(+b.dataset.i, false); };
+  brilloTrazo = !animar; brilloPremio();
   return { escena, pie };
 }
 // Después del 2: el juego queda abierto para pasearse por todo lo recorrido, día por día, como recuerdo.
 function volverAlJuego() {
   SON.ui("sigue"); est.paseo = true; est.dia = 0; guarda();
   $("#premio").classList.remove("on"); $("#dia").hidden = false; entraAlDia();
+}
+// Polvo dorado que cae sin parar mientras se ve el 2 y destellos que se prenden a lo largo del trazo (cuando ya está dibujado).
+let brilloId = 0, brilloTrazo = false;
+function brilloPremio() {
+  cancelAnimationFrame(brilloId); if (sinMovimiento()) return;
+  const cv = $("#brilloPremio"), pr = $("#premio"), PX = 3, g = cv.getContext("2d");
+  const W = cv.width = Math.ceil(innerWidth / PX), H = cv.height = Math.ceil((pr.clientHeight || innerHeight) / PX);
+  const ORO = ["#ffd36a", "#f2c14e", "#fff1bd", "#ffe28a", "#e8a93a"];
+  const nueva = arriba => ({ x: Math.random() * W, y: arriba ? -2 - Math.random() * 30 : Math.random() * H, v: 5 + Math.random() * 9, f: Math.random() * 6.28, a: .6 + Math.random() * 1.4, c: ORO[Math.random() * ORO.length | 0], big: Math.random() < .3 });
+  const motas = Array.from({ length: Math.round(W * H / 150) }, () => nueva(false)), chispas = [];
+  let prox = 0;
+  const paso = now => {
+    if (!pr.classList.contains("on")) { g.clearRect(0, 0, W, H); return; }
+    const t = now / 1000, dt = paso.t ? Math.min(.05, t - paso.t) : 0; paso.t = t;
+    g.clearRect(0, 0, W, H);
+    for (const m of motas) {
+      m.y += m.v * dt; m.x += Math.sin(t * m.a + m.f) * 4 * dt; if (m.y > H + 2) Object.assign(m, nueva(true));
+      const b = .5 + .5 * Math.sin(t * (2 + m.a * 2) + m.f), x = m.x | 0, y = m.y | 0;
+      g.globalAlpha = .2 + .8 * b; g.fillStyle = m.c; g.fillRect(x, y, 1, 1);
+      if (m.big && b > .7) { g.globalAlpha = Math.min(1, (b - .7) * 4); g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); }
+    }
+    if (brilloTrazo && t > prox) { prox = t + .04 + Math.random() * .07;
+      const r = $("#escena").getBoundingClientRect(), { k } = medidasPremio(), [px, py] = puntoEn(Math.random() * RUTA.total);
+      chispas.push({ x: Math.round((r.left + (px - X0) * k) / PX), y: Math.round((r.top + (py - FRANJAS_Y[0]) * k) / PX), t0: t }); }
+    for (let i = chispas.length; i--;) { const c = chispas[i], e = (t - c.t0) / .75; if (e >= 1) { chispas.splice(i, 1); continue; }
+      const b = Math.sin(e * Math.PI), L = 1 + Math.round(b * 2);
+      g.globalAlpha = b * .3; g.fillStyle = "#ffd36a"; g.fillRect(c.x - 1, c.y - 1, 3, 3);
+      g.globalAlpha = b * .85; g.fillStyle = "#ffe28a"; g.fillRect(c.x - L, c.y, 2 * L + 1, 1); g.fillRect(c.x, c.y - L, 1, 2 * L + 1);
+      g.globalAlpha = b; g.fillStyle = "#fffbe8"; g.fillRect(c.x, c.y, 1, 1); }
+    g.globalAlpha = 1; brilloId = requestAnimationFrame(paso);
+  };
+  brilloId = requestAnimationFrame(paso);
 }
 async function irAlPremio(animar) {
   est.fin = true; est.paseo = false; guarda();
@@ -4736,12 +4864,14 @@ async function irAlPremio(animar) {
       trazo.style.strokeDashoffset = 1 - f; chispa.style.left = x + "px"; chispa.style.top = y + "px";
       while (sig < N && S_POS[sig] <= sAct + 1) { const n = nodos[sig]; n.classList.remove("oculto"); n.classList.add("pop");
         const an = document.createElement("i"); an.className = "anilloRuta"; an.style.left = n.style.left; an.style.top = n.style.top; escena.appendChild(an); setTimeout(() => an.remove(), 700);
-        try { SON.ui("toque"); } catch (e) {} sig++; }
+        try { notaRuta(sig, N); } catch (e) {} sig++; }
       if (a < 1) requestAnimationFrame(paso); else fin(); }; requestAnimationFrame(paso); });
   chispa.remove();
   await espera(350);
   // Ola de corazones de principio a fin y el 2 brilla.
-  trazo.classList.add("brilla");
+  trazo.classList.add("brilla"); brilloTrazo = true;
+  try { felicitaciones(); } catch (e) {}
+  fuegos($("#fuegosPremio"), 6, () => $("#premio").classList.contains("on"));
   nodos.forEach((n, j) => setTimeout(() => { n.classList.remove("pop", "ola"); void n.offsetWidth; n.classList.add("ola"); }, j * 60));
   await espera(N * 60 + 500);
   pie.classList.add("on");
