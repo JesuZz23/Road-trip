@@ -35,7 +35,10 @@
   #dia[hidden] { display: none; }
   #mundo { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; scrollbar-width: none; background: #eef2f6; }
   #mundo::-webkit-scrollbar { display: none; }
-  #particulas { position: sticky; top: 0; display: block; z-index: 1; pointer-events: none; }
+  /* Capa de actores: va dentro del contenido que se desplaza, así el scroll la mueve junto con el piso;
+     cada cuadro se recoloca donde está la vista y se redibuja (con margen arriba y abajo). */
+  #partCaja { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; overflow: hidden; pointer-events: none; }
+  #particulas { position: absolute; left: 0; top: 0; display: block; pointer-events: none; will-change: transform; }
   #recorte { position: relative; overflow: hidden; margin: 0 auto; }
   #capa { position: absolute; left: 0; top: 0; }
   #lienzo { position: absolute; left: 0; top: 0; z-index: 0; display: block; image-rendering: -webkit-optimize-contrast; image-rendering: pixelated; }
@@ -363,7 +366,7 @@
 
 <section id="dia" aria-label="Mapa del día">
   <div id="mundo">
-    <canvas id="particulas"></canvas>
+    <div id="partCaja"><canvas id="particulas"></canvas></div>
     <div id="recorte"><div id="capa"><canvas id="lienzo"></canvas><div id="nodos"></div></div></div>
   </div>
   <div class="barra">
@@ -3066,7 +3069,7 @@ function dibujaPareja(F, x, y, t, andando) {
 }
 
 // ---------- Estado de la pantalla ----------
-let zonaVisible = 0, plano = null, escala = 1, offX = 0, oculto = 0, niebla = 0, nieblaObj = 0, camara = false, tPrev = 0;
+let zonaVisible = 0, plano = null, escala = 1, offX = 0, oculto = 0, margenPart = 0, partY = null, niebla = 0, nieblaObj = 0, camara = false, tPrev = 0;
 // Pelajes: [cuerpo, manchas, cabeza]
 const VACAS = [["#f4f1ea", "#2a2a2a", "#f4f1ea"], ["#8a5a32", "#f4f1ea", "#8a5a32"], ["#e8dcc0", "#cfc2a2", "#e8dcc0"], ["#2a2622", "#f4f1ea", "#2a2622"], ["#a5502f", "#f4f1ea", "#f4f1ea"], ["#f4f1ea", "#a5502f", "#a5502f"]];
 const CABALLOS = [["#8a5a32", "#3a2a1a", "#5e3c20"], ["#ece6da", "#b8b0a2", "#8a857d"], ["#3a2a22", "#1a1210", "#1a1210"], ["#b07a44", "#f4f1ea", "#6b4a2b"]];
@@ -3085,7 +3088,7 @@ function ajustaOculto(mantener) {
   const margen = mundoEl.clientHeight / escala - ZH * TL + 12;
   const nuevo = Math.max(0, Math.round((nieblaObj - margen) * escala)), delta = oculto - nuevo;
   oculto = nuevo;
-  $("#recorte").style.height = Math.round(plano.alto * escala - oculto) + "px";
+  $("#recorte").style.height = $("#partCaja").style.height = Math.round(plano.alto * escala - oculto) + "px";
   $("#capa").style.top = -oculto + "px";
   if (mantener && delta) mundoEl.scrollTop += delta;
 }
@@ -3105,7 +3108,8 @@ function pintaDia() {
   $("#capa").style.width = ANCHO * escala + "px"; $("#capa").style.height = plano.alto * escala + "px";
   $("#recorte").style.width = ANCHO * escala + "px";
   const q = Math.min(devicePixelRatio || 1, 2);
-  part.width = Math.round(W * q); part.height = Math.round(H * q); part.style.width = W + "px"; part.style.height = H + "px"; part.style.marginBottom = -H + "px";
+  margenPart = Math.round(H * .35); partY = null;
+  part.width = Math.round(W * q); part.height = Math.round((H + 2 * margenPart) * q); part.style.width = W + "px"; part.style.height = H + 2 * margenPart + "px";
   zonaVisible = zonaActual(); niebla = nieblaObj = objetivoNiebla(); pareja.s = pareja.obj = objetivoPareja(); camara = false;
   fijaBruma();
   ajustaOculto(false);
@@ -3295,7 +3299,9 @@ function dibujaCapa(t, quieto) {
       if (pareja.s === pareja.obj && Math.abs(dif) < 2) camara = false;
     }
   }
-  const vista = mundoEl.scrollTop + oculto, y0 = vista / escala, y1 = (vista + H) / escala;
+  // La capa se coloca un margen por encima de la vista; mientras el dedo desplaza, el navegador la lleva junto con el piso.
+  const st = mundoEl.scrollTop, vista = st + oculto - margenPart, y0 = vista / escala, y1 = (vista + H + 2 * margenPart) / escala;
+  if (partY !== st) { partY = st; part.style.transform = `translate3d(0, ${st - margenPart}px, 0)`; }
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, part.width, part.height);
   g.setTransform(escala * q, 0, 0, escala * q, offX * q, -vista * q);
   g.imageSmoothingEnabled = false;
