@@ -16,8 +16,10 @@ await pag.goto(`http://127.0.0.1:${PUERTO}/`); await pag.waitForTimeout(1200); i
 await pag.screenshot({ path: f(0) }); console.log("inicio:", await est());
 await pag.click("#pVolver"); await pag.waitForTimeout(3500); await pag.screenshot({ path: f(1) }); console.log("volver:", await est());
 await pag.click("#btnAvanzar"); await pag.waitForTimeout(3500); await pag.screenshot({ path: f(2) }); console.log("avanzar:", await est());
+await pag.click("#btnAvanzar"); await pag.waitForTimeout(3500); await pag.screenshot({ path: f(5) }); console.log("avanzar otra vez:", await est());
+await pag.click("#btnAtras"); await pag.waitForTimeout(3500); await pag.screenshot({ path: f(6) }); console.log("volver un día:", await est(), "atrás en día 1:", !!(await pag.$("#btnAtras")));
 await pag.reload(); await pag.waitForTimeout(2500); if (await pag.$("#splash")) { await pag.click("#splash"); await pag.waitForTimeout(1800); } console.log("recarga:", await est());
 await pag.click("#btnMenu"); await pag.waitForTimeout(800); await pag.screenshot({ path: f(3) });
-await pag.click("[data-dia='4']"); await pag.waitForTimeout(3500); console.log("menú día 5:", await est(), "botón 2:", !!(await pag.$("#btnPremio")));
+await pag.click("[data-dia='4']"); await pag.waitForTimeout(3500); await pag.screenshot({ path: f(7) }); console.log("menú día 5:", await est(), "botón 2:", !!(await pag.$("#btnPremio")));
 await pag.click("#btnPremio"); await pag.waitForTimeout(1500); await pag.screenshot({ path: f(4) }); console.log("ver el 2:", await est());
 console.log("errores:", errores); await nav.close(); srv.kill();
